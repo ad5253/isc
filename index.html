@@ -37,7 +37,7 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=76">
+    <link rel="stylesheet" href="style.css?v=77">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -354,14 +354,14 @@
             <section id="payS1" class="pay__sec hidden">
                 <p class="pay__kicker">Step 1 of 3</p>
                 <h2 class="pay__h">Create your account</h2>
-                <p class="pay__lead">How can we reach you if you need help? No code, no waiting.</p>
+                <p class="pay__lead">Where can we reach you if you need help? No code, no waiting.</p>
                 <form id="payF1" novalidate>
-                    <label class="pay__label" for="payEmail">Email address <small>Optional &middot; we send your confirmation here</small></label>
+                    <label class="pay__label" for="payPhone">WhatsApp number</label>
+                    <input id="payPhone" name="tel" class="pay__input" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="10-digit mobile number" required>
+                    <label class="pay__later hidden"><input type="checkbox" id="payNoPhone"> <span>Add my phone number later</span></label>
+                    <label class="pay__label" for="payEmail">Email address</label>
                     <input id="payEmail" name="email" class="pay__input" type="email" autocomplete="email" inputmode="email" maxlength="80" placeholder="you@gmail.com">
                     <label class="pay__later hidden"><input type="checkbox" id="payNoEmail"> <span>I don&rsquo;t have an email &mdash; add it later</span></label>
-                    <label class="pay__label" for="payPhone">Phone number <small>For WhatsApp help &middot; not verified</small></label>
-                    <input id="payPhone" name="tel" class="pay__input" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="10-digit mobile number" required>
-                    <label class="pay__later"><input type="checkbox" id="payNoPhone"> <span>Add my phone number later</span></label>
                     <p class="pay__error hidden" role="alert" id="payE1"></p>
                     <button type="submit" class="pay__btn" id="payB1">Continue</button>
                 </form>
@@ -1051,7 +1051,7 @@
     <script defer src="config-extra.js?v=1"></script>
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
-    <script defer src="script.js?v=92"></script>
+    <script defer src="script.js?v=93"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=2"></script>
 </body>
