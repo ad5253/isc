@@ -4146,3 +4146,9 @@ body:has(#adminApp:not(.hidden)) #c12Install { display:none !important; }
 .cbse-ok strong { color:#c4f0d4; }
 .cbse-help { display:block; margin-top:16px; padding:12px 14px; text-align:center; border-radius:12px; border:1px solid var(--line-strong); color:var(--paper); font-size:13.5px; text-decoration:none; }
 .cbse-help:hover { border-color:var(--brass); color:var(--brass); }
+
+/* tidy sign-in card + two small buttons under the demo labs (5 Dec 2026) */
+.gate__below { margin:16px 0 0; }
+.gate__below .gate__statusbtn { font-size:13px; }
+.pay__peek .pay__link { display:block; margin:8px auto 0; font-size:13px; text-align:center; }
+.pay__peek #payCbseBtn { color:var(--brass); }
