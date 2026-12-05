@@ -10,7 +10,7 @@
     <script>try{if(sessionStorage.getItem("c12_name")||localStorage.getItem("c12_keep")){document.documentElement.classList.add("resuming");}}catch(e){}</script>
     <meta name="author" content="Adnan Merchant">
     <!-- Fix #20: the browser may only run code from this site and the PDF viewer library, and may only talk to this site's own servers. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://api.qrserver.com; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://class12-api-cache.merchantadnan052.workers.dev https://class12-pdf-gate.merchantadnan052.workers.dev https://class12-lab-gate.merchantadnan052.workers.dev https://class12-core.merchantadnan052.workers.dev https://api.ipify.org https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://api.qrserver.com; font-src 'self' data:; connect-src 'self' https://cloudflare-dns.com https://script.google.com https://script.googleusercontent.com https://class12-api-cache.merchantadnan052.workers.dev https://class12-pdf-gate.merchantadnan052.workers.dev https://class12-lab-gate.merchantadnan052.workers.dev https://class12-core.merchantadnan052.workers.dev https://api.ipify.org https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 
     <!-- Canonical + social preview. -->
     <link rel="canonical" href="https://ad5253.github.io/isc/">
@@ -37,7 +37,7 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=77">
+    <link rel="stylesheet" href="style.css?v=78">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -354,7 +354,7 @@
             <section id="payS1" class="pay__sec hidden">
                 <p class="pay__kicker">Step 1 of 3</p>
                 <h2 class="pay__h">Create your account</h2>
-                <p class="pay__lead">Where can we reach you if you need help? No code, no waiting.</p>
+                <p class="pay__lead">We will reach you on WhatsApp if we need anything. No code, no waiting.</p>
                 <form id="payF1" novalidate>
                     <label class="pay__label" for="payPhone">WhatsApp number</label>
                     <input id="payPhone" name="tel" class="pay__input" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="10-digit mobile number" required>
@@ -421,6 +421,7 @@
                     <p class="pay__vpa">UPI ID <b id="payVpa">7405806352@fam</b> <button type="button" class="pay__copy" id="payCopyVpa">Copy</button></p>
                     <p class="pay__altnote hidden" id="payAltNote" style="margin:8px 0 0;font-size:.85em;line-height:1.45;opacity:.9">You are on Account B. Pay exactly the amount shown, then tap &ldquo;I&rsquo;ve completed the payment&rdquo; below. If it fails, switch back to Account A above.</p>
                     <button type="button" class="pay__link" id="payAltQr" style="margin-top:8px">Facing an issue paying here? Try Account B</button>
+                    <p class="pay__reassure">Prefer to talk to someone from our team first? <a href="https://wa.me/917405806352?text=Hi%2C%20I%20have%20a%20question%20before%20I%20pay%20for%20the%20ISC%20Class%2012%20Portal." target="_blank" rel="noopener">Message us on WhatsApp</a> and we&rsquo;ll help you join directly.</p>
                 </div>
                 <form id="payF4" novalidate>
                     <label class="pay__label" for="payUtr">UTR number <small>Optional &middot; add it and you&rsquo;re approved in about a minute</small></label>
@@ -1051,7 +1052,7 @@
     <script defer src="config-extra.js?v=1"></script>
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
-    <script defer src="script.js?v=93"></script>
+    <script defer src="script.js?v=94"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=2"></script>
 </body>

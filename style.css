@@ -4152,3 +4152,7 @@ body:has(#adminApp:not(.hidden)) #c12Install { display:none !important; }
 .gate__below .gate__statusbtn { font-size:13px; }
 .pay__peek .pay__link { display:block; margin:8px auto 0; font-size:13px; text-align:center; }
 .pay__peek #payCbseBtn { color:var(--brass); }
+
+.pay__reassure { margin:12px 0 0; font-size:.85em; line-height:1.5; text-align:center; opacity:.9; }
+.pay__reassure a { color:var(--brass); text-decoration:underline; text-underline-offset:3px; }
+button.adm-tag { cursor:pointer; font:inherit; }

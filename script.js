@@ -2783,7 +2783,7 @@
       too_many: "Too many wrong tries. Please request a new code.",
       email_unverified: "Your email check expired. Please verify your email again.",
       bad_name: "Please enter your full name (first name and surname, letters only).",
-      bad_phone: "The phone number should be 10 digits.",
+      bad_phone: "Please enter your real 10-digit WhatsApp number.",
       bad_utr: "The UTR is a 12-digit number in your payment receipt. Please check it, or leave the box empty and WhatsApp us your screenshot.",
       phonepe_id: "That's the PhonePe Transaction ID (starts with T). Please copy the 12-digit UTR shown under \u201cDebited from\u201d, or leave the box empty.",
       bad_pin: "Your password must be 4–32 characters.",
@@ -2851,8 +2851,16 @@
       const email = fEmail.value.trim(), phone = fPhone.value.trim();
       // 4 Dec 2026: no email code any more. The email is optional; if typed it only has to look right.
       if (!fromResend) {
-        if (email && !isValidEmail(email)) return showErr(1, MSG.bad_email);
-        if (!noPhoneBox.checked && !/^\+?[0-9 \-]{10,16}$/.test(phone)) return showErr(1, MSG.bad_phone);
+        const V = window.__c12v;
+        const pc = V.phone(phone); if (!pc.ok) return showErr(1, MSG.bad_phone);
+        fPhone.value = pc.num;
+        if (email) {
+          const ec = V.email(email);
+          if (!ec.ok) return showErr(1, MSG.bad_email);
+          if (ec.hint && fEmail.dataset.hinted !== email) { fEmail.dataset.hinted = email; return showErr(1, "Did you mean " + ec.hint + "? Tap Continue again to keep what you typed."); }
+          lock(btn, true, "Checking…"); const live = await V.domainOk(email); lock(btn, false);
+          if (!live) return showErr(1, "That email address doesn\u2019t look right. Please check it, or leave it empty.");
+        }
         vtoken = ""; go(3); return;
       }
       if (!isValidEmail(email)) return showErr(1, MSG.bad_email) || (fromResend && go(1));
@@ -2940,7 +2948,7 @@
     $$("payF4").addEventListener("submit", async (e) => {
       e.preventDefault(); if (busy) return; clrErr();
       const noEmail = noEmailBox.checked, noPhone = noPhoneBox.checked;
-      const name = fName.value.replace(/\s+/g, " ").trim(), email = noEmail ? "" : fEmail.value.trim(), phone = noPhone ? "" : fPhone.value.replace(/[^0-9+]/g, ""), utr = fUtr.value.replace(/\s+/g, "");
+      const name = fName.value.replace(/\s+/g, " ").trim(), email = noEmail ? "" : fEmail.value.trim(), phone = noPhone ? "" : (window.__c12v.phone(fPhone.value).num || fPhone.value.replace(/[^0-9+]/g, "")), utr = fUtr.value.replace(/\s+/g, "");
       if (utr && /^T\d{15,}$/i.test(utr)) return showErr(4, MSG.phonepe_id);
       if (utr && !/^\d{12}$/.test(utr)) return showErr(4, MSG.bad_utr);
       lock($$("payB4"), true, "Submitting…");
@@ -6468,13 +6476,14 @@
               <span>${whenHtml(q.lastAttempt)}</span>
               ${q.utr ? `<span class="adm-tag adm-tag--brass">UTR ${esc(q.utr)}</span>` : '<span class="adm-tag">no UTR given</span>'}
               ${q.phone ? (wa ? `<a class="adm-tag" href="${esc(wa)}" target="_blank" rel="noopener">${esc(q.phone)}</a>` : `<span>${esc(q.phone)}</span>`) : ""}
-              ${q.email ? `<span>${esc(q.email)}</span>` : ""}
+              ${q.email ? `<span>${esc(q.email)}</span>` : ""}${flagTags(q.phone, q.email)}
             </div>
             ${(q.dupUtr || []).length ? `<div class="adm-suggest adm-suggest--warn">\u26A0 The same UTR was typed by: <b>${esc(q.dupUtr.join(", "))}</b>. Only one of them really paid \u2014 check before approving.</div>` : ""}
             ${sg ? `<div class="adm-suggest">Possible payment: <b>${money(sg.amount)}</b> from <b>${esc(sg.payer || "?")}</b> · ${whenHtml(sg.at)}${sg.utr ? ` · UTR ${esc(sg.utr)}` : ""} <button type="button" class="adm-btn adm-btn--good adm-btn--sm" data-act="confirmsg" data-pay="${esc(sg.id)}">Confirm &amp; approve</button></div>` : ""}
           </div>
           <div class="adm-req__actions">
             <button type="button" class="adm-btn adm-btn--good adm-btn--sm" data-act="approve">Approve</button>
+            ${waLink(q.phone) ? `<a class="adm-btn adm-btn--ghost adm-btn--sm" href="${esc(waLink(q.phone, "Hi " + titleCase(q.name) + ", thank you for your payment! Your access to the ISC Class 12 Portal is now active until 30 June 2027. Sign in at https://ad5253.github.io/isc/ with your username and the password you chose. If you need any help, just reply here. \u2013 Team"))}" target="_blank" rel="noopener">WhatsApp approval</a>` : ""}
             <button type="button" class="adm-btn adm-btn--danger-ghost adm-btn--sm" data-act="reject">Reject</button>
           </div></div>`;
       }).join("");
@@ -6650,6 +6659,28 @@
     if (p.length < 10) return "";
     return "https://wa.me/" + (p.length === 10 ? "91" + p : p) + (text ? "?text=" + encodeURIComponent(text) : "");
   }
+  // ── phone / email sanity tags (5 Dec 2026) ──
+  function badMailSet() {
+    if (!S._badMail) { S._badMail = new Set(); Promise.resolve(adminFetch("badEmails")).then((d) => { if (d && d.emails) { S._badMail = new Set(d.emails); try { renderQueue(); } catch {} } }); }
+    return S._badMail;
+  }
+  function flagTags(phone, email) {
+    let h = "";
+    try {
+      if (phone && !window.__c12v.phone(phone).ok) h += ' <span class="adm-tag adm-tag--bad" title="This does not look like a real mobile number">phone looks odd</span>';
+      if (email && badMailSet().has(String(email).toLowerCase())) h += ' <span class="adm-tag adm-tag--bad" title="Marked as not working">email bounced</span>';
+    } catch {}
+    return h;
+  }
+  if (!window.__bmWired) {
+    window.__bmWired = true;
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest && e.target.closest("[data-badmail]"); if (!b) return;
+      const em = b.dataset.badmail, on = !badMailSet().has(em.toLowerCase());
+      const d = await adminFetch("markEmailBad", { email: em, on: on ? "1" : "0" });
+      if (d && d.ok) { S._badMail = new Set(d.emails || []); showToast(on ? "Marked as bounced." : "Marked as working."); b.textContent = on ? "Email works again" : "Email bounced?"; }
+    });
+  }
   function titleCase(s) { return String(s || "").toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).trim(); }
   function renderTodo() {
     const c = todoCounts(), t = S.todo || { unmatched: [], failed: [] };
@@ -6696,7 +6727,7 @@
         return `<div class="adm-item" data-row="${f.row}" data-name="${esc(f.name)}">
           <div class="adm-item__main">
             <div class="adm-item__title">${esc(f.name)}</div>
-            <div class="adm-row__meta"><span class="adm-tag adm-tag--bad">${esc(f.reason)}</span><span>${whenHtml(f.time)}</span>${f.phone ? `<span>${esc(f.phone)}</span>` : ""}${f.email ? `<span>${esc(f.email)}</span>` : ""}${f.utr ? `<span>UTR ${esc(f.utr)}</span>` : ""}</div>
+            <div class="adm-row__meta"><span class="adm-tag adm-tag--bad">${esc(f.reason)}</span><span>${whenHtml(f.time)}</span>${f.phone ? `<span>${esc(f.phone)}</span>` : ""}${f.email ? `<span>${esc(f.email)}</span>` : ""}${flagTags(f.phone, f.email)}${f.utr ? `<span>UTR ${esc(f.utr)}</span>` : ""}</div>
             <div class="adm-item__tools">
               ${wa ? `<a class="adm-btn adm-btn--ghost adm-btn--sm" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
               <button type="button" class="adm-btn adm-btn--sm" data-act="addfail">Add as paid student</button>
@@ -6887,7 +6918,7 @@
           ${aka}
           <div class="adm-person__stats"><span>${p.sessionCount || 0} visit${p.sessionCount === 1 ? "" : "s"}</span><span>${p.filesTouched || 0}/${p.totalKnownFiles || 0} files opened</span></div>
           ${(() => { const t = timeFor(p); return t ? `<div class="adm-person__stats adm-person__times"><span>active <b>${esc(fmtDur(t.active))}</b></span><span>${t.logins} login${t.logins === 1 ? "" : "s"}</span></div>` : ""; })()}
-          ${p.phone || p.email ? `<div class="adm-person__stats"><span>${esc(p.phone || "")}</span><span>${esc(p.email || "")}</span></div>` : ""}
+          ${p.phone || p.email ? `<div class="adm-person__stats"><span>${esc(p.phone || "")}</span><span>${esc(p.email || "")}</span>${flagTags(p.phone, p.email)}</div>` : ""}
           <div class="adm-person__seen">${p.lastSeen ? `Last seen ${whenHtml(p.lastSeen)}` : "Never signed in yet"}</div>
         </div>
         <input type="checkbox" class="adm-row__check adm-person__check" data-act="select" ${sel ? "checked" : ""} aria-label="Select ${esc(p.name)}">
@@ -7091,6 +7122,8 @@
       person.hidden ? '<span class="adm-tag adm-tag--bad">hidden</span>' : "",
       person.phone ? (waLink(person.phone) ? `<a class="adm-tag" href="${esc(waLink(person.phone))}" target="_blank" rel="noopener">WhatsApp ${esc(person.phone)}</a>` : `<span class="adm-tag">${esc(person.phone)}</span>`) : "",
       person.email ? `<span class="adm-tag">${esc(person.email)}</span>` : "",
+      flagTags(person.phone, person.email).trim(),
+      person.email ? `<button type="button" class="adm-tag" data-badmail="${esc(person.email)}">${badMailSet().has(String(person.email).toLowerCase()) ? "Email works again" : "Email bounced?"}</button>` : "",
       person.utr ? `<span class="adm-tag adm-tag--brass">UTR ${esc(person.utr)}</span>` : "",
       person.expiresAt ? `<span class="adm-tag adm-tag--brass">expires ${esc(new Date(person.expiresAt).toLocaleDateString())}</span>` : "",
       ...(person.aliases || []).map((a) => `<span class="adm-tag">same person as ${esc(a)}</span>`)
@@ -8083,4 +8116,46 @@
   }
   const wire = () => ["gateCbseBtn", "payCbseBtn"].forEach((id) => { const el = document.getElementById(id); if (el && !el.dataset.w) { el.dataset.w = "1"; el.addEventListener("click", show); } });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+})();
+
+// ── shared gentle checks for phone numbers and emails (5 Dec 2026): only the obviously made-up ones are refused ──
+(function () {
+  const DISP = ["mailinator.com", "guerrillamail.com", "10minutemail.com", "tempmail.com", "temp-mail.org", "yopmail.com", "trashmail.com", "sharklasers.com", "getnada.com", "dispostable.com", "throwawaymail.com", "maildrop.cc", "fakeinbox.com", "mintemail.com", "mohmal.com", "emailondeck.com", "moakt.com"];
+  const PLACE = /^(test|tester|testing|abc|abcd|abcde|asdf|asdfg|asdfgh|qwerty|qwe|xyz|xxx|email|mail|none|noemail|no|na|nil|demo|sample|example|user|admin|a|aa|aaa|aaaa|123|1234|12345|123456|1111|0000)$/;
+  const TYPO = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmail.cm": "gmail.com", "gmaill.com": "gmail.com", "gmali.com": "gmail.com", "gmil.com": "gmail.com", "gmail.comm": "gmail.com", "yaho.com": "yahoo.com", "yahho.com": "yahoo.com", "yahoo.con": "yahoo.com", "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmail.con": "hotmail.com", "outlok.com": "outlook.com", "outlook.con": "outlook.com", "icloud.con": "icloud.com" };
+  const BIG = ["gmail.com", "yahoo.com", "yahoo.in", "yahoo.co.in", "outlook.com", "hotmail.com", "icloud.com", "live.com", "rediffmail.com", "proton.me", "protonmail.com"];
+  function phone(raw) {
+    let d = String(raw == null ? "" : raw).replace(/\D/g, "");
+    if (d.length === 12 && d.startsWith("91")) d = d.slice(2); else if (d.length === 11 && d[0] === "0") d = d.slice(1);
+    const bad = { ok: false, num: "" };
+    if (!/^[6-9][0-9]{9}$/.test(d)) return bad;
+    if (new Set(d.split("")).size <= 2) return bad;
+    const up = "01234567890123456789", dn = "98765432109876543210";
+    for (let i = 0; i + 8 <= 10; i++) { const x = d.substr(i, 8); if (up.includes(x) || dn.includes(x)) return bad; }
+    if (d === d.slice(0, 2).repeat(5)) return bad;
+    return { ok: true, num: d };
+  }
+  function email(raw) {
+    const e = String(raw == null ? "" : raw).trim().toLowerCase(), at = e.lastIndexOf("@");
+    if (at < 1) return { ok: false };
+    const local = e.slice(0, at), dom = e.slice(at + 1);
+    if (/\s/.test(e) || e.includes("..") || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24}$/.test(e)) return { ok: false };
+    if (DISP.includes(dom) || PLACE.test(local) || (local.length >= 4 && /^(.)\1+$/.test(local))) return { ok: false };
+    return { ok: true, hint: TYPO[dom] ? local + "@" + TYPO[dom] : "" };
+  }
+  // does the part after the @ exist and accept mail? Never blocks when the check itself can't run.
+  async function domainOk(raw) {
+    try {
+      const dom = String(raw).trim().toLowerCase().split("@").pop();
+      if (!dom || BIG.includes(dom)) return true;
+      const q = async (t) => { const c = new AbortController(), id = setTimeout(() => c.abort(), 2500); try { const r = await fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(dom) + "&type=" + t, { headers: { accept: "application/dns-json" }, signal: c.signal }); return await r.json(); } finally { clearTimeout(id); } };
+      const m = await q("MX");
+      if (m.Status === 3) return false;
+      if (m.Answer && m.Answer.length) return true;
+      const a = await q("A");
+      if (a.Status === 3) return false;
+      return !!(a.Answer && a.Answer.length) || a.Status !== 0;
+    } catch { return true; }
+  }
+  window.__c12v = { phone, email, domainOk };
 })();
