@@ -37,7 +37,7 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=78">
+    <link rel="stylesheet" href="style.css?v=bbc5d64e81">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -88,7 +88,7 @@
 
         <div class="gate__content">
           <div class="gate__brand">
-            <img class="am-mark am-mark--gate" src="logo-full.png" alt="AM — ISC Class 12 Portal" width="560" height="376">
+            <img class="am-mark am-mark--gate" src="logo-full.webp" alt="AM — ISC Class 12 Portal" width="560" height="376">
             <p class="gate__eyebrow">Welcome to</p>
             <h1 class="gate__title">Class 12</h1>
             <div class="gate__divider"></div>
@@ -850,6 +850,13 @@
                     <p class="adm-note">Tap a table to see it. Where something can be undone (a blocked device, a rejected name, a wrong link, a lockout…) each row has a button. The old Google Sheet is no longer updated since the move to Cloudflare.</p>
                     <div id="admDataTables" class="adm-dts"></div>
                 </div>
+                <div class="adm-card">
+                    <div class="adm-card__head"><h2 class="adm-card__title">Restore from a backup</h2></div>
+                    <p class="adm-note">Choose the backup .zip from your email (or one .csv). Pick a table, press Check to compare it with what is live, then Restore. You must type RESTORE, and the old rows are kept for one &ldquo;Undo last&rdquo;.</p>
+                    <div class="adm-bar"><input type="file" id="admRestoreFile" accept=".zip,.csv" class="adm-input adm-input--grow"></div>
+                    <p class="adm-muted" id="admRestoreInfo"></p>
+                    <div id="admRestoreList"></div>
+                </div>
                 <div class="adm-card hidden" id="admDataView">
                     <div class="adm-card__head"><h2 class="adm-card__title" id="admDataTitle"></h2><span class="adm-card__sub" id="admDataCount"></span></div>
                     <div class="adm-bar"><input type="search" id="admDataSearch" class="adm-input adm-input--grow" placeholder="Search this table…" autocomplete="off"><button type="button" id="admDataReload" class="adm-btn adm-btn--ghost adm-btn--sm">Reload</button></div>
@@ -1052,7 +1059,7 @@
     <script defer src="config-extra.js?v=1"></script>
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
-    <script defer src="script.js?v=94"></script>
+    <script defer src="script.js?v=320d4368c9"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=2"></script>
 </body>
