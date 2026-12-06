@@ -2625,7 +2625,7 @@
       const next = () => {
         if (i > 8) return;
         const img = new Image(); const n = i++;
-        img.onload = () => { img.alt = (n >= 5 ? "Typed notes and formula sheet preview " : "Handwritten notes preview ") + n; img.draggable = false; img.className = "pay__note"; const f = document.createElement("div"); f.className = "pay__note-wrap"; f.appendChild(img); const l = document.createElement("span"); l.textContent = n >= 5 ? "Typed notes \u00b7 unlock to read" : "Handwritten \u00b7 unlock to read"; f.className += n >= 5 ? " pay__note-wrap--typed" : ""; f.appendChild(l); row.appendChild(f); box.classList.remove("hidden"); next(); };
+        img.onload = () => { img.alt = (n >= 5 ? "Typed notes and formula sheet preview " : "Handwritten notes preview ") + n; img.draggable = false; img.className = "pay__note"; const f = document.createElement("div"); f.className = "pay__note-wrap"; f.appendChild(img); const l = document.createElement("span"); l.textContent = n === 1 ? "Free sample page \u00b7 tap to read" : n >= 5 ? "Typed notes \u00b7 unlock to read" : "Handwritten \u00b7 unlock to read"; if (n === 1) { f.classList.add("pay__note-wrap--open"); f.addEventListener("click", () => { const o = document.createElement("div"); o.className = "pay__lightbox"; const big = new Image(); big.src = img.src; big.alt = "Free sample notes page"; big.draggable = false; o.appendChild(big); o.addEventListener("click", () => o.remove()); document.body.appendChild(o); }); } f.className += n >= 5 ? " pay__note-wrap--typed" : ""; f.appendChild(l); row.appendChild(f); box.classList.remove("hidden"); next(); };
         img.onerror = () => {};
         img.src = "preview/notes-" + n + ".jpg";
       };
@@ -2724,7 +2724,8 @@
       const a = amountNow();
       $$("payPlanPrice").textContent = rupee(a);
       $$("payPlanList").textContent = rupee(promo ? PRICE : LIST_PRICE);
-      const sl = $$("paySaleNote"); if (sl) { sl.classList.toggle("hidden", !SALE_ON); sl.textContent = Date.now() <= Date.parse("2026-12-10T23:59:59+05:30") ? "Sale price \u00b7 ends 10 December 2026" : "Exam-season price \u00b7 goes up very soon"; }
+      const sl = $$("paySaleNote"); if (sl) { sl.classList.toggle("hidden", !SALE_ON); const leftMs = Date.parse("2026-12-10T23:59:59+05:30") - Date.now(), dLeft = Math.ceil(leftMs / 86400000);
+        sl.textContent = leftMs > 0 ? "Sale price \u00b7 " + (dLeft <= 1 ? "ends today" : "ends in " + dLeft + " days") + " (10 December 2026)" : "Exam-season price \u00b7 goes up very soon"; }
       $$("payH").textContent = "Pay " + rupee(a);
       $$("payLeadAmt").textContent = rupee(a);
       $$("payAmtTxt").textContent = rupee(a);
@@ -3223,13 +3224,11 @@
       empty.innerHTML = `
         <div class="empty__icon empty__icon--art">${EMPTY_ART.search}</div>
         <p class="empty__title"></p>
-        <p class="empty__sub">Try a shorter word or check the spelling — or ask for it and I'll look into adding it.</p>
+        <p class="empty__sub">Try a shorter word or check the spelling.</p>
         <div class="empty__actions">
-          <button type="button" class="empty__btn empty__btn--go" data-act="req">Request this file</button>
-          <button type="button" class="empty__btn" data-act="clear">Clear search</button>
+          <button type="button" class="empty__btn empty__btn--go" data-act="clear">Clear search</button>
         </div>`;
       empty.querySelector(".empty__title").textContent = `Nothing matches "${query}"`;
-      empty.querySelector('[data-act="req"]').addEventListener("click", () => openRequestBox(query));
       empty.querySelector('[data-act="clear"]').addEventListener("click", () => { searchInput.value = ""; render(); });
       content.append(label, empty);
       return;
@@ -3705,57 +3704,6 @@
     return true;
   }
 
-  // ── Request a file ──
-  function openRequestBox(prefill) {
-    if (!currentName || document.querySelector(".req-overlay")) return;
-    const ov = el("div", "req-overlay");
-    ov.innerHTML = `
-      <div class="req-box" role="dialog" aria-modal="true" aria-label="Request a file">
-        <h3>Request a file</h3>
-        <p>Tell me what's missing — a chapter, topic or type of material. I'll see it straight away.</p>
-        <textarea id="reqText" maxlength="300" placeholder="e.g. Physics Ch 10 Wave Optics solutions"></textarea>
-        <div class="req-box__foot">
-          <span class="req-box__count" id="reqCount">0 / 300</span>
-          <div class="req-box__btns">
-            <button type="button" class="req-btn" id="reqCancel">Cancel</button>
-            <button type="button" class="req-btn req-btn--go" id="reqSend" disabled>Send request</button>
-          </div>
-        </div>
-      </div>`;
-    document.body.appendChild(ov);
-    const ta = ov.querySelector("#reqText"), send = ov.querySelector("#reqSend"), cnt = ov.querySelector("#reqCount");
-    const close = () => { ov.remove(); document.removeEventListener("keydown", onKey); };
-    const onKey = (e) => { if (e.key === "Escape") close(); };
-    document.addEventListener("keydown", onKey);
-    const sync = () => { cnt.textContent = `${ta.value.length} / 300`; send.disabled = ta.value.trim().length < 4; };
-    ta.addEventListener("input", sync);
-    if (prefill) ta.value = prefill;
-    sync();
-    ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
-    ov.querySelector("#reqCancel").addEventListener("click", close);
-    send.addEventListener("click", async () => {
-      const last = Number(localStorage.getItem("c12_lastreq") || 0);
-      if (Date.now() - last < 30000) { showToast("Please wait a few seconds before sending another.", true); return; }
-      const endpoint = SITE_CONFIG.logging && SITE_CONFIG.logging.endpoint;
-      if (!endpoint || endpoint.indexOf("PASTE_YOUR") === 0) { showToast("Requests aren't set up yet.", true); return; }
-      send.disabled = true;
-      try {
-        await fetch(endpoint, {
-          method: "POST", mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ type: "fileRequest", name: currentName, text: ta.value.trim() })
-        });
-        try { localStorage.setItem("c12_lastreq", String(Date.now())); } catch { /* fine */ }
-        showToast("Request sent — thanks!");
-        close();
-      } catch {
-        showToast("Couldn't send — check your connection and try again.", true);
-        send.disabled = false;
-      }
-    });
-    setTimeout(() => ta.focus(), 50);
-  }
-
   function whenLabel(ts) {
     const d = new Date(Number(ts)); if (isNaN(d)) return "";
     const days = Math.floor((Date.now() - d.getTime()) / 86400000);
@@ -3951,15 +3899,11 @@
 
     if (currentName) {
       const help = el("div", "help-row fade-up");
-      const reqBtn = el("button", "help-btn");
-      reqBtn.type = "button";
-      reqBtn.innerHTML = `${ICON_PLUS}<span>Request a file</span>`;
-      reqBtn.addEventListener("click", () => openRequestBox());
       const fbBtn = el("button", "help-btn");
       fbBtn.type = "button";
       fbBtn.innerHTML = `${ICONS.star}<span>Leave feedback</span>`;
       fbBtn.addEventListener("click", () => nav("feedback"));
-      help.append(reqBtn, fbBtn);
+      help.append(fbBtn);
       content.appendChild(help);
     }
   }
@@ -4192,12 +4136,10 @@
       empty.innerHTML = `
         <div class="empty__icon empty__icon--art">${EMPTY_ART.folder}</div>
         <p class="empty__title">Nothing filed here yet</p>
-        <p class="empty__sub">Materials will appear once they're added to this folder. Want something specific?</p>
+        <p class="empty__sub">Materials will appear once they're added to this folder.</p>
         <div class="empty__actions">
-          <button type="button" class="empty__btn empty__btn--go" data-act="req">Request a file</button>
-          <button type="button" class="empty__btn" data-act="back">Go back</button>
+          <button type="button" class="empty__btn empty__btn--go" data-act="back">Go back</button>
         </div>`;
-      empty.querySelector('[data-act="req"]').addEventListener("click", () => openRequestBox(`${curSubject ? curSubject.name + " — " : ""}${curFolder.name}: `));
       empty.querySelector('[data-act="back"]').addEventListener("click", () => nav("subject", curSubject && curSubject.id));
       content.append(label, empty);
       return;
@@ -5540,7 +5482,7 @@
   const S = {
     people: [], queue: [], rejected: [], flags: {}, stats: [], log: [], online: [],
     devices: [], feedback: { entries: [], averageRating: null, count: 0 },
-    announcement: null, requests: [],
+    announcement: null,
     overview: { activity: [], filesToday: 0, logRows: 0 },
     bandwidth: null, keyMode: "", loadedAt: 0
   };
@@ -5550,7 +5492,7 @@
 
   function adminErrText() { return lastAdminError || "Couldn't reach the server."; }
 
-  const SITE_BUILD = "2026-12-06-r1";
+  const SITE_BUILD = "2026-12-06-r2";
   const bundleCache = {};
   async function adminFetch(action, params) {
     lastAdminError = "";
@@ -5836,8 +5778,6 @@
     const c = todoCounts(), n = c.waiting + c.unmatched + c.failed + c.resets;
     const ab = $id("admApprovalBadge");
     if (ab) { ab.textContent = n; ab.classList.toggle("hidden", !n); }
-    const rb = $id("admRequestBadge");
-    if (rb) { const rn = (S.requests || []).length; rb.textContent = rn; rb.classList.toggle("hidden", !rn); }
     document.title = (n ? `(${n}) ` : "") + "Admin";
   }
 
@@ -5989,12 +5929,12 @@
   // ── Log tab: everyone's visits, newest first ──
   async function loadLeads() {
     const box = $id("admLeadList"); if (!box) return;
-    const d = await adminFetch("demoLeads", {});
+    const d = await adminFetch("demoLeads", { all: "1" });
     if (!d) { box.innerHTML = emptyMsg(adminErrText()); return; }
     const list = d.leads || [];
     $id("admLeadCount").textContent = list.length ? list.length + " so far" : "";
-    window.__leadEmails = list.map((l) => l.email).join(", ");
-    box.innerHTML = list.length ? list.slice(0, 100).map((l) => `<div class="adm-row"><span class="adm-row__title"><b>${esc(l.name)}</b> <span class="adm-muted">${esc(l.email)}</span></span><span class="adm-row__meta">${esc(l.labs)} \u00b7 ${esc(dayLabelOf(l.last || l.time))}, ${esc(clockT(l.last || l.time))}</span></div>`).join("") : emptyMsg("Nobody has tried a demo lab yet.");
+    window.__leadEmails = list.map((l) => l.email).filter(Boolean).join(", "); window.__leadList = list;
+    box.innerHTML = list.length ? list.slice(0, 100).map((l) => `<div class="adm-row"><span class="adm-row__title"><b>${esc(l.name)}</b> <span class="adm-muted">${esc([l.phone, l.email].filter(Boolean).join(" \u00b7 "))}</span></span><span class="adm-row__meta">${esc(l.labs)} \u00b7 ${esc(dayLabelOf(l.last || l.time))}, ${esc(clockT(l.last || l.time))}</span></div>`).join("") : emptyMsg("Nobody has tried a demo lab yet.");
   }
   const LOGS = { days: 1, name: "" };
   async function loadLogTab() {
@@ -6164,7 +6104,6 @@
     S.feedback = keep("feedback", data.feedback || S.feedback, S.feedback);
     S.overview = keep("overview", data.overview || S.overview, S.overview);
     S.announcement = keep("announcement", data.announcement || null, S.announcement);
-    S.requests = keep("requests", data.requests || [], S.requests);
     S.bandwidth = data.bandwidth || null;
     S.keyMode = data.keyMode || S.keyMode;
     S.loadedAt = Date.now();
@@ -6208,7 +6147,6 @@
     renderFeedbackAdmin();
     renderTopChapters();
     renderAnnouncementAdmin();
-    renderRequestsAdmin();
   }
 
   // ── Loading placeholders (first load only) ──────────────
@@ -6329,32 +6267,6 @@
     btn.disabled = true;
     await act("sendBackupNow", {}, "Backup sent — check your inbox.", "Couldn't send the backup");
     btn.disabled = false;
-  }
-
-  // ── File requests (Content) ─────────────────────────────
-  function renderRequestsAdmin() {
-    const host = $id("admRequestList");
-    if (!host) return;
-    const list = S.requests || [];
-    const c = $id("admRequestCount");
-    if (c) c.textContent = list.length ? `· ${list.length} open` : "";
-    if (!list.length) { host.innerHTML = emptyMsg("No requests right now."); return; }
-    host.innerHTML = list.map((r) => `
-      <div class="adm-req" data-row="${Number(r.row)}">
-        <div class="adm-req__main">
-          <div class="adm-req__text">${esc(r.text)}</div>
-          <div class="adm-req__meta">${esc(r.name)} · ${whenHtml(r.timestamp)}</div>
-        </div>
-        <button type="button" class="adm-btn adm-btn--good adm-btn--sm" data-done>Done</button>
-      </div>`).join("");
-  }
-  async function onResolveRequest(row) {
-    const res = await act("resolveRequest", { row }, "Marked as done.", "Couldn't update the request");
-    if (res) {
-      S.requests = (S.requests || []).filter((r) => Number(r.row) !== Number(row));
-      renderRequestsAdmin();
-      updateBadges();
-    }
   }
 
   // ── Overview ────────────────────────────────────────────
@@ -8003,6 +7915,17 @@
     $id("adminRosterSearch")?.addEventListener("input", renderPeople);
     $id("admLogDays")?.addEventListener("change", (e) => { LOGS.days = Number(e.target.value) || 1; loadLogTab(); });
     $id("admLogRefresh")?.addEventListener("click", loadLogTab);
+    const leadMd = (kind) => {
+      const list = window.__leadList || [], seen = new Set(), items = [];
+      list.forEach((l) => { const v = kind === "phone" ? (l.phone || "") : (l.email || ""); const k = v.toLowerCase(); if (v && !seen.has(k)) { seen.add(k); items.push(v); } });
+      if (!items.length) { showToast("Nothing to download yet."); return; }
+      const day = new Date().toISOString().slice(0, 10);
+      const text = `# Demo visitors \u2014 ${kind === "phone" ? "mobile numbers" : "emails"}\n\n${items.length} ${kind === "phone" ? "numbers" : "emails"} \u00b7 downloaded ${day}\n\n${items.join("\n")}\n`;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+      a.download = `demo-${kind === "phone" ? "mobile-numbers" : "emails"}-${day}.md`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    };
+    $id("admLeadPhones")?.addEventListener("click", () => leadMd("phone"));
+    $id("admLeadMails")?.addEventListener("click", () => leadMd("email"));
     if ($id("admLeadCopy")) $id("admLeadCopy")?.addEventListener("click", async () => { try { await navigator.clipboard.writeText(window.__leadEmails || ""); $id("admLeadCopy").textContent = "Copied"; setTimeout(() => { $id("admLeadCopy").textContent = "Copy all emails"; }, 1800); } catch { $id("admLeadCopy").textContent = "Couldn't copy"; } });
     { let lt; $id("admLogName")?.addEventListener("input", (e) => { clearTimeout(lt); lt = setTimeout(() => { LOGS.name = e.target.value.trim(); loadLogTab(); }, 500); }); }
     $id("admPeopleSort")?.addEventListener("change", (e) => { peopleUI.sort = e.target.value; renderPeople(); });
@@ -8074,11 +7997,6 @@
     $id("admTidyNow")?.addEventListener("click", onTidyNow);
     $id("admAuthSync")?.addEventListener("click", onAuthSync);
     $id("admAnnClear")?.addEventListener("click", onClearAnnouncement);
-    $id("admRequestList")?.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-done]");
-      const row = e.target.closest("[data-row]");
-      if (b && row) onResolveRequest(Number(row.dataset.row));
-    });
     $id("admFeedbackSearch")?.addEventListener("input", renderFeedbackAdmin);
     $id("admFeedbackFilter")?.addEventListener("change", renderFeedbackAdmin);
 

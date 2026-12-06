@@ -37,7 +37,7 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=bbc5d64e81">
+    <link rel="stylesheet" href="style.css?v=cea32a1761">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -305,6 +305,7 @@
                 <div class="pay__plan">
                     <div class="pay__plan-head"><h2 class="pay__plan-name">Class 12 access</h2><span class="pay__badge">Launch offer &middot; save 33%</span></div>
                     <p class="pay__plan-sub">Notes, formula sheets and 3D practical labs for Class 12, in one place. Access until 30 June 2027.</p>
+                    <ul class="pay__chips" aria-label="What you get"><li><b>34</b> labs</li><li><b>3</b> subjects</li><li>Works on <b>phone</b></li></ul>
                     <div class="pay__peek">
                         <div class="pay__clips" aria-label="A look inside the labs">
                             <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip1.jpg" data-src="preview/clip1.mp4" aria-label="Chemistry titration lab"></video>
@@ -330,6 +331,7 @@
                     </div>
                     <button type="button" class="pay__link pay__link--inline pay__havecode" id="payHaveCode">Have a code?</button>
                     <button type="button" class="pay__btn" id="payStart">Get access till June 2027</button>
+                    <p class="pay__hold">Not ready to pay now? <a href="https://wa.me/917405806352?text=Hi%2C%20I%20want%20to%20join%20the%20Class%2012%20portal%20but%20can%20you%20help%20me%20first%3F" target="_blank" rel="noopener">Message our team on WhatsApp</a> and we&rsquo;ll help you join and hold your spot.</p>
                     <p class="pay__plan-fine">No subscription &middot; No renewals &middot; Pay once, use it until 30 June 2027</p>
                     <div class="pay__notes hidden" id="payNotes"><hr class="pay__hr"><p class="pay__plan-h">A peek at the notes</p><p class="pay__notes-sub">Handwritten notes, typed notes, formula sheets and derivations &mdash; for every chapter.</p><div class="pay__notes-row" id="payNotesRow"></div></div>
                     <hr class="pay__hr">
@@ -577,7 +579,7 @@
                 <button type="button" class="adm-tab" data-tab="people"><span class="adm-tab__ic" aria-hidden="true">&#9679;</span>People</button>
                 <button type="button" class="adm-tab" data-tab="overview"><span class="adm-tab__ic" aria-hidden="true">&#9636;</span>Overview</button>
                 <button type="button" class="adm-tab" data-tab="log"><span class="adm-tab__ic" aria-hidden="true">&#8801;</span>Activity</button>
-                <button type="button" class="adm-tab" data-tab="content"><span class="adm-tab__ic" aria-hidden="true">&#9636;</span>Content <span id="admRequestBadge" class="adm-badge hidden">0</span></button>
+                <button type="button" class="adm-tab" data-tab="content"><span class="adm-tab__ic" aria-hidden="true">&#9636;</span>Content </button>
                 <button type="button" class="adm-tab" data-tab="security"><span class="adm-tab__ic" aria-hidden="true">&#9670;</span>Security</button>
                 <button type="button" class="adm-tab" data-tab="data"><span class="adm-tab__ic" aria-hidden="true">&#9638;</span>Data</button>
                 <button type="button" class="adm-tab" data-tab="settings"><span class="adm-tab__ic" aria-hidden="true">&#9881;</span>Settings</button>
@@ -971,16 +973,12 @@
                 </div>
 <div class="adm-card">
                     <div class="adm-card__head">
-                        <h2 class="adm-card__title">File requests <span id="admRequestCount" class="adm-muted"></span></h2>
-                    </div>
-                    <div id="admRequestList" class="adm-list"></div>
-                </div>
-<div class="adm-card">
-                    <div class="adm-card__head">
                         <h2 class="adm-card__title">Demo visitors <span id="admLeadCount" class="adm-muted"></span></h2>
+                        <button type="button" id="admLeadPhones" class="adm-btn adm-btn--sm">Download mobile numbers (.md)</button>
+                        <button type="button" id="admLeadMails" class="adm-btn adm-btn--sm">Download emails (.md)</button>
                         <button type="button" id="admLeadCopy" class="adm-btn adm-btn--ghost adm-btn--sm">Copy all emails</button>
                     </div>
-                    <p class="adm-muted" style="margin:0 0 8px">People who tried a free demo lab and left their name and email.</p>
+                    <p class="adm-muted" style="margin:0 0 8px">People who tried a free demo lab and left their name, mobile number or email.</p>
                     <div id="admLeadList" class="adm-list"></div>
                 </div>
 <div class="adm-card">
@@ -1059,7 +1057,7 @@
     <script defer src="config-extra.js?v=1"></script>
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
-    <script defer src="script.js?v=320d4368c9"></script>
+    <script defer src="script.js?v=5b2703576e"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=2"></script>
 </body>
