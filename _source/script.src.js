@@ -7576,7 +7576,8 @@
       </dl>
       <label class="gm__lbl">Phone</label><input class="gm__in" id="maPhone" value="${esc(r.phone || "")}" placeholder="Add your phone number" inputmode="tel" maxlength="16">
       <label class="gm__lbl">Email <small>(lets you reset your password yourself)</small></label><input class="gm__in" id="maEmail" value="${esc(r.email || "")}" placeholder="Add your email" inputmode="email" maxlength="80">
-      <button type="button" class="gm__btn" id="maSave">Save</button><p class="gm__msg" role="status"></p>`;
+      <button type="button" class="gm__btn" id="maSave">Save</button><p class="gm__msg" role="status"></p>${window.C12App ? `<button type="button" class="gm__btn" id="maApp" style="margin-top:10px;background:transparent;border:1px solid currentColor;color:inherit">Get the app on your phone</button>` : ""}`;
+    if ($id("maApp")) $id("maApp").onclick = () => { try { window.C12App.open(); } catch {} };
     $id("maSave").onclick = async () => {
       gmBusy($id("maSave"), true, "Saving…");
       const s = await corePost({ type: "myAccount", update: true, name: currentName, pt: getDt(currentName), phone: $id("maPhone").value, email: $id("maEmail").value });
