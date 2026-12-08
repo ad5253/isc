@@ -37,7 +37,7 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=580538937c">
+    <link rel="stylesheet" href="style.css?v=ddf6daebce">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -297,7 +297,7 @@
                 <button type="button" class="pay__btn" id="payNoticeGo">Continue</button>
             </div>
         </div>
-        <div class="pay__panel">
+        <div class="pay__panel pay__panel--wide">
             <header class="pay__top">
                 <span class="pay__brand"><img class="am-mark am-mark--paylogo" src="logo-mark.png" alt="Class 12 Portal" width="52" height="37"></span>
                 <span class="pay__secure"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Secure sign-up</span>
@@ -309,48 +309,60 @@
 
             <!-- 0 · plan -->
             <section id="payS0" class="pay__sec">
-                <div class="pay__plan">
-                    <div class="pay__plan-head"><h2 class="pay__plan-name">Class 12 access</h2><span class="pay__badge">Launch offer &middot; save 33%</span></div>
-                    <p class="pay__plan-sub">Notes, formula sheets and 3D practical labs for Class 12, in one place. Access until 30 June 2027.</p>
-                    <ul class="pay__chips" aria-label="What you get"><li><b>34</b> labs</li><li><b>3</b> subjects</li><li>Works on <b>phone</b></li></ul>
-                    <div class="pay__peek">
-                        <div class="pay__clips" aria-label="A look inside the labs">
-                            <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip1.jpg" data-src="preview/clip1.mp4" aria-label="Chemistry titration lab"></video>
-                            <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip2.jpg" data-src="preview/clip2.mp4" aria-label="Physics circuit lab"></video>
-                            <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip3.jpg" data-src="preview/clip3.mp4" aria-label="Physics optics lab"></video>
+                <div class="pay__grid">
+                    <div class="pay__col-buy">
+                        <div class="pay__plan">
+                            <div class="pay__btabs" id="payPreviewBoard" role="tablist" aria-label="Choose board to preview syllabus coverage">
+                                <button type="button" class="pay__btab pay__btab--on" data-pboard="ALL" role="tab" aria-selected="true">ISC &amp; CBSE</button>
+                                <button type="button" class="pay__btab" data-pboard="CBSE" role="tab" aria-selected="false">CBSE Class 12</button>
+                                <button type="button" class="pay__btab" data-pboard="ISC" role="tab" aria-selected="false">ISC Class 12</button>
+                            </div>
+                            <div class="pay__plan-head"><h2 class="pay__plan-name" id="payPlanName">Class 12 Access &middot; ISC &amp; CBSE</h2><span class="pay__badge">Exam-season offer</span></div>
+                            <p class="pay__plan-sub" id="payPlanSub">Full Class 12 chapter notes, formula sheets, and 3D practical labs for both CBSE &amp; ISC in one place &mdash; until 30 June 2027.</p>
+                            <ul class="pay__chips" id="payChips" aria-label="What you get"><li><b>37+</b> 3D labs</li><li><b>3</b> subjects</li><li>Works on <b>phone &amp; laptop</b></li></ul>
+                            <div class="pay__plan-price"><b id="payPlanPrice">&#8377;249</b><s id="payPlanList">&#8377;999</s><span>one-time &middot; valid till 30 June 2027</span></div>
+                            <p class="pay__sale" id="paySaleNote">Exam-season offer price &middot; no renewals</p>
+                            <div class="pay__promo">
+                                <form id="payPromoForm" class="pay__promo-row" autocomplete="off" novalidate>
+                                    <input id="payPromoInput" class="pay__input pay__promo-input" type="text" name="promo" maxlength="20" placeholder="Promo code" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Promo code">
+                                    <button type="submit" class="pay__promo-apply" id="payPromoApply">Apply</button>
+                                </form>
+                                <p class="pay__promo-msg hidden" id="payPromoMsg" role="status"></p>
+                            </div>
+                            <button type="button" class="pay__link pay__link--inline pay__havecode" id="payHaveCode">Have a promo code?</button>
+                            <button type="button" class="pay__btn" id="payStart">Get instant access till June 2027</button>
+                            <p class="pay__hold">Not ready to pay now? <a href="https://wa.me/917405806352?text=Hi%2C%20I%20want%20to%20join%20the%20Class%2012%20portal%20but%20can%20you%20help%20me%20first%3F" target="_blank" rel="noopener">Message our team on WhatsApp</a> and we&rsquo;ll help you join.</p>
+                            <p class="pay__plan-fine">One-time &#8377;249 &middot; No subscription &middot; No renewals</p>
+                            <hr class="pay__hr">
+                            <p class="pay__plan-h" id="payTicksHead">Included in your pass</p>
+                            <ul class="pay__ticks" id="payTicksList">
+                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CBSE &amp; ISC covered:</b> 13 Maths, 14 Physics &amp; 10 Chemistry chapter notes + formula sheets</span></li>
+                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Interactive 3D Virtual Labs:</b> 15 CBSE / 12 ISC Physics + 20 Chemistry practicals &amp; Exam Mode</span></li>
+                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Worked textbook solutions (ISC) &amp; rolling CBSE practical updates before Jan&ndash;Feb 2027 exams</span></li>
+                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Works smoothly on phones, tablets &amp; laptops with your own private login</span></li>
+                            </ul>
                         </div>
-                        <div class="pay__tries">
-                            <button type="button" class="pay__try" id="payTryChem" data-kind="chemistry"><span class="pay__try-ic">&#9654;</span><span><b>Try a Chemistry lab</b><small>Free, full titration</small></span></button>
-                            <button type="button" class="pay__try" id="payTryPhy" data-kind="physics"><span class="pay__try-ic">&#9654;</span><span><b>Try a Physics lab</b><small>Free, full experiment</small></span></button>
+                    </div>
+                    <div class="pay__col-media">
+                        <div class="pay__peek">
+                            <p class="pay__plan-h" style="margin-bottom:8px">See what&rsquo;s inside before you join</p>
+                            <div class="pay__clips" aria-label="A look inside the labs">
+                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip1.jpg" data-src="preview/clip1.mp4" aria-label="Chemistry titration lab"></video>
+                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip2.jpg" data-src="preview/clip2.mp4" aria-label="Physics circuit lab"></video>
+                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip3.jpg" data-src="preview/clip3.mp4" aria-label="Physics optics lab"></video>
+                            </div>
+                            <div class="pay__tries">
+                                <button type="button" class="pay__try" id="payTryChem" data-kind="chemistry"><span class="pay__try-ic">&#9654;</span><span><b>Try Chemistry lab</b><small>Free, full titration</small></span></button>
+                                <button type="button" class="pay__try" id="payTryPhy" data-kind="physics"><span class="pay__try-ic">&#9654;</span><span><b>Try Physics lab</b><small>Free, full experiment</small></span></button>
+                            </div>
+                            <p class="pay__try-note">Free live 3D demo &middot; 15 minutes &middot; no sign-up needed</p>
+                            <div class="pay__peek-links">
+                                <button type="button" class="pay__link" id="payPracBtn">See all practicals inside</button>
+                                <button type="button" class="pay__link" id="payCbseBtn">CBSE full details</button>
+                            </div>
                         </div>
-                        <p class="pay__try-note">Free preview &middot; 15 minutes &middot; no sign-up needed</p>
-                        <button type="button" class="pay__link" id="payPracBtn">See all practicals inside</button>
-                        <button type="button" class="pay__link" id="payCbseBtn">CBSE student? Tap here</button>
+                        <div class="pay__notes hidden" id="payNotes"><hr class="pay__hr"><p class="pay__plan-h">A peek at the notes</p><p class="pay__notes-sub">Handwritten notes, typed notes &amp; formula sheets &mdash; tap the first sample page to read.</p><div class="pay__notes-row" id="payNotesRow"></div></div>
                     </div>
-                    <div class="pay__plan-price"><b id="payPlanPrice">&#8377;249</b><s id="payPlanList">&#8377;999</s><span>one-time payment &middot; valid till 30 June 2027</span></div>
-                    <p class="pay__sale" id="paySaleNote">Sale price &middot; ends 10 December 2026</p>
-                    <div class="pay__promo">
-                        <form id="payPromoForm" class="pay__promo-row" autocomplete="off" novalidate>
-                            <input id="payPromoInput" class="pay__input pay__promo-input" type="text" name="promo" maxlength="20" placeholder="Promo code" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Promo code">
-                            <button type="submit" class="pay__promo-apply" id="payPromoApply">Apply</button>
-                        </form>
-                        <p class="pay__promo-msg hidden" id="payPromoMsg" role="status"></p>
-                    </div>
-                    <button type="button" class="pay__link pay__link--inline pay__havecode" id="payHaveCode">Have a code?</button>
-                    <button type="button" class="pay__btn" id="payStart">Get access till June 2027</button>
-                    <p class="pay__hold">Not ready to pay now? <a href="https://wa.me/917405806352?text=Hi%2C%20I%20want%20to%20join%20the%20Class%2012%20portal%20but%20can%20you%20help%20me%20first%3F" target="_blank" rel="noopener">Message our team on WhatsApp</a> and we&rsquo;ll help you join and hold your spot.</p>
-                    <p class="pay__plan-fine">No subscription &middot; No renewals &middot; Pay once, use it until 30 June 2027</p>
-                    <div class="pay__notes hidden" id="payNotes"><hr class="pay__hr"><p class="pay__plan-h">A peek at the notes</p><p class="pay__notes-sub">Handwritten notes, typed notes, formula sheets and derivations &mdash; for every chapter.</p><div class="pay__notes-row" id="payNotesRow"></div></div>
-                    <hr class="pay__hr">
-                    <p class="pay__plan-h">What&rsquo;s included</p>
-                    <ul class="pay__ticks">
-                        <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Handwritten and typed chapter notes for Physics, Chemistry &amp; Maths</li>
-                        <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Formula sheets and worked solutions</li>
-                        <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>All physics &amp; chemistry practical labs, including exam mode</li>
-                        <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Works on your phone and your laptop</li>
-                        <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Your own private login</li>
-                        <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Updates included for as long as the portal runs</li>
-                    </ul>
                 </div>
                 <ul class="pay__trust">
                     <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay directly by UPI &mdash; we never ask for card or bank details</li>
@@ -564,6 +576,7 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
                 </button>
             </div>
+            <div class="viewer__disc">Study aid only &mdash; always cross-check with your official textbook &amp; latest board syllabus.</div>
             <div class="viewer__body">
                 <div id="viewerThumbStrip" class="viewer__thumb-strip"></div>
                 <div id="viewerPages" class="viewer__pages"></div>
@@ -1075,7 +1088,7 @@
     <script defer src="config-extra.js?v=1"></script>
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
-    <script defer src="script.js?v=b47ba75c9a"></script>
+    <script defer src="script.js?v=f6d7992f2a"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=3"></script>
 </body>

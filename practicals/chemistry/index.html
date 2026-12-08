@@ -235,7 +235,8 @@
     backBtn.addEventListener("click", showChoices);
     showChoices();
   } else {
-    renderCards(all, false, false);
+    var iscExps = all.filter(function (e) { return !e.boards || e.boards.indexOf("ISC") !== -1; });
+    renderCards(iscExps, false, false);
   }
 })();
 </script>

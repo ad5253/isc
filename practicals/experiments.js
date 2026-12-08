@@ -99,5 +99,68 @@ window.PHYSICS_EXPERIMENTS = [
     title: "Focal Length of a Convex Mirror using a Convex Lens",
     blurb: "Form a real image with a convex lens, place the convex mirror in the beam and find its focal length from the pin position.",
     tag: "3D"
+  },
+  {
+    slug: "galvanometer-half-deflection",
+    num: 13,
+    title: "Resistance & Figure of Merit of a Galvanometer",
+    blurb: "Use the half-deflection method with high resistance R and shunt S to find G and figure of merit k.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "experiment"
+  },
+  {
+    slug: "galvanometer-conversion",
+    num: 14,
+    title: "Conversion of Galvanometer into Voltmeter & Ammeter",
+    blurb: "Calculate series multiplier R or low shunt S, wire the circuit and verify against a standard meter.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "experiment"
+  },
+  {
+    slug: "sonometer-ac-frequency",
+    num: 15,
+    title: "Frequency of AC Mains using a Sonometer",
+    blurb: "Place an electromagnet over a tensioned steel wire, find resonance spans and compute AC mains frequency.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "experiment"
+  },
+  {
+    slug: "prism-minimum-deviation",
+    num: 16,
+    title: "Angle of Minimum Deviation of a Glass Prism",
+    blurb: "Trace rays for different angles of incidence, plot the \u03b4 vs i curve and calculate the prism's refractive index.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "experiment"
+  },
+  {
+    slug: "glass-slab-travelling-microscope",
+    num: 17,
+    title: "Refractive Index of a Glass Slab (Travelling Microscope)",
+    blurb: "Focus on the cross-mark directly, through the slab and on lycopodium powder using the 0.001 cm Vernier scale.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "experiment"
+  },
+  {
+    slug: "liquid-refractive-index-concave-mirror",
+    num: 18,
+    title: "Refractive Index of a Liquid using a Concave Mirror",
+    blurb: "Locate the centre of curvature with an empty mirror and with a thin liquid layer to find \u03bc = R / R\u2032.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "experiment"
+  },
+  {
+    slug: "pn-junction-diode",
+    num: 19,
+    title: "I\u2013V Characteristic Curve of a p-n Junction Diode",
+    blurb: "Switch between forward bias (mA) and reverse bias (\u03bcA), plot the I\u2013V curve and find knee voltage and dynamic resistance.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "experiment"
   }
 ];

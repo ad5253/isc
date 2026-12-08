@@ -209,7 +209,7 @@
     var backBtn = document.getElementById("cbseBackBtn");
     var grpTitle = document.getElementById("cbseGroupTitle");
     var lede = document.getElementById("expLede");
-    document.getElementById("expGrpCount").textContent = coreExps.length + " virtual labs \u00b7 Resistance, optics & lenses";
+    document.getElementById("expGrpCount").textContent = coreExps.length + " virtual labs \u00b7 Electricity, magnetism, optics & electronics";
     document.getElementById("actGrpCount").textContent = actExps.length + " virtual labs \u00b7 Potentiometer & lens combination";
     function showChoices() {
       grpBox.classList.remove("hidden");
@@ -233,7 +233,8 @@
     backBtn.addEventListener("click", showChoices);
     showChoices();
   } else {
-    renderCards(all, false, false);
+    var iscExps = all.filter(function (e) { return !e.boards || e.boards.indexOf("ISC") !== -1; });
+    renderCards(iscExps, false, false);
   }
 })();
 </script>

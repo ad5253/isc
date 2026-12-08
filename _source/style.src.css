@@ -4192,3 +4192,34 @@ button.adm-tag { cursor:pointer; font:inherit; }
 }
 .gm__board-wa { margin:10px 0 0; font-size:12px; color:var(--paper-dim); text-align:center; }
 .gm__board-wa a { color:var(--brass); text-decoration:underline; text-underline-offset:2px; }
+
+/* Batch 2: laptop-friendly 2-column signup Step 0 + board preview tabs + PDF study-aid strip */
+.pay__panel { transition:max-width .22s var(--ease-soft); }
+.pay__btabs {
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin:0 0 12px;
+  padding:4px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line);
+}
+.pay__btab {
+  padding:8px 6px; border:0; border-radius:9px; background:transparent;
+  color:var(--paper-dim); font:inherit; font-size:12px; font-weight:600; cursor:pointer;
+  transition:background .16s var(--ease-soft), color .16s var(--ease-soft);
+}
+.pay__btab:hover { color:var(--paper); }
+.pay__btab--on { background:var(--brass); color:var(--ink); font-weight:700; }
+.pay__grid { display:grid; grid-template-columns:1fr; gap:16px; }
+.pay__peek-links { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:6px; }
+.pay__peek .pay__peek-links .pay__link { display:inline; margin:0; }
+@media (min-width: 820px) {
+  .pay__panel--wide { max-width:920px; padding:0 28px 24px; }
+  .pay__grid { grid-template-columns:1.05fr 1fr; gap:24px; align-items:start; }
+  .pay__col-media { order:-1; position:sticky; top:12px; }
+  .pay__grid .pay__clip { flex:0 0 31.5%; width:31.5%; }
+  .pay__grid .pay__note-wrap { flex:0 0 47%; }
+  .pay__grid .pay__trust { margin-top:16px; }
+}
+.viewer__disc {
+  flex:none; padding:5px 14px; font-size:11.5px; line-height:1.35; text-align:center;
+  color:var(--paper-dim); background:rgba(255,255,255,.035); border-bottom:1px solid var(--line);
+}
+.viewer[data-read="sepia"] .viewer__disc { color:#5a4d3b; background:rgba(90,77,59,.08); border-color:rgba(90,77,59,.18); }
+.viewer[data-read="light"] .viewer__disc { color:#4a4f5a; background:rgba(0,0,0,.04); border-color:rgba(0,0,0,.1); }

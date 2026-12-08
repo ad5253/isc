@@ -2650,12 +2650,73 @@
         const k = Number(li.dataset.s);
         li.classList.toggle("is-done", k < n); li.classList.toggle("is-now", k === n);
       });
-      const p = modal.querySelector(".pay__panel"); if (p) p.scrollTop = 0; modal.scrollTop = 0;
+      const p = modal.querySelector(".pay__panel");
+      if (p) { p.classList.toggle("pay__panel--wide", n === 0); p.scrollTop = 0; }
+      modal.scrollTop = 0;
       const f = { 1: fEmail, 2: fCode, 3: fName }[n]; if (f) setTimeout(() => { try { f.focus(); } catch {} }, 60);
       if (n === 3) loadTerms();
       if (n === 4) { renderPay(); try { checkBackupQr(); } catch {} }
       try { pingStep(n); } catch {}
     };
+    let previewBoard = "ALL";
+    const TICK_SVG = '<svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const PREVIEW_COPY = {
+      ALL: {
+        name: "Class 12 Access \u00b7 ISC & CBSE",
+        sub: "Full Class 12 chapter notes, formula sheets, and 3D practical labs for both CBSE & ISC in one place \u2014 until 30 June 2027.",
+        chips: "<li><b>37+</b> 3D labs</li><li><b>3</b> subjects</li><li>Works on <b>phone &amp; laptop</b></li>",
+        cta: "Get instant access till June 2027",
+        ticks: [
+          "<b>CBSE &amp; ISC covered:</b> 13 Maths, 14 Physics &amp; 10 Chemistry chapter notes + formula sheets",
+          "<b>Interactive 3D Virtual Labs:</b> 15 CBSE / 12 ISC Physics + 20 Chemistry practicals &amp; Exam Mode",
+          "Worked textbook solutions (ISC) &amp; rolling CBSE practical updates before Jan\u2013Feb 2027 exams",
+          "Works smoothly on phones, tablets &amp; laptops with your own private login"
+        ]
+      },
+      CBSE: {
+        name: "CBSE Class 12 Access",
+        sub: "Complete Class 12 CBSE Maths, Physics & Chemistry notes, formula sheets & 37 CBSE-matched 3D virtual labs until 30 June 2027.",
+        chips: "<li><b>37</b> CBSE 3D labs</li><li><b>37</b> chapters notes</li><li>New labs added <b>free</b></li>",
+        cta: "Join CBSE Class 12 till June 2027",
+        ticks: [
+          "<b>Full Notes &amp; Formula Sheets:</b> 13 Maths, 14 Physics &amp; 10 Chemistry chapters aligned with CBSE 2027",
+          "<b>37 Live 3D Practicals:</b> 15 Physics Experiments + 2 Activities + 18 Chemistry Experiments + 2 Exam Modes",
+          "Remaining CBSE Chemistry salt/practical labs added free in upcoming batches before practicals",
+          "Works smoothly on phones &amp; laptops with Viva quiz, observation tables &amp; Print Journal"
+        ]
+      },
+      ISC: {
+        name: "ISC Class 12 Access",
+        sub: "Complete ISC 2027 chapter notes, formula sheets, textbook worked solutions & all 36 interactive 3D practical labs until 30 June 2027.",
+        chips: "<li><b>36</b> ISC 3D labs</li><li>Notes + <b>Solutions</b></li><li>Works on <b>phone &amp; laptop</b></li>",
+        cta: "Join ISC Class 12 till June 2027",
+        ticks: [
+          "<b>Complete ISC 2027 Coverage:</b> Handwritten &amp; typed chapter notes + formula sheets for all 3 subjects",
+          "<b>Worked Textbook Solutions:</b> Full chapter-wise solutions + Physics Derivations included",
+          "<b>All 36 3D Virtual Labs:</b> 12 Physics + 24 Chemistry labs with Practice, Exam Mode &amp; Print Journal",
+          "Works smoothly on phones, tablets &amp; laptops with your own private login"
+        ]
+      }
+    };
+    const setPreviewBoard = (b) => {
+      previewBoard = b === "CBSE" || b === "ISC" ? b : "ALL";
+      const tabs = $$("payPreviewBoard");
+      if (tabs) tabs.querySelectorAll("[data-pboard]").forEach((btn) => {
+        const on = btn.dataset.pboard === previewBoard;
+        btn.classList.toggle("pay__btab--on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const c = PREVIEW_COPY[previewBoard];
+      if ($$("payPlanName")) $$("payPlanName").textContent = c.name;
+      if ($$("payPlanSub")) $$("payPlanSub").textContent = c.sub;
+      if ($$("payChips")) $$("payChips").innerHTML = c.chips;
+      if ($$("payStart")) $$("payStart").textContent = c.cta;
+      if ($$("payTicksList")) $$("payTicksList").innerHTML = c.ticks.map((t) => `<li>${TICK_SVG}<span>${t}</span></li>`).join("");
+    };
+    if ($$("payPreviewBoard")) $$("payPreviewBoard").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pboard]"); if (!btn) return;
+      setPreviewBoard(btn.dataset.pboard);
+    });
     // ── Terms must be read to the end before the box can be ticked ──
     const TERMS_VERSION = "2026-12-02";
     const termsBox = $$("payTermsBox"), termsHint = $$("payTermsHint");
@@ -2750,7 +2811,10 @@
     $$("payClose").addEventListener("click", close);
     $$("payOverlay").addEventListener("click", close);
     $$("payDone").addEventListener("click", close);
-    $$("payStart").addEventListener("click", () => go(1));
+    $$("payStart").addEventListener("click", () => {
+      if ((previewBoard === "CBSE" || previewBoard === "ISC") && !(fBoard && fBoard.value)) setPayBoard(previewBoard);
+      go(1);
+    });
     modal.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { if (!busy) go(Number(b.dataset.go)); }));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("hidden")) { if (demoWrap && !demoWrap.classList.contains("hidden")) closeDemo(); else close(); } });
     $$("payEye").addEventListener("click", (e) => {
@@ -8265,7 +8329,7 @@
   const load = (src) => new Promise((res) => { if (document.querySelector('script[data-prac="' + src + '"]')) return res(); const el = document.createElement("script"); el.src = src; el.async = true; el.dataset.prac = src; el.onload = el.onerror = () => res(); document.head.appendChild(el); });
   let ready = null;
   const getLists = () => (ready = ready || Promise.all([load("practicals/experiments.js"), load("practicals/chem-experiments.js")]).then(() => ({ phy: window.PHYSICS_EXPERIMENTS || [], chem: window.CHEMISTRY_EXPERIMENTS || [] })));
-  const rows = (arr) => arr.map((x, i) => `<li><span class="prl__n">${esc2(x.num != null ? x.num : i + 1)}</span><span class="prl__t">${esc2(x.title)}${x.tag ? ` <em>${esc2(x.tag)}</em>` : ""}</span></li>`).join("");
+  const rows = (arr) => arr.map((x, i) => `<li><span class="prl__n">${esc2(x.num != null ? x.num : i + 1)}</span><span class="prl__t">${esc2(x.title)}${x.boards && x.boards.length === 1 ? ` <em>${esc2(x.boards[0])}</em>` : ""}${x.tag ? ` <em>${esc2(x.tag)}</em>` : ""}</span></li>`).join("");
   async function show() {
     const m = document.getElementById("gm"), b = document.getElementById("gmBody"); if (!m || !b) return;
     b.innerHTML = '<h3 class="gm__h">Practicals</h3><p class="gm__p">Loading&hellip;</p>'; m.classList.remove("hidden");
@@ -8286,14 +8350,14 @@
 
 // ── "CBSE student?" window ──
 (function () {
-  const MSG_TEXT = "Yes! CBSE Class 12 Maths, Physics, and Chemistry notes and formula sheets are fully covered. Right now, 20 Chemistry and 10 Physics practicals matching CBSE are already live, and the remaining CBSE-specific 3D labs are being added in batches before your Jan\u2013Feb 2027 practical exams.";
+  const MSG_TEXT = "Yes! CBSE Class 12 Maths, Physics, and Chemistry notes and formula sheets are fully covered. Right now, 17 Physics and 20 Chemistry practicals matching CBSE are already live, and the remaining CBSE Chemistry labs are being added in batches before your Jan\u2013Feb 2027 practical exams.";
   const WA = "https://wa.me/917405806352?text=" + encodeURIComponent("Hi, I am a CBSE Class 12 student and have a question about the Class 12 Portal.");
   function show() {
     const m = document.getElementById("gm"), b = document.getElementById("gmBody"), x = document.getElementById("gmClose"); if (!m || !b) return;
     if (x) x.classList.remove("hidden");
     b.innerHTML = `<h3 class="gm__h">CBSE Class 12 students welcome</h3>
       <div class="cbse-ok"><strong>You are fully covered.</strong> ${MSG_TEXT}</div>
-      <div class="prl"><h4>What you get right away</h4><ol><li><span class="prl__n">13</span><span class="prl__t">Maths chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">14</span><span class="prl__t">Physics chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">10</span><span class="prl__t">Chemistry chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">30</span><span class="prl__t">CBSE-matched 3D Physics &amp; Chemistry Labs live now + new CBSE labs added in batches</span></li></ol></div>
+      <div class="prl"><h4>What you get right away</h4><ol><li><span class="prl__n">13</span><span class="prl__t">Maths chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">14</span><span class="prl__t">Physics chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">10</span><span class="prl__t">Chemistry chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">37</span><span class="prl__t">CBSE-matched 3D Physics &amp; Chemistry Labs live now (17 Physics + 20 Chemistry) + new Chemistry labs added in batches</span></li></ol></div>
       <a class="cbse-help" href="${WA}" target="_blank" rel="noopener">Questions about CBSE? Message us on WhatsApp</a>`;
     m.classList.remove("hidden");
   }
