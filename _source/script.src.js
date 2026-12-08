@@ -908,8 +908,72 @@
   //  Stored as JSON {name, ts} rather than a bare name, so we can
   //  also expire it after SITE_CONFIG.session.expiryMinutes if that
   //  same tab is just left open and idle for a long stretch.
+  function normBoardLocal(b) {
+    const s = String(b || "").trim().toUpperCase();
+    return (s === "ISC" || s === "CBSE") ? s : "";
+  }
+  function boardNormName(n) {
+    return String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+  }
+  function getBoardLocal(name) {
+    const key = boardNormName(name || currentName);
+    if (!key) return "";
+    try { return normBoardLocal(localStorage.getItem("c12_board_" + key) || ""); } catch { return ""; }
+  }
+  function saveBoardLocal(name, board) {
+    const b = normBoardLocal(board), key = boardNormName(name || currentName);
+    if (!key) return;
+    try {
+      if (b) localStorage.setItem("c12_board_" + key, b);
+      else localStorage.removeItem("c12_board_" + key);
+      const raw = sessionStorage.getItem("c12_name");
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s && boardNormName(s.name) === key) {
+          s.board = b;
+          sessionStorage.setItem("c12_name", JSON.stringify(s));
+        }
+      }
+    } catch {}
+  }
+  function cleanMathsFileName(s) {
+    return String(s || "")
+      .replace(/^6\.Apllications of derivatives Notes$/i, "6. Applications of Derivatives Notes")
+      .replace(/^13\.Probsbilty Formulas$/i, "13. Probability Formulas");
+  }
+  function applyBoardContentFilter(name) {
+    const board = getBoardLocal(name || currentName);
+    try {
+      (SITE_CONFIG.subjects || []).forEach((s) => {
+        if (!s.__rawSubfolders) {
+          s.__rawSubfolders = (s.subfolders || []).map((f) => ({
+            id: f.id,
+            name: f.name,
+            files: (f.files || []).map((x) => Object.assign({}, x, { name: cleanMathsFileName(x.name) }))
+          }));
+        }
+        const out = [];
+        s.__rawSubfolders.forEach((f) => {
+          if (board === "CBSE" && /\bsolutions\b/i.test((f.name || "") + " " + (f.id || ""))) return;
+          const rawFiles = f.files || [];
+          const kept = board === "CBSE"
+            ? rawFiles.filter((x) => !/ISC\s+Physics\s+Derivations\s+2027/i.test((x.name || "") + " " + (x.path || "")))
+            : rawFiles.slice();
+          if (board === "CBSE" && rawFiles.length && !kept.length) return;
+          out.push({
+            id: f.id,
+            name: f.name,
+            files: kept.map((x) => Object.assign({}, x, { name: cleanMathsFileName(x.name) }))
+          });
+        });
+        s.subfolders = out;
+      });
+    } catch (e) {}
+  }
+
   function saveSession(name, sid) {
-    sessionStorage.setItem("c12_name", JSON.stringify({ name, ts: Date.now(), sid }));
+    const board = getBoardLocal(name);
+    sessionStorage.setItem("c12_name", JSON.stringify({ name, ts: Date.now(), sid, board }));
   }
 
   // Reads back the sessionId saved alongside the name, so a plain page
@@ -1555,7 +1619,7 @@
     const r = await pinApi({ op: "set", name, pin });
     if (!r) { showGateError("The server didn't answer in time. Nothing was lost, just press the button again."); return "wait"; }
     if (r.ok && r.dt) {
-      lastLoginPw = pin; setDt(name, r.dt); rememberHasPassword(name);
+      lastLoginPw = pin; setDt(name, r.dt); if (r.board) saveBoardLocal(name, r.board); rememberHasPassword(name);
       cachedLoginCheck = null;
       leaveCreateMode(); resetPinUI(true);
       return "ok";
@@ -1576,6 +1640,7 @@
     if (!(lc && lc.answered && lc.hasPassword)) {
       const st = await pinApi({ op: "state", name });
       if (!st) { showGateError("The server didn't answer in time. Just press Sign in again."); return "wait"; }
+      if (st.ok && st.board) saveBoardLocal(name, st.board);
       if (st.ok && st.state === "none") { enterCreateMode(name); showGateError(NO_PW_MSG); return "wait"; }
       if (st.ok && st.state === "trusted") return "ok";
     }
@@ -1589,7 +1654,7 @@
     else r = await pinApi({ op: "check", name, pin });
     if (!r || !r.ok) { noteLoginFail(name, "check_failed"); showGateError("The server didn't answer in time. Nothing was lost — just press Sign in again."); return "wait"; }
     if (r.valid && !r.dt) { enterCreateMode(name); showGateError(NO_PW_MSG); return "wait"; }   // no password stored for this name (e.g. just reset)
-    if (r.valid) { setDt(name, r.dt); rememberHasPassword(name); resetPinUI(true); return "ok"; }
+    if (r.valid) { setDt(name, r.dt); if (r.board) saveBoardLocal(name, r.board); rememberHasPassword(name); resetPinUI(true); return "ok"; }
     gatePinInput.value = "";
     gatePinInput.focus();
     if (r.locked) showGateError(`Too many wrong tries. Try again in ${r.locked} minute${r.locked === 1 ? "" : "s"}, or tap Forgot password.`);
@@ -1957,24 +2022,30 @@
       SITE_CONFIG.subjects.forEach((s) => {
         const liveSubfolders = data.catalog[s.id];
         if (liveSubfolders && liveSubfolders.length) {
-          s.subfolders = liveSubfolders.map((f) => {
-            const existing = (s.subfolders || []).find((oldF) => oldF.name.toLowerCase() === f.name.toLowerCase() || (oldF.id && f.id && oldF.id === f.id));
+          const prevRaw = s.__rawSubfolders || s.subfolders || [];
+          const nextRaw = liveSubfolders.map((f) => {
+            const existing = prevRaw.find((oldF) => oldF.name.toLowerCase() === f.name.toLowerCase() || (oldF.id && f.id && oldF.id === f.id));
             const id = f.id || (existing && existing.id) || (s.id + "-" + f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
             return {
               id: id,
               name: f.name,
-              files: f.files || []
+              files: (f.files || []).map((x) => Object.assign({}, x, { name: cleanMathsFileName(x.name) }))
             };
           });
+          s.__rawSubfolders = nextRaw;
+          s.subfolders = nextRaw;
         }
       });
     } catch {
       // network hiccup — config.js's existing hardcoded list stands in as-is, site still works
     }
+    applyBoardContentFilter(currentName);
     sortSubjectsNaturally();
   }
 
   async function showApp(name) {
+    currentName = name;
+    applyBoardContentFilter(name);
     sortSubjectsNaturally();
     try { sessionStorage.setItem("c12_authok", String(Date.now())); } catch (e) {}
     currentName = name;
@@ -2011,6 +2082,7 @@
     // Sent here by a Practicals page because they weren't signed in: now they are, so take them back.
     const nextPath = qs.get("next");
     if (nextPath && /^practicals\/[a-z0-9\/_-]*$/i.test(nextPath)) {
+      if (!getBoardLocal(name)) await ensureStudentBoard(name);
       location.replace(APP_BASE + nextPath);
       return;
     }
@@ -2036,6 +2108,7 @@
       }
       if (requestedView || requestedQuery) { try { history.replaceState(history.state, "", location.pathname); } catch (e) {} }
     }
+    ensureStudentBoard(name);
     fetchAndApplyCatalog().then(() => {
       // The page is already on screen — redraw quietly (no second intro animation).
       document.body.classList.add("no-anim");
@@ -2545,14 +2618,28 @@
     if (!modal || !openBtn) return;
     const $$ = (id) => document.getElementById(id);
     const prog = $$("payProgress");
-    const fEmail = $$("payEmail"), fPhone = $$("payPhone"), fCode = $$("payCode"), fName = $$("payName"), fPw = $$("payPw"), fPw2 = $$("payPw2"), fAgree = $$("payAgree"), fUtr = $$("payUtr"), fTrap = $$("payWebsite");
+    const fEmail = $$("payEmail"), fPhone = $$("payPhone"), fBoard = $$("payBoard"), fCode = $$("payCode"), fName = $$("payName"), fPw = $$("payPw"), fPw2 = $$("payPw2"), fAgree = $$("payAgree"), fUtr = $$("payUtr"), fTrap = $$("payWebsite");
     const endpoint = () => (SITE_CONFIG.logging && SITE_CONFIG.logging.endpoint) || "";
     let opener = null, busy = false, vtoken = "", cur = 0, resendTimer = null;
 
     const showErr = (n, m) => { const e = $$("payE" + n); e.textContent = m; e.classList.remove("hidden"); };
     const clrErr = () => { for (let i = 1; i <= 4; i++) $$("payE" + i).classList.add("hidden"); };
+    const setPayBoard = (val) => {
+      val = normBoardLocal(val);
+      if (fBoard) fBoard.value = val;
+      const wrap = $$("payBoardPick");
+      if (wrap) wrap.querySelectorAll("[data-board]").forEach((btn) => {
+        const on = btn.dataset.board === val;
+        btn.classList.toggle("pay__board--on", on);
+        btn.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    };
+    if ($$("payBoardPick")) $$("payBoardPick").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-board]"); if (!b) return;
+      setPayBoard(b.dataset.board); clrErr();
+    });
     const SU_KEY = "c12_signup_draft";
-    const saveDraft = (n) => { try { if (n >= 1 && n <= 4) localStorage.setItem(SU_KEY, JSON.stringify({ n, t: Date.now(), email: fEmail.value, phone: fPhone.value, name: fName.value, utr: fUtr.value, promo: promo ? promo.code : "" })); } catch {} };
+    const saveDraft = (n) => { try { if (n >= 1 && n <= 4) localStorage.setItem(SU_KEY, JSON.stringify({ n, t: Date.now(), board: fBoard ? fBoard.value : "", email: fEmail.value, phone: fPhone.value, name: fName.value, utr: fUtr.value, promo: promo ? promo.code : "" })); } catch {} };
     const dropDraft = () => { try { localStorage.removeItem(SU_KEY); } catch {} };
     const go = (n) => {
       saveDraft(n); if (n === 5) dropDraft();
@@ -2702,6 +2789,7 @@
         const d = JSON.parse(localStorage.getItem(SU_KEY) || "null");
         if (!d || Date.now() - d.t > 86400000 || !(d.n >= 2)) return;
         fEmail.value = d.email || ""; fPhone.value = d.phone || ""; fName.value = d.name || ""; fUtr.value = d.utr || "";
+        if (d.board) setPayBoard(d.board);
         if (d.promo && !promo) applyPromo(d.promo);
         setTimeout(() => { go(3); showErr(3, "Welcome back! Your details are filled in \u2014 type your password again to continue."); }, 50);
       } catch {}
@@ -2719,13 +2807,12 @@
     const MAIN_PAY = { vpa: "7405806352@fam", pn: "Adnan%20Merchant" }, BACKUP_PAY = { vpa: "zaitun.engineers@okaxis", pn: "Abbas%20Merchant" };
     let useBackup = false, pickedByUser = false;
     const payee = () => (useBackup ? BACKUP_PAY : MAIN_PAY);
-    const upiUrl = () => "upi://pay?pa=" + payee().vpa + "&pn=" + payee().pn + "&am=" + amountNow() + ".00&cu=INR&tn=ISC%20Portal%20Access";
+    const upiUrl = () => "upi://pay?pa=" + payee().vpa + "&pn=" + payee().pn + "&am=" + amountNow() + ".00&cu=INR&tn=Class%2012%20Portal%20Access";
     function renderPay() {
       const a = amountNow();
       $$("payPlanPrice").textContent = rupee(a);
       $$("payPlanList").textContent = rupee(promo ? PRICE : LIST_PRICE);
-      const sl = $$("paySaleNote"); if (sl) { sl.classList.toggle("hidden", !SALE_ON); const leftMs = Date.parse("2026-12-10T23:59:59+05:30") - Date.now(), dLeft = Math.ceil(leftMs / 86400000);
-        sl.textContent = leftMs > 0 ? "Sale price \u00b7 " + (dLeft <= 1 ? "ends today" : "ends in " + dLeft + " days") + " (10 December 2026)" : "Exam-season price \u00b7 goes up very soon"; }
+      const sl = $$("paySaleNote"); if (sl) { sl.classList.toggle("hidden", !SALE_ON); sl.textContent = "Exam-season price \u00b7 goes up very soon"; }
       $$("payH").textContent = "Pay " + rupee(a);
       $$("payLeadAmt").textContent = rupee(a);
       $$("payAmtTxt").textContent = rupee(a);
@@ -2852,6 +2939,8 @@
       const email = fEmail.value.trim(), phone = fPhone.value.trim();
       // 4 Dec 2026: no email code any more. The email is optional; if typed it only has to look right.
       if (!fromResend) {
+        const board = normBoardLocal(fBoard ? fBoard.value : "");
+        if (!board) return showErr(1, "Please select your board (ISC or CBSE).");
         const V = window.__c12v;
         const pc = V.phone(phone); if (!pc.ok) return showErr(1, MSG.bad_phone);
         fPhone.value = pc.num;
@@ -2948,21 +3037,22 @@
     };
     $$("payF4").addEventListener("submit", async (e) => {
       e.preventDefault(); if (busy) return; clrErr();
-      const noEmail = noEmailBox.checked, noPhone = noPhoneBox.checked;
+      const noEmail = noEmailBox.checked, noPhone = noPhoneBox.checked, board = normBoardLocal(fBoard ? fBoard.value : "");
       const name = fName.value.replace(/\s+/g, " ").trim(), email = noEmail ? "" : fEmail.value.trim(), phone = noPhone ? "" : (window.__c12v.phone(fPhone.value).num || fPhone.value.replace(/[^0-9+]/g, "")), utr = fUtr.value.replace(/\s+/g, "");
       if (utr && /^T\d{15,}$/i.test(utr)) return showErr(4, MSG.phonepe_id);
       if (utr && !/^\d{12}$/.test(utr)) return showErr(4, MSG.bad_utr);
       lock($$("payB4"), true, "Submitting…");
-      const res = await post({ type: "signup", name, email, phone, utr, password: fPw.value, agree: true, terms: TERMS_VERSION, vtoken, noEmail, noPhone, website: fTrap.value, promo: promo ? promo.code : "" });
+      const res = await post({ type: "signup", name, email, phone, board, utr, password: fPw.value, agree: true, terms: TERMS_VERSION, vtoken, noEmail, noPhone, website: fTrap.value, promo: promo ? promo.code : "" });
       lock($$("payB4"), false);
       if (!res) return showErr(4, NET + " If it keeps failing, WhatsApp 7405806352 with your transaction ID.");
       if (res.ok || res.error === "already_pending") {
         fPw.value = ""; fPw2.value = "";
+        if (board) saveBoardLocal(name, board);
         $$("payDoneEmail").textContent = email || "(no email added)";
         if ($$("payDoneUser")) $$("payDoneUser").textContent = name;
         dropDraft();
         watchApproval(name, res);
-        $$("payWaLink").href = "https://wa.me/917405806352?text=" + encodeURIComponent("Hi, I paid Rs " + amountNow() + " for ISC Portal access (valid till 30 June 2027).\nUsername: " + name + "\nEmail: " + email + "\nUTR: " + (utr || "(attached screenshot)"));
+        $$("payWaLink").href = "https://wa.me/917405806352?text=" + encodeURIComponent("Hi, I paid Rs " + amountNow() + " for Class 12 Portal access" + (board ? " (" + board + ")" : "") + " (valid till 30 June 2027).\nUsername: " + name + "\nEmail: " + email + "\nUTR: " + (utr || "(attached screenshot)"));
         go(5); return;
       }
       if (res.error === "bad_promo") { clearPromo(); go(0); return; }
@@ -5492,7 +5582,7 @@
 
   function adminErrText() { return lastAdminError || "Couldn't reach the server."; }
 
-  const SITE_BUILD = "2026-12-06-r2";
+  const SITE_BUILD = "2026-12-08-r1";
   const bundleCache = {};
   async function adminFetch(action, params) {
     lastAdminError = "";
@@ -6396,7 +6486,7 @@
         return `<div class="adm-req adm-item" data-name="${esc(q.name)}">
           <label class="adm-check"><input type="checkbox" class="adm-row__check" data-act="select" ${queueSel.has(q.name) ? "checked" : ""} aria-label="Select ${esc(q.name)}"></label>
           <div class="adm-row__main">
-            <div class="adm-row__title">${esc(q.name)} <span class="adm-tag adm-tag--good">${money(q.amount || 249)}</span>${q.promo ? ` <span class="adm-tag adm-tag--brass">${esc(q.promo)}</span>` : ""}</div>
+            <div class="adm-row__title">${esc(q.name)} ${q.board ? `<span class="adm-tag adm-tag--brass">${esc(q.board)}</span> ` : ""}<span class="adm-tag adm-tag--good">${money(q.amount || 249)}</span>${q.promo ? ` <span class="adm-tag adm-tag--brass">${esc(q.promo)}</span>` : ""}</div>
             <div class="adm-row__meta">
               <span>${whenHtml(q.lastAttempt)}</span>
               ${q.utr ? `<span class="adm-tag adm-tag--brass">UTR ${esc(q.utr)}</span>` : '<span class="adm-tag">no UTR given</span>'}
@@ -6408,7 +6498,7 @@
           </div>
           <div class="adm-req__actions">
             <button type="button" class="adm-btn adm-btn--good adm-btn--sm" data-act="approve">Approve</button>
-            ${waLink(q.phone) ? `<a class="adm-btn adm-btn--ghost adm-btn--sm" href="${esc(waLink(q.phone, "Hi " + titleCase(q.name) + ", thank you for your payment! Your access to the ISC Class 12 Portal is now active until 30 June 2027. Sign in at https://ad5253.github.io/isc/ with your username and the password you chose. If you need any help, just reply here. \u2013 Team"))}" target="_blank" rel="noopener">WhatsApp approval</a>` : ""}
+            ${waLink(q.phone) ? `<a class="adm-btn adm-btn--ghost adm-btn--sm" href="${esc(waLink(q.phone, "Hi " + titleCase(q.name) + ", thank you for your payment! Your access to the Class 12 Portal is now active until 30 June 2027. Sign in at https://ad5253.github.io/isc/ with your username and the password you chose. If you need any help, just reply here. \u2013 Team"))}" target="_blank" rel="noopener">WhatsApp approval</a>` : ""}
             <button type="button" class="adm-btn adm-btn--danger-ghost adm-btn--sm" data-act="reject">Reject</button>
           </div></div>`;
       }).join("");
@@ -6538,14 +6628,14 @@
     const name = v("admPaidName");
     if (!name) return show("Please type the student's name.", true);
     btn.disabled = true; show("Adding\u2026");
-    const res = await adminFetch("addPaidStudent", { name, phone: v("admPaidPhone"), email: v("admPaidEmail"), amount: v("admPaidAmount"), password: v("admPaidPw"), payId: v("admPaidPayId") });
+    const res = await adminFetch("addPaidStudent", { name, board: v("admPaidBoard"), phone: v("admPaidPhone"), email: v("admPaidEmail"), amount: v("admPaidAmount"), password: v("admPaidPw"), payId: v("admPaidPayId") });
     btn.disabled = false;
     if (!res || res.ok === false) { show(esc((res && res.error) || adminErrText() || "Could not add."), true); return; }
     if (res.upgraded || (res.fromApprovals && !res.password)) {
       show(res.upgraded
         ? `<b>${esc(res.name)}</b> already had access, so they are now marked <b>paid</b> (\u20b9${res.amount}). Their password is unchanged.`
         : `<b>${esc(res.name)}</b> was waiting in Approvals and is now approved and paid (\u20b9${res.amount}). They sign in with the password they chose at sign-up.`);
-      ["admPaidName", "admPaidPhone", "admPaidEmail", "admPaidPw", "admPaidPayId"].forEach((id) => { if ($id(id)) $id(id).value = ""; });
+      ["admPaidName", "admPaidBoard", "admPaidPhone", "admPaidEmail", "admPaidPw", "admPaidPayId"].forEach((id) => { if ($id(id)) $id(id).value = ""; });
       if ($id("admPaidLinked")) $id("admPaidLinked").classList.add("hidden");
       showToast(`${res.name} is paid.`); loadTodo(); if (S.paid) loadPaidList(); refreshAdmin(); return;
     }
@@ -6563,7 +6653,7 @@
   // ── To-do (4 Dec 2026): everything that needs you, in one place ──
   const todoUI = { noAccessLoaded: false, hideSuggest: new Set() };
   function waitingToQueue(w) {
-    return (w || []).map((x) => ({ name: x.name, kind: "paid", phone: x.phone, email: x.email, utr: x.utr, amount: x.amount, promo: x.promo, lastAttempt: x.time, count: 1, suggest: x.suggest || null, dupUtr: x.dupUtr || [] }));
+    return (w || []).map((x) => ({ name: x.name, board: x.board || "", kind: "paid", phone: x.phone, email: x.email, utr: x.utr, amount: x.amount, promo: x.promo, lastAttempt: x.time, count: 1, suggest: x.suggest || null, dupUtr: x.dupUtr || [] }));
   }
   async function loadTodo(full) {
     const d = await adminFetch("todoData", full ? { full: "1" } : undefined);
@@ -6772,7 +6862,7 @@
     box.innerHTML = `<div class="adm-trow adm-trow--head"><span>Student</span><span>Amount</span><span>Contact</span><span>UTR</span><span>When / how</span></div>` + list.map((p) => {
       const wa = waLink(p.phone);
       return `<div class="adm-trow" data-name="${esc(p.name)}" data-status="${esc(p.status)}" tabindex="0">
-        <span class="adm-trow__name"><b>${esc(p.name)}</b> ${stTag(p)}${p.hidden && p.status !== "refunded" ? ' <span class="adm-tag">hidden</span>' : ""}${p.issue ? ` <span class="adm-tag adm-tag--bad">${esc(p.issue)}</span>` : ""}${(p.otherNames || []).length ? `<small>also: ${esc(p.otherNames.join(", "))}</small>` : ""}${p.status === "didntpay" ? ` <button type="button" class="adm-mini" data-restore="${p.row}">Restore</button>` : ""}</span>
+        <span class="adm-trow__name"><b>${esc(p.name)}</b> ${stTag(p)}${p.board ? ` <span class="adm-tag adm-tag--brass">${esc(p.board)}</span>` : ""}${p.hidden && p.status !== "refunded" ? ' <span class="adm-tag">hidden</span>' : ""}${p.issue ? ` <span class="adm-tag adm-tag--bad">${esc(p.issue)}</span>` : ""}${(p.otherNames || []).length ? `<small>also: ${esc(p.otherNames.join(", "))}</small>` : ""}${p.status === "didntpay" ? ` <button type="button" class="adm-mini" data-restore="${p.row}">Restore</button>` : ""}</span>
         <span class="adm-trow__amt">${money(p.amount)}${p.promo ? ` <small>${esc(p.promo)}</small>` : ""}</span>
         <span class="adm-trow__contact">${p.phone ? (wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener">${esc(p.phone)}</a>` : esc(p.phone)) : "<i>no phone</i>"}${p.email ? `<small>${esc(p.email)}</small>` : ""}</span>
         <span class="adm-trow__utr">${p.utr ? esc(p.utr) : "<i>none</i>"}${p.payer ? `<small>paid by ${esc(p.payer)}</small>` : ""}</span>
@@ -6842,6 +6932,7 @@
             ${live ? '<span class="adm-tag adm-tag--good">online</span>' : ""}
             ${p.hidden ? '<span class="adm-tag adm-tag--bad">hidden</span>' : p.suspended ? '<span class="adm-tag adm-tag--bad">suspended</span>' : ""}
             <span class="adm-tag ${p.plan === "paid" ? "adm-tag--good" : ""}">${p.plan === "paid" ? "paid" : "free"}</span>
+            ${p.board ? `<span class="adm-tag adm-tag--brass">${esc(p.board)}</span>` : ""}
             ${p.expiresAt ? `<span class="adm-tag adm-tag--brass">expires ${esc(new Date(p.expiresAt).toLocaleDateString())}</span>` : ""}
           </div>
           ${aka}
@@ -7074,6 +7165,7 @@
         <div class="adm-acct__r"><span>Username</span><b>${esc(person.name || name)}</b></div>
         <div class="adm-acct__r"><span>Other names</span><div>${(person.aliases || []).map((a) => `<span class="adm-tag">${esc(a)} <button type="button" class="adm-x" data-dact="unlink" data-alias="${esc(a)}" title="Unlink ${esc(a)}">\u00D7</button></span>`).join(" ") || '<i class="adm-muted">none</i>'} <button type="button" class="adm-mini" data-dact="linkname">+ Link another name</button></div></div>
         <div class="adm-acct__r"><span>Plan</span><div>${person.plan === "paid" ? `<span class="adm-tag adm-tag--good">paid</span> ${money(person.paidTotal || 0)}` : person.plan === "refunded" ? '<span class="adm-tag adm-tag--bad">refunded</span>' : '<span class="adm-tag">free</span>'}</div></div>
+        <div class="adm-acct__r"><span>Board</span><div>${person.board ? `<span class="adm-tag adm-tag--brass">${esc(person.board)}</span>` : '<i class="adm-muted">not selected</i>'} ${person.board ? `<button type="button" class="adm-mini" data-dact="setboard" data-board="${person.board === "CBSE" ? "ISC" : "CBSE"}">Switch to ${person.board === "CBSE" ? "ISC" : "CBSE"}</button>` : `<button type="button" class="adm-mini" data-dact="setboard" data-board="ISC">Set ISC</button> <button type="button" class="adm-mini" data-dact="setboard" data-board="CBSE">Set CBSE</button>`}</div></div>
         <div class="adm-acct__r"><span>Payments</span><div>${pays.length ? pays.map((p) => `<div>${money(p.amount)} from ${esc(p.payer || "?")} \u00B7 ${esc(dd(p.at))}${p.utr ? ` \u00B7 UTR ${esc(p.utr)}` : ""}</div>`).join("") : '<i class="adm-muted">none linked</i>'}</div></div>
         <div class="adm-acct__r"><span>Phone</span><div>${person.phone ? (waLink(person.phone) ? `<a href="${esc(waLink(person.phone))}" target="_blank" rel="noopener">${esc(person.phone)}</a>` : esc(person.phone)) : '<i class="adm-muted">not added</i>'} <button type="button" class="adm-mini" data-dact="editphone">Edit</button></div></div>
         <div class="adm-acct__r"><span>Email</span><div>${person.email ? esc(person.email) : '<i class="adm-muted">not added</i>'} <button type="button" class="adm-mini" data-dact="editemail">Edit</button></div></div>
@@ -7150,6 +7242,13 @@
         if (await showConfirm(`Remove ${name}'s password? They can create a new one next time they sign in.`, { ok: "Reset password", danger: true })) {
           const r = await act("resetPin", { name }, `Password removed for ${name}.`, `Couldn't reset password for ${name}`);
           if (r) { person.hasPin = false; refreshAdmin(); closeAdminDetail(); }
+        }
+      }
+      else if (k === "setboard") {
+        const nextB = b.dataset.board;
+        if (nextB && await showConfirm(`Set ${name}'s board to ${nextB}?`, { ok: "Save board" })) {
+          const r = await act("adminSetBoard", { name, board: nextB }, `${name} is now set to ${nextB}.`, `Couldn't change board for ${name}`);
+          if (r) { person.board = nextB; refreshAdmin(); openAdminDetail(name); }
         }
       }
       else if (k === "message" && live) sendAdminMessage(live.sessionId, name);
@@ -7445,15 +7544,24 @@
     try { const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), signal: ctl.signal }); return await r.json(); }
     catch { return null; } finally { clearTimeout(timer); }
   }
-  const WA_HELP = "https://wa.me/917405806352?text=" + encodeURIComponent("Hi, I need help with my ISC Class 12 Portal account.");
-  // A small dialog used by the login page (forgot password, check status, admin) and by "My account".
-  function gmOpen(html) {
-    const m = $id("gm"), b = $id("gmBody"); if (!m || !b) return null;
+  let gmLocked = false;
+  const WA_HELP = "https://wa.me/917405806352?text=" + encodeURIComponent("Hi, I need help with my Class 12 Portal account.");
+  // A small dialog used by the login page (forgot password, check status, admin), board lock picker and by "My account".
+  function gmOpen(html, locked) {
+    const m = $id("gm"), b = $id("gmBody"), x = $id("gmClose"); if (!m || !b) return null;
+    gmLocked = !!locked;
+    if (x) x.classList.toggle("hidden", gmLocked);
     b.innerHTML = html; m.classList.remove("hidden");
     const f = b.querySelector("input"); if (f) setTimeout(() => f.focus(), 60);
     return b;
   }
-  function gmClose() { const m = $id("gm"); if (m) m.classList.add("hidden"); }
+  function gmClose(force) {
+    if (gmLocked && !force) return;
+    gmLocked = false;
+    const m = $id("gm"), x = $id("gmClose");
+    if (x) x.classList.remove("hidden");
+    if (m) m.classList.add("hidden");
+  }
   const gmMsg = (b, text, kind) => { const e = b.querySelector(".gm__msg"); if (e) { e.textContent = text; e.className = "gm__msg" + (kind ? " gm__msg--" + kind : ""); } };
   const gmBusy = (btn, on, label) => { if (!btn) return; if (on) { btn.dataset.t = btn.textContent; btn.textContent = label || "Please wait…"; btn.disabled = true; } else { btn.textContent = btn.dataset.t || btn.textContent; btn.disabled = false; } };
 
@@ -7546,8 +7654,8 @@
   function initGateExtras() {
     const fp = $id("gatePinForgot"); if (fp) fp.addEventListener("click", (e) => { e.preventDefault(); openForgot(); });
     const sb = $id("gateStatusBtn"); if (sb) sb.addEventListener("click", openStatus);
-    const x = $id("gmClose"); if (x) x.addEventListener("click", gmClose);
-    const m = $id("gm"); if (m) m.addEventListener("click", (e) => { if (e.target === m) gmClose(); });
+    const x = $id("gmClose"); if (x) x.addEventListener("click", () => gmClose(false));
+    const m = $id("gm"); if (m) m.addEventListener("click", (e) => { if (e.target === m) gmClose(false); });
     const logo = document.querySelector(".am-mark--gate");
     if (logo) {
       let t = 0;
@@ -7560,6 +7668,87 @@
     const ab = $id("accountBtn"); if (ab) ab.addEventListener("click", openMyAccount);
   }
   // ── Students: "My account" ──
+  let boardPickBusy = false;
+  function openLockedBoardPicker(name) {
+    return new Promise((resolve) => {
+      if (boardPickBusy) return resolve(getBoardLocal(name));
+      boardPickBusy = true;
+      let chosen = "";
+      const b = gmOpen(`<h3 class="gm__h">Please select your board</h3>
+        <p class="gm__p">Choose your Class 12 syllabus so we show the right notes, formula sheets, and 3D practical labs for your board.</p>
+        <div class="gm__boards" id="bpWrap" role="radiogroup" aria-label="Select your board">
+          <button type="button" class="gm__board" data-board="ISC" aria-checked="false">ISC <small>CISCE Class 12</small></button>
+          <button type="button" class="gm__board" data-board="CBSE" aria-checked="false">CBSE <small>NCERT Class 12</small></button>
+        </div>
+        <div class="gm__board-warn hidden" id="bpWarn"></div>
+        <button type="button" class="gm__btn" id="bpConfirm" disabled>Confirm board</button>
+        <p class="gm__msg" role="status"></p>
+        <p class="gm__board-wa">Picked the wrong board by mistake? <a href="${WA_HELP}" target="_blank" rel="noopener">WhatsApp us for help</a></p>`, true);
+      if (!b) { boardPickBusy = false; return resolve(""); }
+      const warn = $id("bpWarn"), btn = $id("bpConfirm"), wrap = $id("bpWrap");
+      wrap.addEventListener("click", (e) => {
+        const el = e.target.closest("[data-board]"); if (!el) return;
+        chosen = normBoardLocal(el.dataset.board);
+        wrap.querySelectorAll("[data-board]").forEach((k) => {
+          const on = k.dataset.board === chosen;
+          k.classList.toggle("gm__board--on", on);
+          k.setAttribute("aria-checked", on ? "true" : "false");
+        });
+        warn.innerHTML = `Confirm <b>${esc(chosen)}</b> &mdash; your board cannot be changed later.`;
+        warn.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = `Confirm ${chosen}`;
+        gmMsg(b, "");
+      });
+      btn.addEventListener("click", async () => {
+        if (!chosen) return;
+        gmBusy(btn, true, "Saving…");
+        let device = ""; try { device = await getDeviceId(); } catch {}
+        const r = await corePost({ type: "setBoard", name, pt: getDt(name), device, board: chosen });
+        gmBusy(btn, false);
+        if (r && (r.ok || r.error === "board_locked")) {
+          const finalB = normBoardLocal((r && r.board) || chosen);
+          if (finalB) saveBoardLocal(name, finalB);
+          applyBoardContentFilter(name); sortSubjectsNaturally(); render();
+          boardPickBusy = false;
+          gmClose(true);
+          return resolve(finalB);
+        }
+        gmMsg(b, r && r.error === "unauthorized" ? "Please sign out and sign in again with your password to save your board." : "Couldn't reach the server. Please check your internet and tap Confirm again.", "bad");
+      });
+    });
+  }
+  async function ensureStudentBoard(name) {
+    if (!name) return "";
+    let serverBoard = "", answered = false, missingOnServer = false;
+    if (getDt(name)) {
+      const r = await corePost({ type: "myAccount", name, pt: getDt(name) });
+      if (r && r.ok) {
+        answered = true;
+        if (r.board) serverBoard = normBoardLocal(r.board);
+        else missingOnServer = true;
+      }
+    } else {
+      const st = await pinApi({ op: "state", name });
+      if (st && st.ok) {
+        answered = true;
+        if (st.board) serverBoard = normBoardLocal(st.board);
+        else missingOnServer = true;
+      }
+    }
+    if (answered && serverBoard) {
+      if (serverBoard !== getBoardLocal(name)) {
+        saveBoardLocal(name, serverBoard);
+        applyBoardContentFilter(name); sortSubjectsNaturally(); render();
+      }
+      return serverBoard;
+    }
+    if (answered && missingOnServer) {
+      saveBoardLocal(name, "");
+      return openLockedBoardPicker(name);
+    }
+    return getBoardLocal(name);
+  }
   async function openMyAccount() {
     const b = gmOpen(`<h3 class="gm__h">My account</h3><p class="gm__p">Loading…</p>`);
     if (!b) return;
@@ -7569,6 +7758,7 @@
     b.innerHTML = `<h3 class="gm__h">My account</h3>
       <dl class="gm__dl">
         <dt>Username</dt><dd><b>${esc(r.username)}</b></dd>
+        ${r.board ? `<dt>Board</dt><dd><b>${esc(r.board)}</b></dd>` : ""}
         ${r.otherNames && r.otherNames.length ? `<dt>Also signs in as</dt><dd>${esc(r.otherNames.join(", "))}</dd>` : ""}
         <dt>Plan</dt><dd>${r.plan === "paid" ? `Paid ₹${esc(String(r.paidTotal))}${r.receipt ? ` · receipt ${esc(r.receipt)}` : ""}` : "Free"}</dd>
         <dt>Valid till</dt><dd>${esc(d(r.validTill))}</dd>
@@ -8096,16 +8286,15 @@
 
 // ── "CBSE student?" window ──
 (function () {
-  const PHY = ["Galvanometer resistance by half-deflection, and its figure of merit", "Converting a galvanometer into a voltmeter or an ammeter", "Frequency of AC mains using a sonometer", "Angle of minimum deviation of a prism (i–δ graph)", "Refractive index of a glass slab using a travelling microscope", "Refractive index of a liquid using a concave mirror and a plane mirror", "I–V characteristic of a p-n junction diode (forward and reverse bias)", "Resistance and impedance of an inductor, with and without an iron core", "Using a multimeter: resistance, AC/DC voltage, AC current and continuity", "Assembling a household circuit: three bulbs, three switches and a fuse", "Assembling the components of a given electrical circuit", "Finding and correcting misconnected components in a circuit diagram", "Identifying a diode, LED, resistor and capacitor", "Multimeter test of a diode and an LED", "Effect of light intensity on an LDR", "Refraction and lateral shift of light through a glass slab", "Diffraction of light through a thin slit", "Image formed by a convex lens or concave mirror for different object distances", "Making a lens combination of a given focal length"], CHEM = ["Salt analysis: more cations – Cu²⁺, Fe³⁺, Mn²⁺, Ni²⁺, Co²⁺", "Salt analysis: more anions – S²⁻, SO₃²⁻, NO₂⁻, Br⁻, I⁻, PO₄³⁻", "Preparing lyophilic and lyophobic sols", "Dialysis of a sol", "Emulsions and emulsifying agents", "Paper chromatography of leaf or flower pigments (Rf values)", "Reaction rate: iodide with H₂O₂, or the iodate–sulphite clock reaction", "Thermochemistry: enthalpy of dissolution, neutralisation, or acetone–chloroform hydrogen bonding", "Electrochemistry: Zn/Cu cell potential against concentration", "Tests for unsaturation and for phenol", "Preparation of potash alum"];
-  const WA = "https://wa.me/917405806352?text=" + encodeURIComponent("Hi, I want to help in making the CBSE experiments for the Class 12 portal.");
-  const li = (a) => a.map((t, i) => `<li><span class="prl__n">${i + 1}</span><span class="prl__t">${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span></li>`).join("");
+  const MSG_TEXT = "Yes! CBSE Class 12 Maths, Physics, and Chemistry notes and formula sheets are fully covered. Right now, 20 Chemistry and 10 Physics practicals matching CBSE are already live, and the remaining CBSE-specific 3D labs are being added in batches before your Jan\u2013Feb 2027 practical exams.";
+  const WA = "https://wa.me/917405806352?text=" + encodeURIComponent("Hi, I am a CBSE Class 12 student and have a question about the Class 12 Portal.");
   function show() {
-    const m = document.getElementById("gm"), b = document.getElementById("gmBody"); if (!m || !b) return;
-    b.innerHTML = `<h3 class="gm__h">CBSE student?</h3>
-      <div class="cbse-ok"><strong>You are welcome here.</strong> All 34 ISC practicals are included (12 Physics &middot; 22 Chemistry). About 8 of the 15 CBSE Physics experiments, and most of the Chemistry titration and organic-test experiments, are the same as in CBSE.</div>
-      <p class="gm__p" style="margin:12px 0 4px">We are adding the CBSE experiments now. These are the ones from the CBSE syllabus that are not on the site yet:</p>
-      <div class="prl"><h4>Physics &middot; ${PHY.length}</h4><ol>${li(PHY)}</ol><h4>Chemistry &middot; ${CHEM.length}</h4><ol>${li(CHEM)}</ol></div>
-      <a class="cbse-help" href="${WA}" target="_blank" rel="noopener">Want to help build the CBSE experiments? Message us on WhatsApp</a>`;
+    const m = document.getElementById("gm"), b = document.getElementById("gmBody"), x = document.getElementById("gmClose"); if (!m || !b) return;
+    if (x) x.classList.remove("hidden");
+    b.innerHTML = `<h3 class="gm__h">CBSE Class 12 students welcome</h3>
+      <div class="cbse-ok"><strong>You are fully covered.</strong> ${MSG_TEXT}</div>
+      <div class="prl"><h4>What you get right away</h4><ol><li><span class="prl__n">13</span><span class="prl__t">Maths chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">14</span><span class="prl__t">Physics chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">10</span><span class="prl__t">Chemistry chapters &mdash; full Notes &amp; Formula Sheets</span></li><li><span class="prl__n">30</span><span class="prl__t">CBSE-matched 3D Physics &amp; Chemistry Labs live now + new CBSE labs added in batches</span></li></ol></div>
+      <a class="cbse-help" href="${WA}" target="_blank" rel="noopener">Questions about CBSE? Message us on WhatsApp</a>`;
     m.classList.remove("hidden");
   }
   const wire = () => ["gateCbseBtn", "payCbseBtn"].forEach((id) => { const el = document.getElementById(id); if (el && !el.dataset.w) { el.dataset.w = "1"; el.addEventListener("click", show); } });

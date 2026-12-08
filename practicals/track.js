@@ -5,6 +5,8 @@
    3) Shows a friendly message if 3D graphics don't work, and a "rotate your phone" hint.
    It only ADDS things on top of the lab; it never changes the lab's own code. */
 (function () {
+  if (window.__c12TrackLoaded) return;
+  window.__c12TrackLoaded = 1;
   var me = document.currentScript;
   var base = me && me.src ? me.src : location.href;
 

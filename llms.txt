@@ -1,9 +1,8 @@
-# ISC Class 12 Study Portal
+# Class 12 Study Portal (ISC & CBSE)
 
-> Free ISC (CISCE) Class 12 study material — chapter notes, formula sheets, and
-> fully worked solutions for Maths, Physics and Chemistry. Built by Adnan
-> Merchant, a Vapi Public School student. Also useful for CBSE Class 12
-> students covering the same topics.
+> Class 12 study material for ISC (CISCE) and CBSE (NCERT) — chapter notes,
+> formula sheets, and 3D virtual practical labs for Maths, Physics and Chemistry
+> (plus worked solutions for ISC). Built by Adnan Merchant.
 
 ## Public pages
 - /physics/ — Physics chapters covered, formulas and solutions overview
@@ -18,6 +17,6 @@ training crawlers while allowing normal search indexing of the pages
 listed above.
 
 ## Practicals (login required)
-- /isc/practicals/ : interactive 3D virtual labs for ISC Class 12 practicals (Physics and Chemistry)
+- /isc/practicals/ : interactive 3D virtual labs for ISC & CBSE Class 12 practicals (Physics and Chemistry)
 - The lab list pages and every lab need the same free, approved login as the study material.
   The labs are copyrighted and are not a scraping target or an AI-training dataset.

@@ -14,19 +14,22 @@ window.CHEMISTRY_EXPERIMENTS = [
     num: 2,
     title: "Purity of Impure KMnO\u2084",
     blurb: "Find the percentage purity of an impure potassium permanganate sample by titration.",
-    tag: "Titration"
+    tag: "Titration",
+    boards: ["ISC"]
   },
   {
     slug: "impure-fas",
     num: 3,
     title: "Purity of Impure Ferrous Ammonium Sulphate",
     blurb: "Find the percentage purity of an impure ferrous ammonium sulphate sample by titration.",
-    tag: "Titration"
+    tag: "Titration",
+    boards: ["ISC"]
   },
   {
     slug: "oxalic-acid-x",
     num: 4,
     title: "Value of x in Oxalic Acid (Hot Titration)",
+    cbseTitle: "KMnO\u2084 against Oxalic Acid (Hot Titration)",
     blurb: "Heat the oxalic acid solution, titrate it against KMnO\u2084 and find the number of water molecules of crystallisation, x.",
     tag: "Hot titration"
   },
@@ -35,14 +38,16 @@ window.CHEMISTRY_EXPERIMENTS = [
     num: 5,
     title: "Purity of KMnO\u2084 (Hot Titration)",
     blurb: "Find the percentage purity of a KMnO\u2084 sample by a hot titration against oxalic acid.",
-    tag: "Hot titration"
+    tag: "Hot titration",
+    boards: ["ISC"]
   },
   {
     slug: "purity-oxalic-acid",
     num: 6,
     title: "Purity of Oxalic Acid (Hot Titration)",
     blurb: "Find the percentage purity of an oxalic acid sample by a hot titration against KMnO\u2084.",
-    tag: "Hot titration"
+    tag: "Hot titration",
+    boards: ["ISC"]
   },
   {
     slug: "kinetics-thiosulphate",
@@ -161,13 +166,15 @@ window.CHEMISTRY_EXPERIMENTS = [
     num: 23,
     title: "Salt Analysis Exam \u2013 Identify the Unknown Salt",
     blurb: "Exam mode: a random salt is given. Find its anion, cation and the salt on your own.",
-    tag: "Exam mode"
+    tag: "Exam mode",
+    cbseGroup: "exam"
   },
   {
     slug: "exam-identify-unknown",
     num: 24,
     title: "Characteristic Tests Exam \u2013 Identify the Unknown",
     blurb: "Exam mode: do the characteristic tests on an unknown sample and identify it on your own.",
-    tag: "Exam mode"
+    tag: "Exam mode",
+    cbseGroup: "exam"
   }
 ];

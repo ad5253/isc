@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ISC Class 12",
-  "short_name": "ISC Class 12",
-  "description": "ISC Class 12 Study Portal — Notes, Formulas, Solutions and 3D Practical Labs",
+  "name": "Class 12 Portal",
+  "short_name": "Class 12",
+  "description": "ISC & CBSE Class 12 Study Portal — Notes, Formulas, 3D Practical Labs and Solutions",
   "start_url": "./?source=app",
   "scope": "./",
   "display": "standalone",

@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>ISC Class 12 Chemistry Practicals: Virtual Labs</title>
-    <meta name="description" content="Interactive virtual labs (titrations, kinetics and tests) for ISC Class 12 Chemistry practicals. Set up the burette, titrate, take readings and calculate, then practise for the exam.">
+    <title>Class 12 Chemistry Practicals: Virtual Labs (ISC &amp; CBSE)</title>
+    <meta name="description" content="Interactive virtual labs (titrations, kinetics and qualitative analysis) for ISC &amp; CBSE Class 12 Chemistry practicals.">
     <meta name="theme-color" content="#121218">
     <meta name="author" content="Adnan Merchant">
     <link rel="canonical" href="https://ad5253.github.io/isc/practicals/chemistry/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="ISC Class 12 Chemistry Practicals: Virtual Labs">
-    <meta property="og:description" content="Interactive virtual labs (titrations, kinetics and tests) for ISC Class 12 Chemistry practicals. Set up the burette, titrate, take readings and calculate, then practise for the exam.">
+    <meta property="og:title" content="Class 12 Chemistry Practicals: Virtual Labs (ISC &amp; CBSE)">
+    <meta property="og:description" content="Interactive virtual labs (titrations, kinetics and qualitative analysis) for ISC &amp; CBSE Class 12 Chemistry practicals.">
     <meta property="og:url" content="https://ad5253.github.io/isc/practicals/chemistry/">
     <meta property="og:image" content="https://ad5253.github.io/isc/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -42,7 +42,7 @@
     <nav class="nav">
             <div class="nav__inner">
                 <a class="nav__logo" id="homeBtn" href="../../" aria-label="Back to the study portal">
-                    <img class="am-mark am-mark--nav" src="../../logo-mark.png" alt="ISC Class 12 Portal" width="58" height="41">
+                    <img class="am-mark am-mark--nav" src="../../logo-mark.png" alt="Class 12 Portal" width="58" height="41">
                 </a>
                 <div class="nav__right">
                     <a class="nav__contact nav__contact--wa" href="https://wa.me/917405806352" target="_blank" rel="noopener" aria-label="Contact on WhatsApp" title="WhatsApp">
@@ -76,7 +76,25 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a class="crumb" href="../../">Home</a><span class="crumb-sep">/</span><a class="crumb" href="../">Practicals</a><span class="crumb-sep">/</span><span class="crumb crumb--active">Chemistry</span></nav>
         <main class="content">
             <p class="section-label">Chemistry</p>
-            <p class="page-lede">Pick an experiment. Each one is a hands-on virtual lab: set up the apparatus, run the experiment, record your readings and work out the result.</p>
+            <p class="page-lede" id="expLede">Pick an experiment. Each one is a hands-on virtual lab: set up the apparatus, run the experiment, record your readings and work out the result.</p>
+            <div class="subjects subjects--two stagger hidden" id="cbseGroups">
+                <button type="button" class="subject fade-up" style="--subject-color:#b06349;text-align:left" data-group="experiment">
+                    <span class="subject__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5h5"/><path d="M10.3 2.5v6.4L4.6 18.8a1.6 1.6 0 0 0 1.4 2.4h12a1.6 1.6 0 0 0 1.4-2.4L13.7 8.9V2.5"/></svg></span>
+                    <h2 class="subject__name">Experiments</h2>
+                    <p class="subject__meta" id="expGrpCount">CBSE Class 12 practicals</p>
+                    <span class="subject__arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                </button>
+                <button type="button" class="subject fade-up" style="--subject-color:#c9a15a;text-align:left" data-group="exam">
+                    <span class="subject__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                    <h2 class="subject__name">Exam Mode</h2>
+                    <p class="subject__meta" id="examGrpCount">Unknown salt &amp; organic tests</p>
+                    <span class="subject__arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+                </button>
+            </div>
+            <div id="cbseBackBar" class="hidden" style="margin:0 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <button type="button" class="pill-btn" id="cbseBackBtn">&larr; Back</button>
+                <span class="page-note" id="cbseGroupTitle" style="margin:0"></span>
+            </div>
             <div class="subfolders stagger" id="expList"></div>
             <noscript><p class="page-note">Turn on JavaScript to see the list of experiments.</p></noscript>
             <p class="page-note">Best on Chrome or Safari. A lab can take a few seconds to load the first time. Labs are still being finished, so tell me if something looks wrong.</p>
@@ -149,20 +167,76 @@
 <script>
 (function () {
   var list = document.getElementById("expList");
-  var exps = (window.CHEMISTRY_EXPERIMENTS || []).slice().sort(function (a, b) { return a.num - b.num; });
+  var all = (window.CHEMISTRY_EXPERIMENTS || []).slice().sort(function (a, b) { return a.num - b.num; });
   var CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-  exps.forEach(function (e) {
-    var a = document.createElement("a");
-    a.className = "subfolder fade-up"; a.href = e.slug + "/";
-    var ic = document.createElement("div"); ic.className = "subfolder__icon exp-num"; ic.textContent = e.num;
-    var info = document.createElement("div"); info.className = "subfolder__info";
-    var nm = document.createElement("div"); nm.className = "subfolder__name"; nm.textContent = e.title;
-    if (e.tag) { var t = document.createElement("span"); t.className = "exp-tag"; t.textContent = e.tag; nm.appendChild(t); }
-    var ds = document.createElement("div"); ds.className = "subfolder__count"; ds.textContent = e.blurb || "";
-    info.appendChild(nm); info.appendChild(ds);
-    var ch = document.createElement("span"); ch.className = "subfolder__chevron"; ch.innerHTML = CHEV;
-    a.appendChild(ic); a.appendChild(info); a.appendChild(ch); list.appendChild(a);
-  });
+  function readBoard() {
+    try {
+      var s = JSON.parse(sessionStorage.getItem("c12_name") || "null");
+      if (s && s.board) return String(s.board).toUpperCase();
+      if (s && s.name) {
+        var k = "c12_board_" + String(s.name).trim().replace(/\s+/g, " ").toLowerCase();
+        return String(localStorage.getItem(k) || "").toUpperCase();
+      }
+    } catch (e) {}
+    return "";
+  }
+  var board = readBoard();
+  function renderCards(exps, useSeqNum, isCbse) {
+    list.innerHTML = "";
+    exps.forEach(function (e, idx) {
+      var a = document.createElement("a");
+      a.className = "subfolder fade-up" + (e.tag === "Exam mode" ? " subfolder--exam" : ""); a.href = e.slug + "/";
+      var ic = document.createElement("div"); ic.className = "subfolder__icon exp-num"; ic.textContent = useSeqNum ? (idx + 1) : e.num;
+      var info = document.createElement("div"); info.className = "subfolder__info";
+      var nm = document.createElement("div"); nm.className = "subfolder__name"; nm.textContent = (isCbse && e.cbseTitle) ? e.cbseTitle : e.title;
+      if (e.tag) { var t = document.createElement("span"); t.className = "exp-tag"; t.textContent = e.tag; nm.appendChild(t); }
+      var ds = document.createElement("div"); ds.className = "subfolder__count"; ds.textContent = e.blurb || "";
+      info.appendChild(nm); info.appendChild(ds);
+      var ch = document.createElement("span"); ch.className = "subfolder__chevron"; ch.innerHTML = CHEV;
+      a.appendChild(ic); a.appendChild(info); a.appendChild(ch); list.appendChild(a);
+    });
+    if (isCbse) {
+      var more = document.createElement("div");
+      more.className = "exp-more"; more.textContent = "More CBSE practicals are being added in batches.";
+      list.appendChild(more);
+    }
+    if (window.__paintLabTicks) window.__paintLabTicks();
+  }
+  if (board === "CBSE") {
+    var cbseExps = all.filter(function (e) { return !e.boards || e.boards.indexOf("CBSE") !== -1; });
+    var coreExps = cbseExps.filter(function (e) { return (e.cbseGroup || "experiment") === "experiment"; });
+    var examExps = cbseExps.filter(function (e) { return e.cbseGroup === "exam"; });
+    var grpBox = document.getElementById("cbseGroups");
+    var backBar = document.getElementById("cbseBackBar");
+    var backBtn = document.getElementById("cbseBackBtn");
+    var grpTitle = document.getElementById("cbseGroupTitle");
+    var lede = document.getElementById("expLede");
+    document.getElementById("expGrpCount").textContent = coreExps.length + " virtual labs \u00b7 Titrations, kinetics, organic & salts";
+    document.getElementById("examGrpCount").textContent = examExps.length + " practice exams \u00b7 Identify the unknown";
+    function showChoices() {
+      grpBox.classList.remove("hidden");
+      backBar.classList.add("hidden");
+      list.innerHTML = "";
+      if (lede) lede.textContent = "Choose whether to practise CBSE Experiments or Exam Mode.";
+      if (window.__paintLabTicks) window.__paintLabTicks();
+    }
+    function openGroup(grp) {
+      var subset = grp === "exam" ? examExps : coreExps;
+      grpBox.classList.add("hidden");
+      backBar.classList.remove("hidden");
+      if (grpTitle) grpTitle.textContent = (grp === "exam" ? "CBSE Exam Mode" : "CBSE Experiments") + " (" + subset.length + ")";
+      if (lede) lede.textContent = grp === "exam" ? "Practise with unknown salts and organic compounds just like the board exam." : "Set up the apparatus, run the experiment, record your readings and work out the result.";
+      renderCards(subset, true, true);
+    }
+    grpBox.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-group]"); if (!btn) return;
+      openGroup(btn.dataset.group);
+    });
+    backBtn.addEventListener("click", showChoices);
+    showChoices();
+  } else {
+    renderCards(all, false, false);
+  }
 })();
 </script>
 <script>

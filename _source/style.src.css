@@ -4168,3 +4168,27 @@ button.adm-tag { cursor:pointer; font:inherit; }
 .pay__note-wrap--open span{color:#1a1a22;background:rgba(255,255,255,.9);left:8px;right:8px;bottom:8px;border-radius:8px;padding:5px 6px}
 .pay__lightbox{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out;overflow:auto}
 .pay__lightbox img{max-width:100%;max-height:100%;border-radius:8px;-webkit-user-drag:none;user-select:none}
+
+/* Batch 1: board picker (sign-up step 1 & first-login locked modal) */
+.pay__boards, .gm__boards { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 14px; }
+.pay__board, .gm__board {
+  display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+  padding:11px 13px; border-radius:12px; border:1px solid var(--line-strong);
+  background:var(--ink-raised-2); color:var(--paper); font:inherit; font-weight:600;
+  font-size:15px; text-align:left; cursor:pointer;
+  transition:border-color .18s var(--ease-soft), background .18s var(--ease-soft), transform .12s var(--ease-spring);
+}
+.pay__board small, .gm__board small { font-size:11.5px; font-weight:400; color:var(--paper-dim); }
+.pay__board:hover, .gm__board:hover { border-color:var(--brass-dim); }
+.pay__board:active, .gm__board:active { transform:scale(.98); }
+.pay__board--on, .gm__board--on {
+  border-color:var(--brass); background:rgba(201,161,90,.14); color:var(--brass);
+  box-shadow:0 0 0 1px rgba(201,161,90,.28);
+}
+.pay__board--on small, .gm__board--on small { color:var(--paper); }
+.gm__board-warn {
+  margin:2px 0 14px; padding:10px 12px; border-radius:10px; font-size:13px; line-height:1.45;
+  background:rgba(201,161,90,.1); border:1px solid rgba(201,161,90,.35); color:var(--paper);
+}
+.gm__board-wa { margin:10px 0 0; font-size:12px; color:var(--paper-dim); text-align:center; }
+.gm__board-wa a { color:var(--brass); text-decoration:underline; text-underline-offset:2px; }
