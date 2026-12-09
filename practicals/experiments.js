@@ -162,5 +162,126 @@ window.PHYSICS_EXPERIMENTS = [
     tag: "3D",
     boards: ["CBSE"],
     cbseGroup: "experiment"
+  },
+  {
+    slug: "activity-inductor-impedance",
+    num: 20,
+    cbseCode: "Activity A1",
+    section: "A",
+    title: "Resistance & Impedance of an Inductor (With & Without Iron Core)",
+    blurb: "Measure DC resistance and AC impedance of an inductor coil, then insert a soft-iron core to observe the sharp jump in inductive reactance XL and impedance Z.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-multimeter-usage",
+    num: 21,
+    cbseCode: "Activity A2",
+    section: "A",
+    title: "Using a Multimeter: Resistance, AC/DC Voltage, AC Current & Continuity",
+    blurb: "Operate a rotary digital/analog multimeter to measure carbon-resistor bands, DC battery voltage, AC mains step-down voltage, AC current, and circuit continuity beep.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-household-circuit",
+    num: 22,
+    cbseCode: "Activity A3",
+    section: "A",
+    title: "Assemble a Household Circuit (3 Bulbs, 3 Switches, Fuse & Power Source)",
+    blurb: "Wire three incandescent bulbs in parallel with individual on/off switches on the live line, protected by a main glass-cartridge fuse and AC power supply.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-assemble-circuit",
+    num: 23,
+    cbseCode: "Activity A4",
+    section: "A",
+    title: "Assemble the Components of a Given Electrical Circuit",
+    blurb: "Assemble a standard DC circuit with battery eliminator, rheostat, unknown resistor, plug key, ammeter in series, and voltmeter in parallel, then verify current flow.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-correct-open-circuit",
+    num: 24,
+    cbseCode: "Activity A6",
+    section: "A",
+    title: "Diagnose & Correct a Faulty Open Electrical Circuit",
+    blurb: "Inspect a pre-wired faulty circuit containing deliberate wiring mistakes (swapped meters, reversed polarity, wrong rheostat terminals), identify every error, and rewire it correctly.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-identify-components",
+    num: 25,
+    cbseCode: "Activity B1",
+    section: "B",
+    title: "Identify a Diode, LED, Resistor & Capacitor from a Mixed Collection",
+    blurb: "Examine physical markings and test terminals with a multimeter to distinguish a p-n junction diode, LED, carbon resistor, and electrolytic/ceramic capacitor.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-multimeter-diode-led",
+    num: 26,
+    cbseCode: "Activity B2",
+    section: "B",
+    title: "Unidirectional Current in Diode & LED & Working-Order Check (Multimeter)",
+    blurb: "Use a multimeter in diode/resistance mode to verify unidirectional conduction in a p-n diode and LED and distinguish healthy, open-circuited, and shorted components.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-ldr-intensity",
+    num: 27,
+    cbseCode: "Activity B3",
+    section: "B",
+    title: "Effect of Light Intensity on a Light Dependent Resistor (LDR)",
+    blurb: "Move a glowing tungsten/LED lamp along a graduated 100 cm optical scale toward a mounted LDR and record how resistance drops with inverse-square intensity (1/d^2).",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-glass-slab-lateral-deviation",
+    num: 28,
+    cbseCode: "Activity B4",
+    section: "B",
+    title: "Refraction & Lateral Deviation of Light through a Glass Slab",
+    blurb: "Trace an oblique ray through a thick rectangular glass slab using optical pins at varying angles of incidence (30°–60°), verify emergent ray parallelism (i = e), and measure lateral shift d.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-thin-slit-diffraction",
+    num: 29,
+    cbseCode: "Activity B5",
+    section: "B",
+    title: "Observe Diffraction of Light Due to a Thin Slit",
+    blurb: "Direct a monochromatic red/green laser beam through a razor-blade single slit onto a dark viewing screen and observe the bright central maximum flanked by alternating dark & secondary fringes.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
+  },
+  {
+    slug: "activity-image-formation-lens-mirror",
+    num: 30,
+    cbseCode: "Activity B6",
+    section: "B",
+    title: "Image Formation by a Convex Lens & Concave Mirror (Candle & Screen)",
+    blurb: "Switch between a convex lens and a concave mirror on an optical bench, move a flickering candle across all 6 NCERT object zones (beyond 2F, at 2F, between F & 2F, at F, inside F), and inspect image nature & size on the screen.",
+    tag: "3D",
+    boards: ["CBSE"],
+    cbseGroup: "activity"
   }
 ];
