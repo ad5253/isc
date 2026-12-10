@@ -81,6 +81,12 @@
     <div id="resumeSplash" class="resume-splash" aria-hidden="true"><div class="resume-splash__ring"></div></div>
     <div id="gate" class="gate">
         <div class="gate__bg"></div>
+        <div class="gate__hero-reel" aria-hidden="true">
+            <span class="gate__hero-slide" style="background-image:url('preview/hero-lab-1.webp')"></span>
+            <span class="gate__hero-slide" style="background-image:url('preview/hero-lab-2.webp')"></span>
+            <span class="gate__hero-slide" style="background-image:url('preview/hero-lab-3.webp')"></span>
+            <span class="gate__hero-slide" style="background-image:url('preview/hero-lab-4.webp')"></span>
+        </div>
         <div class="gate__glow"></div>
         <div class="gate__noise"></div>
 
@@ -91,6 +97,7 @@
             <img class="am-mark am-mark--gate" src="logo-full.webp" alt="AM — ISC | CBSE Class 12 Portal" width="560" height="306">
             <p class="gate__eyebrow">Welcome to</p>
             <h1 class="gate__title">Class 12</h1>
+            <p class="gate__hero-pill">77+ Interactive 3D Labs &middot; ISC, CBSE &amp; State Boards</p>
             <div class="gate__divider"></div>
             <p class="gate__stats hidden" id="gateStats" aria-live="polite"></p>
           </div>
@@ -309,20 +316,52 @@
 
             <!-- 0 · plan -->
             <section id="payS0" class="pay__sec">
-                <div class="pay__grid">
+                <div class="pay__top-hero">
+                    <div class="pay__plan-head">
+                        <h2 class="pay__plan-name" id="payPlanName">Class 12 Access</h2>
+                        <span class="pay__badge">Limited offer</span>
+                    </div>
+                    <p class="pay__plan-sub" id="payPlanSub">Compatible with <b>ISC, CBSE &amp; State Boards</b> &mdash; 77+ interactive 3D labs, chapter notes &amp; formula sheets till 30 June 2027.</p>
+                </div>
+
+                <div class="pay__grid pay__grid--media-first">
+                    <div class="pay__col-media">
+                        <div class="pay__peek">
+                            <p class="pay__plan-h" style="margin-bottom:8px">See what&rsquo;s inside before you join</p>
+                            <div class="pay__clips" aria-label="A look inside the labs">
+                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/hero-lab-1.webp" data-src="preview/clip1.mp4" aria-label="Chemistry 3D virtual lab"></video>
+                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/hero-lab-2.webp" data-src="preview/clip2.mp4" aria-label="Physics circuit 3D lab"></video>
+                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/hero-lab-4.webp" data-src="preview/clip3.mp4" aria-label="Physics optics 3D lab"></video>
+                            </div>
+                            <div class="pay__tries">
+                                <button type="button" class="pay__try" id="payTryChem" data-kind="chemistry"><span class="pay__try-ic">&#9654;</span><span><b>Try Chemistry lab</b><small>Free 3D demo</small></span></button>
+                                <button type="button" class="pay__try" id="payTryPhy" data-kind="physics"><span class="pay__try-ic">&#9654;</span><span><b>Try Physics lab</b><small>Free 3D demo</small></span></button>
+                            </div>
+                            <p class="pay__try-note">Free live 3D demo &middot; 15 minutes &middot; no sign-up needed</p>
+                            <div class="pay__peek-links">
+                                <button type="button" class="pay__link" id="payPracBtn">See all 77+ 3D labs inside</button>
+                                <button type="button" class="pay__link" id="payCbseBtn">Board syllabus details</button>
+                            </div>
+                        </div>
+                        <div class="pay__notes hidden" id="payNotes"><hr class="pay__hr"><p class="pay__plan-h">A peek at the notes</p><p class="pay__notes-sub">Handwritten notes, typed notes &amp; formula sheets &mdash; tap the first sample page to read.</p><div class="pay__notes-row" id="payNotesRow"></div></div>
+                    </div>
+
                     <div class="pay__col-buy">
                         <div class="pay__plan">
-                            <div class="pay__btabs" id="payPreviewBoard" role="tablist" aria-label="Choose board to preview syllabus coverage">
-                                <button type="button" class="pay__btab pay__btab--on" data-pboard="ALL" role="tab" aria-selected="true">ISC &amp; CBSE</button>
-                                <button type="button" class="pay__btab" data-pboard="CBSE" role="tab" aria-selected="false">CBSE Class 12</button>
-                                <button type="button" class="pay__btab" data-pboard="ISC" role="tab" aria-selected="false">ISC Class 12</button>
+                            <div class="pay__btabs hidden" id="payPreviewBoard" role="tablist" aria-label="Choose board to preview syllabus coverage">
+                                <button type="button" class="pay__btab pay__btab--on" data-pboard="ALL" role="tab" aria-selected="true">All Boards</button>
+                                <button type="button" class="pay__btab" data-pboard="CBSE" role="tab" aria-selected="false">CBSE</button>
+                                <button type="button" class="pay__btab" data-pboard="ISC" role="tab" aria-selected="false">ISC</button>
                             </div>
-                            <div class="pay__plan-head"><h2 class="pay__plan-name" id="payPlanName">Class 12 Access &middot; ISC &amp; CBSE</h2><span class="pay__badge">Exam-season offer</span></div>
-                            <p class="pay__plan-sub" id="payPlanSub">Full Class 12 chapter notes, formula sheets, and 3D practical labs for both CBSE &amp; ISC in one place &mdash; until 30 June 2027.</p>
-                            <ul class="pay__chips" id="payChips" aria-label="What you get"><li><b>37+</b> 3D labs</li><li><b>3</b> subjects</li><li>Works on <b>phone &amp; laptop</b></li></ul>
-                            <div class="pay__plan-price"><b id="payPlanPrice">&#8377;249</b><s id="payPlanList">&#8377;999</s><span>one-time &middot; valid till 30 June 2027</span></div>
-                            <p class="pay__sale" id="paySaleNote">Exam-season offer price &middot; no renewals</p>
-                            <div class="pay__promo">
+                            <div class="pay__plan-price"><b id="payPlanPrice">&#8377;249</b><s id="payPlanList">&#8377;799</s><span>one-time &middot; till 30 June 2027</span></div>
+                            <ul class="pay__chips" id="payChips" aria-label="What you get"><li><b>77+</b> 3D labs</li><li><b>ISC, CBSE</b> &amp; State</li><li><b>Phone &amp; laptop</b></li></ul>
+                            <p class="pay__sale hidden" id="paySaleNote"></p>
+                            <button type="button" class="pay__btn" id="payStart">Get instant access &mdash; &#8377;249</button>
+                            <a class="pay__btn pay__btn--parent" id="payParentWa" href="https://wa.me/?text=Hi%2C%20I%20want%20to%20join%20this%20Class%2012%20Study%20Portal%20%2877%2B%20interactive%203D%20Physics%20%26%20Chemistry%20labs%20%2B%20chapter%20notes%20for%20ISC%2FCBSE%29.%20It%20is%20a%20one-time%20fee%20of%20Rs%20249%20for%20the%20whole%20year%20%28no%20subscription%29.%20Could%20you%20please%20help%20me%20pay%20via%20UPI%3F%20https%3A%2F%2Fad5253.github.io%2Fisc%2F" target="_blank" rel="noopener">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-6.99A9.82 9.82 0 0 0 12.04 2zm5.8 14.15c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11a16.5 16.5 0 0 1-1.6-.6c-2.83-1.22-4.68-4.06-4.82-4.25-.14-.19-1.15-1.53-1.15-2.92s.72-2.07.98-2.35c.25-.28.55-.35.73-.35.19 0 .37 0 .53.01.17.01.4-.06.62.48.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.58.17.28.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.34 1.46.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.09 1.65.78 1.93.92.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+                                Ask Parent to Pay on WhatsApp
+                            </a>
+                            <div class="pay__promo hidden">
                                 <form id="payPromoForm" class="pay__promo-row" autocomplete="off" novalidate>
                                     <input id="payPromoInput" class="pay__input pay__promo-input" type="text" name="promo" maxlength="20" placeholder="Promo code" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Promo code">
                                     <button type="submit" class="pay__promo-apply" id="payPromoApply">Apply</button>
@@ -330,44 +369,20 @@
                                 <p class="pay__promo-msg hidden" id="payPromoMsg" role="status"></p>
                             </div>
                             <button type="button" class="pay__link pay__link--inline pay__havecode" id="payHaveCode">Have a promo code?</button>
-                            <button type="button" class="pay__btn" id="payStart">Get instant access till June 2027</button>
-                            <p class="pay__hold">Not ready to pay now? <a href="https://wa.me/917405806352?text=Hi%2C%20I%20want%20to%20join%20the%20Class%2012%20portal%20but%20can%20you%20help%20me%20first%3F" target="_blank" rel="noopener">Message our team on WhatsApp</a> and we&rsquo;ll help you join.</p>
-                            <p class="pay__plan-fine">One-time &#8377;249 &middot; No subscription &middot; No renewals</p>
+                            <p class="pay__plan-fine">One-time payment &middot; No renewals &middot; <a href="https://wa.me/917405806352?text=Hi%2C%20I%20want%20to%20join%20the%20Class%2012%20portal%20and%20had%20a%20quick%20question." target="_blank" rel="noopener">WhatsApp help</a></p>
                             <hr class="pay__hr">
                             <p class="pay__plan-h" id="payTicksHead">Included in your pass</p>
                             <ul class="pay__ticks" id="payTicksList">
-                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CBSE &amp; ISC covered:</b> 13 Maths, 14 Physics &amp; 10 Chemistry chapter notes + formula sheets</span></li>
-                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Interactive 3D Virtual Labs:</b> 15 CBSE / 12 ISC Physics + 20 Chemistry practicals &amp; Exam Mode</span></li>
-                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Worked textbook solutions (ISC) &amp; rolling CBSE practical updates before Jan&ndash;Feb 2027 exams</span></li>
-                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Works smoothly on phones, tablets &amp; laptops with your own private login</span></li>
+                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>77+ Interactive 3D Labs:</b> Full Physics &amp; Chemistry experiments, activities, Viva &amp; Exam Mode</span></li>
+                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Complete Class 12 Notes:</b> Maths, Physics &amp; Chemistry chapter notes + formula sheets (ISC, CBSE &amp; State)</span></li>
+                                <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Phone, Tablet &amp; Laptop Ready:</b> Instant private login with zero ads</span></li>
                             </ul>
                         </div>
                     </div>
-                    <div class="pay__col-media">
-                        <div class="pay__peek">
-                            <p class="pay__plan-h" style="margin-bottom:8px">See what&rsquo;s inside before you join</p>
-                            <div class="pay__clips" aria-label="A look inside the labs">
-                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip1.jpg" data-src="preview/clip1.mp4" aria-label="Chemistry titration lab"></video>
-                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip2.jpg" data-src="preview/clip2.mp4" aria-label="Physics circuit lab"></video>
-                                <video class="pay__clip" muted loop playsinline preload="none" poster="preview/clip3.jpg" data-src="preview/clip3.mp4" aria-label="Physics optics lab"></video>
-                            </div>
-                            <div class="pay__tries">
-                                <button type="button" class="pay__try" id="payTryChem" data-kind="chemistry"><span class="pay__try-ic">&#9654;</span><span><b>Try Chemistry lab</b><small>Free, full titration</small></span></button>
-                                <button type="button" class="pay__try" id="payTryPhy" data-kind="physics"><span class="pay__try-ic">&#9654;</span><span><b>Try Physics lab</b><small>Free, full experiment</small></span></button>
-                            </div>
-                            <p class="pay__try-note">Free live 3D demo &middot; 15 minutes &middot; no sign-up needed</p>
-                            <div class="pay__peek-links">
-                                <button type="button" class="pay__link" id="payPracBtn">See all practicals inside</button>
-                                <button type="button" class="pay__link" id="payCbseBtn">CBSE full details</button>
-                            </div>
-                        </div>
-                        <div class="pay__notes hidden" id="payNotes"><hr class="pay__hr"><p class="pay__plan-h">A peek at the notes</p><p class="pay__notes-sub">Handwritten notes, typed notes &amp; formula sheets &mdash; tap the first sample page to read.</p><div class="pay__notes-row" id="payNotesRow"></div></div>
-                    </div>
                 </div>
                 <ul class="pay__trust">
-                    <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay directly by UPI &mdash; we never ask for card or bank details</li>
-                    <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Every payment is checked by a real person</li>
-                    <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Help on WhatsApp or by call, any time</li>
+                    <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Direct UPI &mdash; never asks for card or bank details</li>
+                    <li><svg class="tick" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".18"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Instant approval &amp; human WhatsApp support</li>
                 </ul>
             </section>
 
@@ -441,6 +456,7 @@
                     <canvas class="pay__qr" id="payQr" width="220" height="220" role="img" aria-label="UPI QR code"></canvas>
                     <p class="pay__amount"><span id="payAmtTxt" style="display:inline;font:inherit;color:inherit">&#8377;249</span> <span>one-time &middot; access until 30 June 2027</span></p>
                     <a class="pay__btn pay__btn--ghost" id="payUpiLink" href="upi://pay?pa=7405806352@fam&amp;pn=Adnan%20Merchant&amp;am=249.00&amp;cu=INR&amp;tn=Class%2012%20Portal%20Access">Open my UPI app (on phone)</a>
+                    <a class="pay__btn pay__btn--parent pay__btn--sm" id="payS4ParentWa" href="https://wa.me/?text=Hi%2C%20please%20help%20me%20complete%20the%20one-time%20Rs%20249%20UPI%20payment%20for%20my%20Class%2012%20Study%20Portal%20%2877%2B%203D%20Physics%20%26%20Chemistry%20labs%20%2B%20notes%29.%20UPI%20ID%3A%207405806352%40fam%20%E2%80%94%20Portal%3A%20https%3A%2F%2Fad5253.github.io%2Fisc%2F" target="_blank" rel="noopener">Send payment details to Parent on WhatsApp</a>
                     <div class="pay__accts" role="group" aria-label="Choose which account to pay">
                         <button type="button" class="pay__acct" id="payAcctA" data-acct="a">Account A</button>
                         <button type="button" class="pay__acct" id="payAcctB" data-acct="b">Account B</button>
@@ -602,6 +618,7 @@
             <nav class="adm-tabs" id="adminTabs" aria-label="Admin sections">
                 <button type="button" class="adm-tab adm-tab--active" data-tab="todo"><span class="adm-tab__ic" aria-hidden="true">&#10003;</span>To-do <span id="admApprovalBadge" class="adm-badge hidden">0</span></button>
                 <button type="button" class="adm-tab" data-tab="paid"><span class="adm-tab__ic" aria-hidden="true">&#8377;</span>Paid students</button>
+                <button type="button" class="adm-tab" data-tab="sales"><span class="adm-tab__ic" aria-hidden="true">&#9650;</span>Sales</button>
                 <button type="button" class="adm-tab" data-tab="people"><span class="adm-tab__ic" aria-hidden="true">&#9679;</span>People</button>
                 <button type="button" class="adm-tab" data-tab="overview"><span class="adm-tab__ic" aria-hidden="true">&#9636;</span>Overview</button>
                 <button type="button" class="adm-tab" data-tab="log"><span class="adm-tab__ic" aria-hidden="true">&#8801;</span>Activity</button>
@@ -736,6 +753,74 @@
                         <button type="button" class="adm-chip" data-pf="all">All</button>
                     </div>
                     <div id="admPaidList" class="adm-table"></div>
+                </div>
+            </section>
+
+            <!-- Sales Analytics -->
+            <section class="adm-panel" data-panel="sales">
+                <header class="adm-ph adm-sales-ph">
+                    <div>
+                        <h1 class="adm-ph__title">Sales Analytics</h1>
+                        <p class="adm-ph__sub">Revenue momentum, peak subscription hours (IST), board &amp; promo splits, and drop-off analysis.</p>
+                    </div>
+                    <div class="adm-sales-controls">
+                        <div class="adm-chips" id="admSalesRange">
+                            <button type="button" class="adm-chip" data-sr="7">7D</button>
+                            <button type="button" class="adm-chip adm-chip--on" data-sr="30">30D</button>
+                            <button type="button" class="adm-chip" data-sr="90">90D</button>
+                            <button type="button" class="adm-chip" data-sr="all">All</button>
+                        </div>
+                        <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="admSalesCopy">Copy summary</button>
+                    </div>
+                </header>
+
+                <div id="admSalesPulse" class="adm-sales-pulse"></div>
+                <div class="adm-summary adm-sales-kpis" id="admSalesKpis"></div>
+
+                <div class="adm-card">
+                    <div class="adm-card__head">
+                        <h2 class="adm-card__title">Revenue &amp; Subscriptions Trend <span id="admSalesTrendSub" class="adm-card__sub"></span></h2>
+                    </div>
+                    <p class="adm-note">Daily revenue bars with a 7-day moving average line so you can spot whether sales are genuinely rising or dipping.</p>
+                    <div id="admSalesChart" class="adm-sales-chart"></div>
+                </div>
+
+                <div class="adm-sales-grid2">
+                    <div class="adm-card">
+                        <div class="adm-card__head">
+                            <h2 class="adm-card__title">When Students Subscribe (IST) <span id="admSalesPeakBadge" class="adm-card__sub"></span></h2>
+                        </div>
+                        <p class="adm-note">Exact hour-of-day (24h IST) &amp; day-of-week distribution. Schedule Instagram Stories &amp; offers 30 minutes before peak hours.</p>
+                        <div id="admSalesHours" class="adm-sales-hours"></div>
+                        <div id="admSalesWeekdays" class="adm-sales-weekdays"></div>
+                    </div>
+
+                    <div class="adm-card">
+                        <div class="adm-card__head">
+                            <h2 class="adm-card__title">Drop-Off &amp; Conversion Funnel</h2>
+                        </div>
+                        <p class="adm-note">Where prospective students stop before paying — combining live stuck sign-ups, unpaid accounts, waiting queue &amp; approved sales.</p>
+                        <div id="admSalesFunnel" class="adm-sales-funnel"></div>
+                        <div id="admSalesDropSteps" class="adm-sales-drops"></div>
+                    </div>
+                </div>
+
+                <div class="adm-sales-grid2">
+                    <div class="adm-card">
+                        <div class="adm-card__head">
+                            <h2 class="adm-card__title">Board, Price &amp; Promo Breakdown</h2>
+                        </div>
+                        <div id="admSalesMix" class="adm-sales-mix"></div>
+                    </div>
+
+                    <div class="adm-card">
+                        <div class="adm-card__head">
+                            <h2 class="adm-card__title">Why Visitors Left &amp; Hot Leads <span id="admSalesLeadsCount" class="adm-card__sub"></span></h2>
+                        </div>
+                        <p class="adm-note">1-tap exit poll responses + recent unpaid / stuck sign-ups ready for a quick WhatsApp follow-up.</p>
+                        <div id="admSalesPoll" class="adm-sales-poll"></div>
+                        <div id="admSalesLeads" class="adm-list"></div>
+                    </div>
                 </div>
             </section>
 
