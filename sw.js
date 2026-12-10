@@ -5,7 +5,7 @@
      other server (script.google.com, *.workers.dev ...) are NEVER touched: those requests go straight to the network.
    - Web pages (HTML) are never saved, so the site is always the newest version.
    - To switch it off for everybody: replace this whole file with the "kill switch" at the bottom of README_INSTALL_APP.txt. */
-var VERSION = "isc-v2";
+var VERSION = "isc-v3";
 var STATIC = VERSION + "-static";
 var OFFLINE_URL = "offline.html";
 
