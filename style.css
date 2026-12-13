@@ -322,3 +322,53 @@
 .ref-share p { margin: 2px 0 0; font-size: 0.76rem; color: rgba(244, 241, 232, 0.62); }
 .ref-share__acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+/* ── Mobile To-Do & Paid Rows Overflow Guard ─────────────────────────────── */
+.adm-req__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+.adm-req__main,
+.adm-trow > span {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .adm-req,
+  .adm-req.adm-item {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 12px;
+    align-items: start;
+  }
+  .adm-req__actions,
+  .adm-req.adm-item .adm-req__actions {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .adm-req__actions .adm-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0 10px;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .adm-suggest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .adm-trow,
+  .adm-mini {
+    max-width: 100%;
+  }
+}
+
