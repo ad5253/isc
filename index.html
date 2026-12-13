@@ -37,7 +37,8 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261210d">
+    <link rel="stylesheet" href="style.css?v=20261213a">
+    <link rel="stylesheet" href="admin-sales.css?v=20261213a">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -152,6 +153,7 @@
             <p class="gate__stats hidden" id="gateStats" aria-live="polite"></p>
           </div>
           <div class="gate__card">
+            <div id="siteMaintBanner" class="maint-banner hidden" role="status"></div>
             <div class="gate__signup gate__signup--top" id="gateSignup">
                 <span>New here?</span>
                 <button type="button" id="payOpenBtn" class="gate__signup-btn">Sign up</button>
@@ -501,6 +503,29 @@
             <section id="payS4" class="pay__sec hidden">
                 <p class="pay__kicker">Step 3 of 3</p>
                 <h2 class="pay__h" id="payH">Pay &#8377;249</h2>
+
+                <!-- Pre-QR Live Health Gate Notice (hidden unless paused or server busy) -->
+                <div id="payDownNotice" class="pay__outage hidden" role="alert">
+                    <h3>Payments Paused Briefly</h3>
+                    <p id="payDownMsg">Our verification server is currently undergoing brief maintenance or quota refresh. <b>Please do not transfer money right now</b> &mdash; we&rsquo;ll be right back in a few minutes.</p>
+                    <div class="pay__outage-actions">
+                        <button type="button" class="pay__btn" id="payHealthRetry">Check Server Again</button>
+                        <a class="pay__btn pay__btn--parent" href="https://wa.me/917405806352?text=Hi%2C%20I%20tried%20to%20subscribe%20to%20the%20Class%2012%20Portal%20but%20payments%20showed%20paused.%20Could%20you%20please%20help%20me%20join%3F" target="_blank" rel="noopener">Message Support on WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Mid-Payment Vault Card (when money was already paid and server timed out on submit) -->
+                <div id="payVaultCard" class="pay__vault hidden" role="status">
+                    <h3>Payment Details Saved Safely &#10003;</h3>
+                    <p>Don&rsquo;t worry &mdash; we saved your payment info on this device so nothing is lost. Tap below to retry automatically or send your pre-filled receipt directly to Adnan on WhatsApp for instant manual activation.</p>
+                    <div class="pay__vault-meta" id="payVaultMeta"></div>
+                    <div class="pay__outage-actions">
+                        <button type="button" class="pay__btn" id="payVaultRetry">Retry Automatic Submission</button>
+                        <a class="pay__btn pay__btn--parent" id="payVaultWa" href="https://wa.me/917405806352" target="_blank" rel="noopener">Send Pre-Filled Details on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div id="payQrWrap">
                 <p class="pay__lead">Scan the QR with any UPI app (Google Pay, PhonePe, Paytm, BHIM&hellip;). Pay exactly <b id="payLeadAmt">&#8377;249</b>.</p>
                 <div class="pay__qrcard">
                     <canvas class="pay__qr" id="payQr" width="220" height="220" role="img" aria-label="UPI QR code"></canvas>
@@ -524,6 +549,7 @@
                     <p class="pay__error hidden" role="alert" id="payE4"></p>
                     <button type="submit" class="pay__btn" id="payB4">I&rsquo;ve completed the payment</button>
                 </form>
+                </div>
                 <p class="pay__help">Trouble paying? Call or WhatsApp <a href="tel:+917405806352">7405806352</a>.</p>
                 <button type="button" class="pay__link" data-go="3">&larr; Back</button>
             </section>
@@ -806,72 +832,9 @@
                 </div>
             </section>
 
-            <!-- Sales Analytics -->
+            <!-- Sales Command Center (rendered by admin-sales.js) -->
             <section class="adm-panel" data-panel="sales">
-                <header class="adm-ph adm-sales-ph">
-                    <div>
-                        <h1 class="adm-ph__title">Sales Analytics</h1>
-                        <p class="adm-ph__sub">Revenue momentum, peak subscription hours (IST), board &amp; promo splits, and drop-off analysis.</p>
-                    </div>
-                    <div class="adm-sales-controls">
-                        <div class="adm-chips" id="admSalesRange">
-                            <button type="button" class="adm-chip" data-sr="7">7D</button>
-                            <button type="button" class="adm-chip adm-chip--on" data-sr="30">30D</button>
-                            <button type="button" class="adm-chip" data-sr="90">90D</button>
-                            <button type="button" class="adm-chip" data-sr="all">All</button>
-                        </div>
-                        <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="admSalesCopy">Copy summary</button>
-                    </div>
-                </header>
-
-                <div id="admSalesPulse" class="adm-sales-pulse"></div>
-                <div class="adm-summary adm-sales-kpis" id="admSalesKpis"></div>
-
-                <div class="adm-card">
-                    <div class="adm-card__head">
-                        <h2 class="adm-card__title">Revenue &amp; Subscriptions Trend <span id="admSalesTrendSub" class="adm-card__sub"></span></h2>
-                    </div>
-                    <p class="adm-note">Daily revenue bars with a 7-day moving average line so you can spot whether sales are genuinely rising or dipping.</p>
-                    <div id="admSalesChart" class="adm-sales-chart"></div>
-                </div>
-
-                <div class="adm-sales-grid2">
-                    <div class="adm-card">
-                        <div class="adm-card__head">
-                            <h2 class="adm-card__title">When Students Subscribe (IST) <span id="admSalesPeakBadge" class="adm-card__sub"></span></h2>
-                        </div>
-                        <p class="adm-note">Exact hour-of-day (24h IST) &amp; day-of-week distribution. Schedule Instagram Stories &amp; offers 30 minutes before peak hours.</p>
-                        <div id="admSalesHours" class="adm-sales-hours"></div>
-                        <div id="admSalesWeekdays" class="adm-sales-weekdays"></div>
-                    </div>
-
-                    <div class="adm-card">
-                        <div class="adm-card__head">
-                            <h2 class="adm-card__title">Drop-Off &amp; Conversion Funnel</h2>
-                        </div>
-                        <p class="adm-note">Where prospective students stop before paying — combining live stuck sign-ups, unpaid accounts, waiting queue &amp; approved sales.</p>
-                        <div id="admSalesFunnel" class="adm-sales-funnel"></div>
-                        <div id="admSalesDropSteps" class="adm-sales-drops"></div>
-                    </div>
-                </div>
-
-                <div class="adm-sales-grid2">
-                    <div class="adm-card">
-                        <div class="adm-card__head">
-                            <h2 class="adm-card__title">Board, Price &amp; Promo Breakdown</h2>
-                        </div>
-                        <div id="admSalesMix" class="adm-sales-mix"></div>
-                    </div>
-
-                    <div class="adm-card">
-                        <div class="adm-card__head">
-                            <h2 class="adm-card__title">Why Visitors Left &amp; Hot Leads <span id="admSalesLeadsCount" class="adm-card__sub"></span></h2>
-                        </div>
-                        <p class="adm-note">1-tap exit poll responses + recent unpaid / stuck sign-ups ready for a quick WhatsApp follow-up.</p>
-                        <div id="admSalesPoll" class="adm-sales-poll"></div>
-                        <div id="admSalesLeads" class="adm-list"></div>
-                    </div>
-                </div>
+                <div id="admSalesRoot" class="sales-app"></div>
             </section>
 
             <!-- People -->
@@ -1057,10 +1020,10 @@
                 </div>
                 <div class="adm-card">
                     <div class="adm-card__head">
-                        <h2 class="adm-card__title">Database use today</h2>
+                        <h2 class="adm-card__title">Cloudflare Durable Objects &amp; DB Quota</h2>
                         <span id="admDbPct" class="adm-card__sub"></span>
                     </div>
-                    <p class="adm-note">The free plan allows 5,000,000 reads a day (it resets at 5:30 AM India time). At 80% only the heavy admin screens pause; students are never affected.</p>
+                    <p class="adm-note">Workers Paid ($5/mo): <b>1M DO requests/mo</b> &middot; <b>50M SQLite writes/mo</b> &middot; <b>25B reads/mo</b> &middot; <b>10M Worker reqs/mo</b>. Heartbeats are batched to 5 mins to keep usage ultra-low.</p>
                     <div id="admDbUsage" class="adm-list"></div>
                 </div>
                 <div class="adm-card">
@@ -1220,10 +1183,11 @@
 
 
     <script defer src="config.js?v=7"></script>
-    <script defer src="config-extra.js?v=1"></script>
+    <script defer src="config-extra.js?v=20261213a"></script>
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
-    <script defer src="script.js?v=20261210c"></script>
+    <script defer src="admin-sales.js?v=20261213a"></script>
+    <script defer src="script.js?v=20261213a"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=3"></script>
 </body>

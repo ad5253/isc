@@ -1,4 +1,4 @@
-(function(){"use strict";window.__c12admin=function(pe){const{adminFetch:g,showToast:f,adminErrText:v,esc:d,FSM:ae,gate:Xe,app:Et,adminApp:Y,S:m,$id:i,confirmMessage:Ze,confirmInput:I,confirmOkBtn:U,confirmOverlay:ne,confirmCancelBtn:he,$$:G,adminTabs:fe,sha256Hex:At,allFilesFlat:xt,findFileByPath:Mt,bundleCache:Pt,fileMeta:Dt,leadQueue:jt,saveLeadQueue:Nt,sendDemoLead:Ht,withUndo:He,c12WeakPassword:Bt,fetchAndApplyCatalog:et,render:tt,el:K,adminBackBtn:Rt,adminRefreshBtn:It}=pe;let F=null,se=null,ge=null,Be="";const _={filter:"all",sort:"active",selected:new Set,limit:60},H=new Set,P={error:"",partial:"",legacy:!1},be="2026-12-08-r1";async function k(e,t,a,n){const s=await g(e,t);return s?(a&&f(a),s):(f(`${n}: ${v()}`,!0),null)}function ye(e){if(!e)return"never";const t=new Date(e).getTime();if(isNaN(t))return"";const a=Math.round((Date.now()-t)/1e3);if(a<0)return"soon";if(a<45)return"just now";const n=Math.round(a/60);if(n<60)return`${n} min ago`;const s=Math.round(n/60);if(s<24)return`${s} hour${s===1?"":"s"} ago`;const o=Math.round(s/24);return o<30?`${o} day${o===1?"":"s"} ago`:new Date(t).toLocaleDateString(void 0,{day:"numeric",month:"short",year:"numeric"})}function Ot(e){const t=new Date(e);return isNaN(t)?"":t.toLocaleString()}function E(e){return`<span title="${d(Ot(e))}">${d(ye(e))}</span>`}function W(e){e=Math.max(0,Math.round(e||0));const t=Math.floor(e/3600),a=Math.floor(e%3600/60),n=e%60,s=o=>String(o).padStart(2,"0");return t?`${t}h ${s(a)}m ${s(n)}s`:a?`${a}m ${s(n)}s`:`${n}s`}const we=W;function z(e){return String(e||"").trim().replace(/\s+/g," ").toLowerCase()}function en(e){return/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(e||"").trim())}function oe(e,t){return new Date(e).toDateString()===new Date(t).toDateString()}function b(e){return`<p class="adm-empty">${d(e)}</p>`}async function ie(e){try{await navigator.clipboard.writeText(e)}catch{const t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.opacity="0",document.body.appendChild(t),t.select();try{document.execCommand("copy")}catch{}t.remove()}f("Copied.")}const Ut={approveName:"Approved",rejectName:"Rejected",unrejectName:"Restored",suspendIdentity:"Suspended",unsuspendIdentity:"Unsuspended",resetPin:"Password reset",setPassword:"Password changed",passwordCreated:"Created own password",setBackup:"Daily backup changed",sendBackupNow:"Backup emailed",setWeeklyDigest:"Weekly email changed",setExpiry:"Expiry changed",mergeIdentities:"Merged people",sendMessage:"Message sent",forceLogout:"Signed out",unblockDevice:"Unblocked device",archiveOldLogs:"Archived activity",syncCatalog:"Synced catalog",confirmCatalogAdditions:"Added files",testEmail:"Test email",emailFailed:"Email failed"},Re=e=>Ut[e]||e;function ve(e){const t=String(e||"").toLowerCase();return t.includes("math")?"var(--maths)":t.includes("phys")?"var(--physics)":t.includes("chem")?"var(--chemistry)":"var(--brass)"}function Ie(e,t){if(String(e||"").indexOf("Practical: ")===0)return"Practicals";t=t||$e();let a=t[e];if(!a){const s=o=>String(o||"").toLowerCase().replace(/\.[a-z0-9]{2,4}$/,"").replace(/[^a-z0-9]+/g,"");if(t.__n||(Object.defineProperty(t,"__n",{value:{},enumerable:!1}),Object.keys(t).forEach(o=>{t.__n[s(o)]=t[o]})),a=t.__n[s(e)],!a){const o=s(e),l=o.length>6&&Object.keys(t.__n).find(r=>r.length>6&&(r.indexOf(o)!==-1||o.indexOf(r)!==-1));l&&(a=t.__n[l])}}if(a)return a.subject;const n=String(e||"").toLowerCase();return/physic|optics|lens|mirror|current|magnet|electro|wave|semiconductor|ray|atom|nucle|ohm/.test(n)?"Physics":/chem|acid|organic|titrat|salt|solution|kinetic|electrochem|alcohol|amine|polymer|bio ?molecule|coordination|d-?block|p-?block/.test(n)?"Chemistry":/math|matri|determinant|integral|differential|vector|probab|calcul|linear|function|algebra|3d/.test(n)?"Maths":"Other"}function $e(){return ae.v||(ae.v={},SITE_CONFIG.subjects.forEach(e=>{e.subfolders.forEach(t=>{t.files.forEach(a=>{ae.v[a.name]={subject:e.name,folder:t.name}})})})),ae.v}function Ft(){window.__c12Admin=!0;try{localStorage.setItem("c12_admin_ok","1")}catch{}Xe.classList.add("hidden"),Et.classList.add("hidden"),Y.classList.remove("hidden"),Be=document.title,ke("todo"),m.loadedAt||da(),L(),at(),se=setInterval(J,6e4),ge=setInterval(Oe,15e3)}function Wt(){at(),D(),Y.classList.add("hidden"),Xe.classList.remove("hidden"),Be&&(document.title=Be)}function at(){se&&(clearInterval(se),se=null),ge&&(clearInterval(ge),ge=null)}function Oe(){const e=i("admUpdated");e&&(e.textContent=m.loadedAt?`Updated ${ye(m.loadedAt)}`:"")}async function J(){if(Y.classList.contains("hidden")||document.hidden)return;const[e,t]=await Promise.all([N(),g("presenceLive")]);t&&(m.online=t.online||[],Ke()),(e||t)&&(m.loadedAt=Date.now(),Oe(),de(),Ae())}function A(e,t){return t=t||{},new Promise(a=>{Ze.textContent=e,I.classList.add("hidden"),U.textContent=t.ok||"Confirm",U.className="adm-btn"+(t.danger?" adm-btn--danger":""),ne.classList.remove("hidden");const n=l=>{ne.classList.add("hidden"),U.removeEventListener("click",s),he.removeEventListener("click",o),a(l)},s=()=>n(!0),o=()=>n(!1);U.addEventListener("click",s),he.addEventListener("click",o)})}function j(e,t,a){return new Promise(n=>{Ze.textContent=e,I.type=a||"text",I.value=t||"",I.classList.remove("hidden"),U.textContent="OK",U.className="adm-btn",ne.classList.remove("hidden"),I.focus();const s=c=>{ne.classList.add("hidden"),I.classList.add("hidden"),I.type="text",U.removeEventListener("click",o),he.removeEventListener("click",l),I.removeEventListener("keydown",r),n(c)},o=()=>s(I.value),l=()=>s(null),r=c=>{c.key==="Enter"&&o(),c.key==="Escape"&&l()};U.addEventListener("click",o),he.addEventListener("click",l),I.addEventListener("keydown",r)})}function ke(e){e==="approvals"&&(e="todo"),G(".adm-tab",fe).forEach(t=>t.classList.toggle("adm-tab--active",t.dataset.tab===e));try{const t=i("admMoreBtn");t&&(t.classList.toggle("adm-tab--active",["log","content","security","data","settings"].includes(e)),t.setAttribute("aria-expanded","false")),fe.classList.remove("adm-more-open")}catch{}G(".adm-panel").forEach(t=>t.classList.toggle("adm-panel--active",t.dataset.panel===e)),e==="overview"&&ze(),e==="log"&&Ce(),e==="paid"&&(!m.paid||Date.now()-re.loadedAt>3e4?V():le()),e==="sales"&&(renderSalesTab(),(!m.paid||Date.now()-re.loadedAt>3e4)&&Promise.resolve(V()).catch(()=>{}).then(()=>renderSalesTab()),!m.todo&&Promise.resolve(N()).catch(()=>{}).then(()=>renderSalesTab()),!m.money&&Promise.resolve(me()).catch(()=>{}).then(()=>renderSalesTab())),e==="content"&&(Gt(),St()),e==="paid"&&me(),e==="data"&&Ct(),e==="settings"&&(mt(),ct(),We(),dt(),Ee(),ea()),window.scrollTo(0,0),Y.scrollTop=0}function Le(){const e=i("admBanner"),t=[];P.error?t.push(`<div class="adm-banner adm-banner--error"><div class="adm-banner__text"><strong>Couldn't load the dashboard.</strong> ${d(P.error)}${m.keyMode==="secure"&&/key was rejected/.test(P.error)?` Press <em>Copy my key</em>, paste it over the old key in the Apps Script, save, then deploy a New version.<span class="adm-code">This page's key starts ${d(F?F.slice(0,8):"")} and ends ${d(F?F.slice(-6):"")} \xB7 fingerprint ${d(m.myKeyFp||"\u2026")}<br>Key in the deployed Apps Script: fingerprint ${d(m.serverKeyFp||"(not reported \u2014 the deployed script is an older version)")}${m.serverKeyFp&&m.myKeyFp&&m.serverKeyFp===m.myKeyFp?" \u2014 same, so try again":""}</span>`:""}</div><div class="adm-banner__actions">${m.keyMode==="secure"&&/key was rejected/.test(P.error)?'<button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-banner="copykey">Copy my key</button>':""}<button type="button" class="adm-btn adm-btn--sm" data-banner="retry">Try again</button></div></div>`):P.partial&&t.push(`<div class="adm-banner adm-banner--error"><div class="adm-banner__text">${d(P.partial)}</div><div class="adm-banner__actions"><button type="button" class="adm-btn adm-btn--sm" data-banner="retry">Try again</button></div></div>`),P.legacy&&t.push(`<div class="adm-banner"><div class="adm-banner__text"><strong>One more step to lock this page down.</strong> Right now the admin key is the same as the public one in config.js, so anyone who reads the website's code could use it. To fix it: (1) press <em>Copy new key</em>; (2) in the Apps Script paste it between the quotes in <code>var ADMIN_API_KEY = ""</code>; (3) Deploy \u2192 Manage deployments \u2192 pencil \u2192 New version \u2192 Deploy. This banner disappears by itself once it's done. Use a long passphrase (3\u20134 random words) for best protection.</div><div class="adm-banner__actions"><button type="button" class="adm-btn adm-btn--sm" data-banner="copykey">Copy new key</button></div></div>`),e.innerHTML=t.join(""),e.classList.toggle("hidden",!t.length)}function Ue(){const e=xe(),t=e.waiting+e.unmatched+e.failed+e.resets,a=i("admApprovalBadge");a&&(a.textContent=t,a.classList.toggle("hidden",!t)),document.title=(t?`(${t}) `:"")+"Admin"}async function qt(){F&&(m.myKeyFp=(await At(F)).slice(0,8),Le())}async function Fe(){const e=i("admResetList");if(!e)return;const t=await g("resetRequests");if(!t)return;m.resets=t.requests||[],setTimeout(q,0);const a=i("admResetCount");a&&(a.textContent=m.resets.length?`\xB7 ${m.resets.length} open`:""),e.innerHTML=m.resets.length?m.resets.map(n=>`
+(function(){"use strict";window.__c12admin=function(pe){const{adminFetch:g,showToast:f,adminErrText:v,esc:d,FSM:ae,gate:Xe,app:Et,adminApp:Y,S:m,$id:i,confirmMessage:Ze,confirmInput:I,confirmOkBtn:U,confirmOverlay:ne,confirmCancelBtn:he,$$:G,adminTabs:fe,sha256Hex:At,allFilesFlat:xt,findFileByPath:Mt,bundleCache:Pt,fileMeta:Dt,leadQueue:jt,saveLeadQueue:Nt,sendDemoLead:Ht,withUndo:He,c12WeakPassword:Bt,fetchAndApplyCatalog:et,render:tt,el:K,adminBackBtn:Rt,adminRefreshBtn:It}=pe;let F=null,se=null,ge=null,Be="";const _={filter:"all",sort:"active",selected:new Set,limit:60},H=new Set,P={error:"",partial:"",legacy:!1},be="2026-12-08-r1";async function k(e,t,a,n){const s=await g(e,t);return s?(a&&f(a),s):(f(`${n}: ${v()}`,!0),null)}function ye(e){if(!e)return"never";const t=new Date(e).getTime();if(isNaN(t))return"";const a=Math.round((Date.now()-t)/1e3);if(a<0)return"soon";if(a<45)return"just now";const n=Math.round(a/60);if(n<60)return`${n} min ago`;const s=Math.round(n/60);if(s<24)return`${s} hour${s===1?"":"s"} ago`;const o=Math.round(s/24);return o<30?`${o} day${o===1?"":"s"} ago`:new Date(t).toLocaleDateString(void 0,{day:"numeric",month:"short",year:"numeric"})}function Ot(e){const t=new Date(e);return isNaN(t)?"":t.toLocaleString()}function E(e){return`<span title="${d(Ot(e))}">${d(ye(e))}</span>`}function W(e){e=Math.max(0,Math.round(e||0));const t=Math.floor(e/3600),a=Math.floor(e%3600/60),n=e%60,s=o=>String(o).padStart(2,"0");return t?`${t}h ${s(a)}m ${s(n)}s`:a?`${a}m ${s(n)}s`:`${n}s`}const we=W;function z(e){return String(e||"").trim().replace(/\s+/g," ").toLowerCase()}function en(e){return/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(e||"").trim())}function oe(e,t){return new Date(e).toDateString()===new Date(t).toDateString()}function b(e){return`<p class="adm-empty">${d(e)}</p>`}async function ie(e){try{await navigator.clipboard.writeText(e)}catch{const t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.opacity="0",document.body.appendChild(t),t.select();try{document.execCommand("copy")}catch{}t.remove()}f("Copied.")}const Ut={approveName:"Approved",rejectName:"Rejected",unrejectName:"Restored",suspendIdentity:"Suspended",unsuspendIdentity:"Unsuspended",resetPin:"Password reset",setPassword:"Password changed",passwordCreated:"Created own password",setBackup:"Daily backup changed",sendBackupNow:"Backup emailed",setWeeklyDigest:"Weekly email changed",setExpiry:"Expiry changed",mergeIdentities:"Merged people",sendMessage:"Message sent",forceLogout:"Signed out",unblockDevice:"Unblocked device",archiveOldLogs:"Archived activity",syncCatalog:"Synced catalog",confirmCatalogAdditions:"Added files",testEmail:"Test email",emailFailed:"Email failed"},Re=e=>Ut[e]||e;function ve(e){const t=String(e||"").toLowerCase();return t.includes("math")?"var(--maths)":t.includes("phys")?"var(--physics)":t.includes("chem")?"var(--chemistry)":"var(--brass)"}function Ie(e,t){if(String(e||"").indexOf("Practical: ")===0)return"Practicals";t=t||$e();let a=t[e];if(!a){const s=o=>String(o||"").toLowerCase().replace(/\.[a-z0-9]{2,4}$/,"").replace(/[^a-z0-9]+/g,"");if(t.__n||(Object.defineProperty(t,"__n",{value:{},enumerable:!1}),Object.keys(t).forEach(o=>{t.__n[s(o)]=t[o]})),a=t.__n[s(e)],!a){const o=s(e),l=o.length>6&&Object.keys(t.__n).find(r=>r.length>6&&(r.indexOf(o)!==-1||o.indexOf(r)!==-1));l&&(a=t.__n[l])}}if(a)return a.subject;const n=String(e||"").toLowerCase();return/physic|optics|lens|mirror|current|magnet|electro|wave|semiconductor|ray|atom|nucle|ohm/.test(n)?"Physics":/chem|acid|organic|titrat|salt|solution|kinetic|electrochem|alcohol|amine|polymer|bio ?molecule|coordination|d-?block|p-?block/.test(n)?"Chemistry":/math|matri|determinant|integral|differential|vector|probab|calcul|linear|function|algebra|3d/.test(n)?"Maths":"Other"}function $e(){return ae.v||(ae.v={},SITE_CONFIG.subjects.forEach(e=>{e.subfolders.forEach(t=>{t.files.forEach(a=>{ae.v[a.name]={subject:e.name,folder:t.name}})})})),ae.v}function Ft(){window.__c12Admin=!0;try{localStorage.setItem("c12_admin_ok","1")}catch{}Xe.classList.add("hidden"),Et.classList.add("hidden"),Y.classList.remove("hidden"),Be=document.title,ke("todo"),m.loadedAt||da(),L(),at(),se=setInterval(J,12e4),ge=setInterval(Oe,15e3)}function Wt(){at(),D(),Y.classList.add("hidden"),Xe.classList.remove("hidden"),Be&&(document.title=Be)}function at(){se&&(clearInterval(se),se=null),ge&&(clearInterval(ge),ge=null)}function Oe(){const e=i("admUpdated");e&&(e.textContent=m.loadedAt?`Updated ${ye(m.loadedAt)}`:"")}async function J(){if(Y.classList.contains("hidden")||document.hidden)return;const[e,t]=await Promise.all([N(),g("presenceLive")]);t&&(m.online=t.online||[],Ke()),(e||t)&&(m.loadedAt=Date.now(),Oe(),de(),Ae())}function A(e,t){return t=t||{},new Promise(a=>{Ze.textContent=e,I.classList.add("hidden"),U.textContent=t.ok||"Confirm",U.className="adm-btn"+(t.danger?" adm-btn--danger":""),ne.classList.remove("hidden");const n=l=>{ne.classList.add("hidden"),U.removeEventListener("click",s),he.removeEventListener("click",o),a(l)},s=()=>n(!0),o=()=>n(!1);U.addEventListener("click",s),he.addEventListener("click",o)})}function j(e,t,a){return new Promise(n=>{Ze.textContent=e,I.type=a||"text",I.value=t||"",I.classList.remove("hidden"),U.textContent="OK",U.className="adm-btn",ne.classList.remove("hidden"),I.focus();const s=c=>{ne.classList.add("hidden"),I.classList.add("hidden"),I.type="text",U.removeEventListener("click",o),he.removeEventListener("click",l),I.removeEventListener("keydown",r),n(c)},o=()=>s(I.value),l=()=>s(null),r=c=>{c.key==="Enter"&&o(),c.key==="Escape"&&l()};U.addEventListener("click",o),he.addEventListener("click",l),I.addEventListener("keydown",r)})}function ke(e){e==="approvals"&&(e="todo"),G(".adm-tab",fe).forEach(t=>t.classList.toggle("adm-tab--active",t.dataset.tab===e));try{const t=i("admMoreBtn");t&&(t.classList.toggle("adm-tab--active",["log","content","security","data","settings"].includes(e)),t.setAttribute("aria-expanded","false")),fe.classList.remove("adm-more-open")}catch{}G(".adm-panel").forEach(t=>t.classList.toggle("adm-panel--active",t.dataset.panel===e)),e==="overview"&&ze(),e==="log"&&Ce(),e==="paid"&&(!m.paid||Date.now()-re.loadedAt>3e4?V():le()),e==="sales"&&(renderSalesTab(),(!m.paid||Date.now()-re.loadedAt>3e4)&&Promise.resolve(V()).catch(()=>{}).then(()=>renderSalesTab()),!m.todo&&Promise.resolve(N()).catch(()=>{}).then(()=>renderSalesTab()),!m.money&&Promise.resolve(me()).catch(()=>{}).then(()=>renderSalesTab())),e==="content"&&(Gt(),St()),e==="paid"&&me(),e==="data"&&Ct(),e==="settings"&&(mt(),ct(),We(),dt(),Ee(),ea()),window.scrollTo(0,0),Y.scrollTop=0}function Le(){const e=i("admBanner"),t=[];P.error?t.push(`<div class="adm-banner adm-banner--error"><div class="adm-banner__text"><strong>${/429|503|limit|quota|timed out|Failed to fetch|Couldn't reach/i.test(P.error)?"Server Limit or Connection Outage Detected":"Couldn't load the dashboard."}</strong> ${d(P.error)}${/429|503|limit|quota|timed out|Failed to fetch|Couldn't reach/i.test(P.error)?' <br><small>Check Cloudflare Workers &amp; Durable Objects usage or pause new payments in <code>config-extra.js</code>.</small>':""} ${d(P.error)}${m.keyMode==="secure"&&/key was rejected/.test(P.error)?` Press <em>Copy my key</em>, paste it over the old key in the Apps Script, save, then deploy a New version.<span class="adm-code">This page's key starts ${d(F?F.slice(0,8):"")} and ends ${d(F?F.slice(-6):"")} \xB7 fingerprint ${d(m.myKeyFp||"\u2026")}<br>Key in the deployed Apps Script: fingerprint ${d(m.serverKeyFp||"(not reported \u2014 the deployed script is an older version)")}${m.serverKeyFp&&m.myKeyFp&&m.serverKeyFp===m.myKeyFp?" \u2014 same, so try again":""}</span>`:""}</div><div class="adm-banner__actions">${m.keyMode==="secure"&&/key was rejected/.test(P.error)?'<button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-banner="copykey">Copy my key</button>':""}<a class="adm-btn adm-btn--ghost adm-btn--sm" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Usage</a><button type="button" class="adm-btn adm-btn--sm" data-banner="retry">Retry Connection</button></div></div>`):P.partial&&t.push(`<div class="adm-banner adm-banner--error"><div class="adm-banner__text">${d(P.partial)}</div><div class="adm-banner__actions"><button type="button" class="adm-btn adm-btn--sm" data-banner="retry">Try again</button></div></div>`),P.legacy&&t.push(`<div class="adm-banner"><div class="adm-banner__text"><strong>One more step to lock this page down.</strong> Right now the admin key is the same as the public one in config.js, so anyone who reads the website's code could use it. To fix it: (1) press <em>Copy new key</em>; (2) in the Apps Script paste it between the quotes in <code>var ADMIN_API_KEY = ""</code>; (3) Deploy \u2192 Manage deployments \u2192 pencil \u2192 New version \u2192 Deploy. This banner disappears by itself once it's done. Use a long passphrase (3\u20134 random words) for best protection.</div><div class="adm-banner__actions"><button type="button" class="adm-btn adm-btn--sm" data-banner="copykey">Copy new key</button></div></div>`),e.innerHTML=t.join(""),e.classList.toggle("hidden",!t.length)}function Ue(){const e=xe(),t=e.waiting+e.unmatched+e.failed+e.resets,a=i("admApprovalBadge");a&&(a.textContent=t,a.classList.toggle("hidden",!t)),document.title=(t?`(${t}) `:"")+"Admin"}async function qt(){F&&(m.myKeyFp=(await At(F)).slice(0,8),Le())}async function Fe(){const e=i("admResetList");if(!e)return;const t=await g("resetRequests");if(!t)return;m.resets=t.requests||[],setTimeout(q,0);const a=i("admResetCount");a&&(a.textContent=m.resets.length?`\xB7 ${m.resets.length} open`:""),e.innerHTML=m.resets.length?m.resets.map(n=>`
       <div class="adm-req" data-name="${d(n.name)}">
         <div class="adm-row__main"><div class="adm-row__title">${d(n.name)}</div><div class="adm-row__meta"><span>${E(n.timestamp)}</span></div></div>
         <div class="adm-req__actions">
@@ -24,7 +24,37 @@
       <p class="adm-h">When they study</p><div class="adm-hours">${r}</div><div class="adm-hours__ax"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span></div>
       <p class="adm-h">Visit log (last 14 days)</p>${it(s&&s.visits||[],!1)}`}async function Gt(){const e=i("admLeadList");if(!e)return;const t=await g("demoLeads",{all:"1"});if(!t){e.innerHTML=b(v());return}const a=t.leads||[];i("admLeadCount").textContent=a.length?a.length+" so far":"",window.__leadEmails=a.map(n=>n.email).filter(Boolean).join(", "),window.__leadList=a,e.innerHTML=a.length?a.slice(0,100).map(n=>`<div class="adm-row"><span class="adm-row__title"><b>${d(n.name)}</b> <span class="adm-muted">${d([n.phone,n.email].filter(Boolean).join(" \xB7 "))}</span></span><span class="adm-row__meta">${d(n.labs)} \xB7 ${d(ot(n.last||n.time))}, ${d(Se(n.last||n.time))}</span></div>`).join(""):b("Nobody has tried a demo lab yet.")}const Te={days:1,name:""};async function Ce(){const e=i("admVisitList");if(!e)return;e.innerHTML='<span class="adm-muted">Loading\u2026</span>';const t=await g("activityLog",{days:Te.days,limit:200,name:Te.name});if(!t){e.innerHTML=b(v());return}e.innerHTML=it(t.visits||[],!0)}async function Jt(){const e=i("admDevtools");if(!e)return;const t=await g("devtoolsList");if(!t){e.innerHTML=b("Couldn't load.");return}const a=t.list||[];e.innerHTML=a.length?a.map(n=>`<div class="adm-row"><span class="adm-row__title">${d(n.name)} ${n.suspended?'<span class="adm-tag adm-tag--bad">suspended</span>':""}</span><span class="adm-row__meta">${n.count}\xD7 &middot; ${E(n.last)}</span></div>`).join(""):b("Nobody has tried.")}async function an(){const e=i("admShared");if(!e)return;const t=await g("sharedAccounts");if(!t){e.innerHTML=b("Couldn't load.");return}const a=t.accounts||[];e.innerHTML=a.length?a.map(n=>`<div class="adm-req" data-name="${d(n.name)}"><div class="adm-row__main"><div class="adm-row__title">${d(n.name)}</div><div class="adm-row__meta"><span>${n.day} switch${n.day===1?"":"es"} today</span><span>${n.week} this week</span><span>${E(n.last)}</span></div></div><div class="adm-req__actions"><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-stuck="reset">Reset password</button></div></div>`).join(""):b("No account is being switched between many devices.")}async function Ee(){const e=i("admPayHook");if(!e)return;const t=await g("payHookStatus");if(!t){e.innerHTML=b("Couldn't load.");return}const a=i("admPayHookState"),n=i("admPayHookToggle"),s=i("admPayHookKey");a&&(a.textContent=t.enabled?"ON":t.hasKey?"OFF":"Not set up"),n&&(n.classList.toggle("hidden",!t.hasKey),n.textContent=t.enabled?"Turn off":"Turn on",n.dataset.on=t.enabled?"0":"1"),s&&(s.textContent=t.hasKey?"Make a new key":"Create key");const o=r=>r?new Date(r).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"",l=t.last?`${o(t.last.time)} &middot; \u20B9${t.last.amount} &middot; ${d(t.last.result)}${t.last.name?" &middot; "+d(t.last.name):""}`:"none yet";e.innerHTML=`<div class="adm-row"><span class="adm-row__title">Approved automatically today</span><span class="adm-row__meta"><b>${t.autoToday}</b></span></div>
       <div class="adm-row"><span class="adm-row__title">Payments waiting for a sign-up</span><span class="adm-row__meta">${t.waiting}</span></div>
-      <div class="adm-row"><span class="adm-row__title">Last payment seen</span><span class="adm-row__meta">${l}</span></div>`}async function Xt(){const e=i("admPayHookOut");if(i("admPayHookToggle")&&!i("admPayHookToggle").classList.contains("hidden")&&!confirm("Make a new key? The old key stops working, so you must paste the new one into the Gmail script."))return;const a=await g("payHookSetup");if(!a||!a.key){e.textContent="Could not make a key.",e.classList.remove("hidden");return}e.innerHTML=`Your key (shown only now, copy it into the Gmail script as <b>HOOK_KEY</b>):<br><b style="word-break:break-all;user-select:all">${d(a.key)}</b><br><button type="button" class="adm-btn" id="admPayHookCopy">Copy key</button>`,e.classList.remove("hidden");const n=i("admPayHookCopy");n&&n.addEventListener("click",()=>{ie(a.key),n.textContent="Copied"}),Ee()}async function Zt(){const e=i("admPayHookToggle");await g("payHookToggle",{on:e.dataset.on})&&Ee()}async function ea(){const e=i("admDbUsage");if(!e)return;const t=await g("dbUsage");if(!t){e.innerHTML=b("Couldn't load.");return}const a=t.days||[];if(!a.length){e.innerHTML=b("No count yet. It starts after the new backend is uploaded.");return}const n=a[0],s=100*n.r/(t.limit||5e6),o=i("admDbPct");o&&(o.textContent=s.toFixed(2)+"% used");const l=Object.entries(n.by||{}).slice(0,8).map(([c,u])=>`<div class="adm-row"><span class="adm-row__title">${d(c)}</span><span class="adm-row__meta">${u.toLocaleString("en-IN")}</span></div>`).join(""),r=a.slice(1).map(c=>`<div class="adm-row"><span class="adm-row__title">${d(c.day)}</span><span class="adm-row__meta">${c.r.toLocaleString("en-IN")} (${(100*c.r/(t.limit||5e6)).toFixed(2)}%)</span></div>`).join("");e.innerHTML=`<div class="adm-row"><span class="adm-row__title">Reads today (UTC day)</span><span class="adm-row__meta"><b>${n.r.toLocaleString("en-IN")}</b> of ${(t.limit||5e6).toLocaleString("en-IN")} &middot; ${s.toFixed(2)}%</span></div>${l}${r}`}async function nn(){const e=i("admLoginSpeed");if(!e)return;const t=await g("loginSpeed");if(!t){e.innerHTML=b("Couldn't load.");return}if(!t.count&&!t.failsToday){e.innerHTML=b("No timed logins yet. They appear after students sign in with the new site.");return}const a=o=>(o/1e3).toFixed(1)+" s",n=(t.days||[]).slice(-7).map(o=>`<div class="adm-row"><span class="adm-row__title">${d(o.day)}</span><span class="adm-row__meta">${o.count} logins &middot; typical ${a(o.median)}</span></div>`).join(""),s=(t.slowToday||[]).map(o=>`<div class="adm-row"><span class="adm-row__title">${d(o.name)}</span><span class="adm-row__meta">${a(o.ms)} &middot; ${E(o.at)}</span></div>`).join("");e.innerHTML=`<div class="adm-row"><span class="adm-row__title">Typical login</span><span class="adm-row__meta"><b>${a(t.median)}</b></span></div><div class="adm-row"><span class="adm-row__title">Slowest 1 in 10</span><span class="adm-row__meta">${a(t.p90)}</span></div><div class="adm-row"><span class="adm-row__title">Slowest ever (7 days)</span><span class="adm-row__meta">${a(t.slowest)}</span></div><div class="adm-row"><span class="adm-row__title">Today</span><span class="adm-row__meta">${t.loginsToday||0} logins &middot; <b>${t.failsToday||0}</b> where the check didn't finish</span></div>${s?`<p class="adm-note" style="margin:10px 0 4px">Slowest logins today</p>${s}`:""}<p class="adm-note" style="margin:10px 0 4px">Last 7 days</p>${n}`}async function sn(){const e=i("admLabStats");if(!e)return;const t=await g("labStats");if(!t){e.innerHTML=b("Couldn't load.");return}const a=t.labs||[];if(!a.length){e.innerHTML=b("No lab has been opened yet.");return}const n=s=>s>=90?Math.round(s/60)+" min":s+" s";e.innerHTML=a.map(s=>{const o=s.measured?`<span class="${s.laggyPct>=30?"adm-tag adm-tag--bad":s.laggyPct>=10?"adm-tag adm-tag--brass":"adm-tag adm-tag--good"}">${s.medianFps} fps &middot; ${s.laggyPct}% laggy</span>`:'<span class="adm-row__meta">speed: not measured yet</span>',l=s.opens?Math.round(100*s.shortStays/s.opens):0,r=(s.slowDevices||[]).map(u=>`${d(u.dev)} (${u.fps} fps${u.n>1?", "+u.n+"\xD7":""})`).join(", "),c=[s.noWebgl?`${s.noWebgl} couldn't start 3D`:"",s.software?`${s.software} on software graphics (slow)`:""].filter(Boolean).join(" \xB7 ");return`<div class="adm-row" style="flex-wrap:wrap"><span class="adm-row__title">${d(s.lab)}</span><span class="adm-row__meta">${s.opens} ${s.opens===1?"open":"opens"} &middot; ${s.people} ${s.people===1?"person":"people"} &middot; stay ${s.avgSeconds?d(n(s.avgSeconds)):"\u2013"} &middot; ${l}% left within 20 s</span><span style="flex-basis:100%">${o}</span>${r?`<span class="adm-row__meta" style="flex-basis:100%">Struggling on: ${r}</span>`:""}${c?`<span class="adm-row__meta" style="flex-basis:100%">${d(c)}</span>`:""}</div>`}).join("")}async function We(){const e=i("admTidyState");if(!e)return;const t=await g("tidyStatus");if(!t){e.textContent="Couldn't check.";return}const a=t.last?` Last run: ${ye(t.last.at)}, ${t.last.archived} old rows archived.`:"";e.textContent=(t.on?"ON \u2014 runs every Monday at 3 am.":"OFF.")+a+` Activity rows now: ${Number(t.logRows).toLocaleString()}.`,i("admTidyToggle").textContent=t.on?"Turn off":"Turn on",i("admTidyToggle").dataset.on=t.on?"1":"0"}async function ta(){const e=i("admTidyToggle").dataset.on!=="1";await k("setAutoTidy",{on:e?"1":"0"},e?"Automatic tidy-up turned on.":"Automatic tidy-up turned off.","Couldn't change the tidy-up")&&We()}async function dt(){const e=i("admAuthState");if(!e)return;const t=await g("authStatus");if(!t){e.textContent="Couldn't check.";return}if(!t.configured){e.textContent="NOT SET UP yet \u2014 fill in AUTH_WORKER_URL and AUTH_SYNC_SECRET at the top of the Apps Script.";return}e.textContent=t.last?`ON \u2014 last sync ${ye(t.last.at)}: ${t.last.count} passwords, ${t.last.accounts} special accounts.`:"Set up, but never synced \u2014 press the button."}async function aa(){const e=i("admAuthSync");e.disabled=!0;const t=await g("syncAuth");e.disabled=!1,t&&t.ok?f(`Synced ${t.count} passwords and ${t.accounts} special accounts.`):f("Couldn't sync: "+(t&&t.error||v()),!0),dt()}async function na(){const e=i("admTidyNow");e.disabled=!0;const t=await k("autoTidyNow",{},"Tidy-up done.","Couldn't run the tidy-up");e.disabled=!1,t&&We()}async function sa(){try{const e=["adminDashboard","adminHealth","stuckList","resetRequests","clientErrors","devtoolsList","payHookStatus","offerStatus","badEmails","digestStatus","backupStatus","sharedAccounts","tidyStatus"],t=await g("adminBundle",{list:e.join(",")});t&&t.results&&e.forEach(a=>{const n=t.results[a];n&&n.ok&&(Pt[a]={t:Date.now(),d:Object.assign({adminApi:2},n)})})}catch{}}async function L(e){P.error="",P.partial="",!e&&!m.loadedAt&&await sa();const t=i("adminRefreshBtn");t&&(t.disabled=!0);let a=await g("adminDashboard",e?{fresh:1}:void 0);if(!a&&/too long/.test(pe.lastAdminError)&&(P.error="The server is slow right now \u2014 still trying\u2026",Le(),await new Promise(l=>setTimeout(l,8e3)),a=await g("adminDashboard",{stale:1})),t&&(t.disabled=!1),!a){P.error=v(),Le(),m.loadedAt||ra(),m.keyMode==="secure"&&/key was rejected/.test(P.error)&&qt(),await N();return}const n=a.errors||{},s=Object.keys(n),o=(l,r,c)=>n[l]?c:r;m.people=o("people",a.people||[],m.people),m.rejected=[],m.flags=o("flags",a.flags||{},m.flags),m.stats=o("stats",a.stats||[],m.stats),m.log=o("auditLog",a.log||[],m.log),m.online=o("online",a.online||[],m.online),m.devices=o("devices",a.devices||[],m.devices),m.feedback=o("feedback",a.feedback||m.feedback,m.feedback),m.overview=o("overview",a.overview||m.overview,m.overview),m.announcement=o("announcement",a.announcement||null,m.announcement),m.bandwidth=a.bandwidth||null,m.keyMode=a.keyMode||m.keyMode,m.loadedAt=Date.now(),P.legacy=m.keyMode==="legacy",s.length&&(P.partial=`Some parts couldn't load (${s.map(l=>`${l}: ${n[l]}`).join("; ")}). The rest is fine.`),ia(),Fa(),await N(ee.noAccessLoaded),i("admPaidList")&&m.paid&&V(),oa()}let rt=0;async function oa(){const e=++rt,t=[Fe,Kt,nt,Ee,st,Jt];for(const a of t){if(e!==rt||!se)return;try{await a()}catch{}await new Promise(n=>setTimeout(n,250))}}function ia(){Le(),Ue(),Oe(),de(),Ae(),Ke(),ze(),Z(),q(),Q(),Na(),Ye(),Ha(),Lt(),Ge(),lt(),qe()}function da(){const e=i("admStats");e&&(e.innerHTML=[0,1,2,3].map(()=>'<div class="sk adm-skel"></div>').join("")),["admAttention","admOnline","admTopChapters"].forEach(t=>{const a=i(t);a&&(a.innerHTML=[0,1,2].map(()=>'<div class="sk adm-skel adm-skel--row"></div>').join(""))})}function ra(){de(),Ae(),Ke(),lt()}function lt(){const e=i("admTopChapters");if(!e)return;const t=m.stats||[];if(!t.length){e.innerHTML=b("No views logged yet.");return}const a=$e(),n=new Map;t.forEach(l=>{const r=a[l.file];if(!r)return;const c=Dt({name:l.file},{name:r.folder}),u=r.subject+"|"+(c.chapter!=null?"ch"+c.chapter:l.file);let h=n.get(u);h||(h={subject:r.subject,chapter:c.chapter,title:c.title,views:0,best:-1,byType:{}},n.set(u,h)),h.views+=l.views,h.byType[c.type]=(h.byType[c.type]||0)+l.views,l.views>h.best&&(h.best=l.views,h.title=c.title)});const s=Array.from(n.values()).sort((l,r)=>r.views-l.views).slice(0,8);if(!s.length){e.innerHTML=b("No chapter views yet.");return}const o=Math.max(1,s[0].views);e.innerHTML=s.map(l=>{const r=Object.keys(l.byType).sort((c,u)=>l.byType[u]-l.byType[c]).map(c=>`${d(c)} ${l.byType[c]}`).join(" \xB7 ");return`
+      <div class="adm-row"><span class="adm-row__title">Last payment seen</span><span class="adm-row__meta">${l}</span></div>`}async function Xt(){const e=i("admPayHookOut");if(i("admPayHookToggle")&&!i("admPayHookToggle").classList.contains("hidden")&&!confirm("Make a new key? The old key stops working, so you must paste the new one into the Gmail script."))return;const a=await g("payHookSetup");if(!a||!a.key){e.textContent="Could not make a key.",e.classList.remove("hidden");return}e.innerHTML=`Your key (shown only now, copy it into the Gmail script as <b>HOOK_KEY</b>):<br><b style="word-break:break-all;user-select:all">${d(a.key)}</b><br><button type="button" class="adm-btn" id="admPayHookCopy">Copy key</button>`,e.classList.remove("hidden");const n=i("admPayHookCopy");n&&n.addEventListener("click",()=>{ie(a.key),n.textContent="Copied"}),Ee()}async function Zt(){const e=i("admPayHookToggle");await g("payHookToggle",{on:e.dataset.on})&&Ee()}async function ea(){
+  const e=i("admDbUsage");if(!e)return;
+  const t=await g("dbUsage");
+  if(!t){e.innerHTML=b("Couldn't load quota stats.");return}
+  const a=t.days||[];
+  const n=a[0]||{r:0,w:0,doReq:0,by:{}};
+  const reads=Number(n.r||0), writes=Number(n.w||n.writes||0), doReq=Number(n.doReq||n.req||0);
+  const sum30Reads=a.slice(0,30).reduce((s,x)=>s+Number(x.r||0),0);
+  const sum30Writes=a.slice(0,30).reduce((s,x)=>s+Number(x.w||x.writes||0),0);
+  const sum30Do=a.slice(0,30).reduce((s,x)=>s+Number(x.doReq||x.req||0),0);
+  const doLim=t.doLimit||1e6, wLim=t.writeLimit||5e7, rLim=t.limit||25e9;
+  const mainPct=doReq>0?(100*Math.max(sum30Do,doReq)/doLim):(100*reads/(t.dailyReadRef||5e6));
+  const o=i("admDbPct");
+  if(o){
+    const cls=mainPct>=90?"color:#fca5a5":mainPct>=70?"color:#fcd34d":"color:#6ee7b7";
+    o.innerHTML='<b style="'+cls+'">'+(doReq>0?(mainPct.toFixed(1)+"% of 1M DO req/mo"):(reads.toLocaleString("en-IN")+" reads today"))+'</b>';
+  }
+  const bar=(lbl,val,lim,sub)=>{
+    const pct=Math.min(100,lim>0?(val*100/lim):0);
+    const col=pct>=90?"#ef4444":pct>=70?"#f59e0b":"#34d399";
+    return '<div class="adm-qrow"><div class="adm-qrow__top"><span>'+d(lbl)+'</span><b>'+val.toLocaleString("en-IN")+' <small>/ '+sub+' ('+pct.toFixed(1)+'%)</small></b></div><div class="adm-qbar"><i style="width:'+Math.max(val?2:0,pct)+'%;background:'+col+'"></i></div></div>';
+  };
+  let html='';
+  if(sum30Do>0||doReq>0) html+=bar("Durable Objects Requests (30d)",sum30Do,doLim,"1M / mo included");
+  if(sum30Writes>0||writes>0) html+=bar("SQLite Rows Written (30d)",sum30Writes,wLim,"50M / mo included");
+  html+=bar("SQLite Reads Today (UTC)",reads,5e6,"Paid cap: 25B / mo");
+  html+=bar("SQLite Reads (Tracked Days)",sum30Reads,rLim,"25B / mo included");
+  const ops=Object.entries(n.by||{}).slice(0,8).map(([c,u])=>'<div class="adm-row"><span class="adm-row__title">'+d(c)+'</span><span class="adm-row__meta">'+u.toLocaleString("en-IN")+'</span></div>').join("");
+  const prevDays=a.slice(1,8).map(c=>'<div class="adm-row"><span class="adm-row__title">'+d(c.day)+'</span><span class="adm-row__meta">'+Number(c.r||0).toLocaleString("en-IN")+' reads'+(c.w?' &middot; '+Number(c.w).toLocaleString("en-IN")+' writes':'')+'</span></div>').join("");
+  e.innerHTML=html+(ops?'<div class="adm-qsub">Today by operation</div>'+ops:'')+(prevDays?'<div class="adm-qsub">Previous days</div>'+prevDays:'');
+}async function nn(){const e=i("admLoginSpeed");if(!e)return;const t=await g("loginSpeed");if(!t){e.innerHTML=b("Couldn't load.");return}if(!t.count&&!t.failsToday){e.innerHTML=b("No timed logins yet. They appear after students sign in with the new site.");return}const a=o=>(o/1e3).toFixed(1)+" s",n=(t.days||[]).slice(-7).map(o=>`<div class="adm-row"><span class="adm-row__title">${d(o.day)}</span><span class="adm-row__meta">${o.count} logins &middot; typical ${a(o.median)}</span></div>`).join(""),s=(t.slowToday||[]).map(o=>`<div class="adm-row"><span class="adm-row__title">${d(o.name)}</span><span class="adm-row__meta">${a(o.ms)} &middot; ${E(o.at)}</span></div>`).join("");e.innerHTML=`<div class="adm-row"><span class="adm-row__title">Typical login</span><span class="adm-row__meta"><b>${a(t.median)}</b></span></div><div class="adm-row"><span class="adm-row__title">Slowest 1 in 10</span><span class="adm-row__meta">${a(t.p90)}</span></div><div class="adm-row"><span class="adm-row__title">Slowest ever (7 days)</span><span class="adm-row__meta">${a(t.slowest)}</span></div><div class="adm-row"><span class="adm-row__title">Today</span><span class="adm-row__meta">${t.loginsToday||0} logins &middot; <b>${t.failsToday||0}</b> where the check didn't finish</span></div>${s?`<p class="adm-note" style="margin:10px 0 4px">Slowest logins today</p>${s}`:""}<p class="adm-note" style="margin:10px 0 4px">Last 7 days</p>${n}`}async function sn(){const e=i("admLabStats");if(!e)return;const t=await g("labStats");if(!t){e.innerHTML=b("Couldn't load.");return}const a=t.labs||[];if(!a.length){e.innerHTML=b("No lab has been opened yet.");return}const n=s=>s>=90?Math.round(s/60)+" min":s+" s";e.innerHTML=a.map(s=>{const o=s.measured?`<span class="${s.laggyPct>=30?"adm-tag adm-tag--bad":s.laggyPct>=10?"adm-tag adm-tag--brass":"adm-tag adm-tag--good"}">${s.medianFps} fps &middot; ${s.laggyPct}% laggy</span>`:'<span class="adm-row__meta">speed: not measured yet</span>',l=s.opens?Math.round(100*s.shortStays/s.opens):0,r=(s.slowDevices||[]).map(u=>`${d(u.dev)} (${u.fps} fps${u.n>1?", "+u.n+"\xD7":""})`).join(", "),c=[s.noWebgl?`${s.noWebgl} couldn't start 3D`:"",s.software?`${s.software} on software graphics (slow)`:""].filter(Boolean).join(" \xB7 ");return`<div class="adm-row" style="flex-wrap:wrap"><span class="adm-row__title">${d(s.lab)}</span><span class="adm-row__meta">${s.opens} ${s.opens===1?"open":"opens"} &middot; ${s.people} ${s.people===1?"person":"people"} &middot; stay ${s.avgSeconds?d(n(s.avgSeconds)):"\u2013"} &middot; ${l}% left within 20 s</span><span style="flex-basis:100%">${o}</span>${r?`<span class="adm-row__meta" style="flex-basis:100%">Struggling on: ${r}</span>`:""}${c?`<span class="adm-row__meta" style="flex-basis:100%">${d(c)}</span>`:""}</div>`}).join("")}async function We(){const e=i("admTidyState");if(!e)return;const t=await g("tidyStatus");if(!t){e.textContent="Couldn't check.";return}const a=t.last?` Last run: ${ye(t.last.at)}, ${t.last.archived} old rows archived.`:"";e.textContent=(t.on?"ON \u2014 runs every Monday at 3 am.":"OFF.")+a+` Activity rows now: ${Number(t.logRows).toLocaleString()}.`,i("admTidyToggle").textContent=t.on?"Turn off":"Turn on",i("admTidyToggle").dataset.on=t.on?"1":"0"}async function ta(){const e=i("admTidyToggle").dataset.on!=="1";await k("setAutoTidy",{on:e?"1":"0"},e?"Automatic tidy-up turned on.":"Automatic tidy-up turned off.","Couldn't change the tidy-up")&&We()}async function dt(){const e=i("admAuthState");if(!e)return;const t=await g("authStatus");if(!t){e.textContent="Couldn't check.";return}if(!t.configured){e.textContent="NOT SET UP yet \u2014 fill in AUTH_WORKER_URL and AUTH_SYNC_SECRET at the top of the Apps Script.";return}e.textContent=t.last?`ON \u2014 last sync ${ye(t.last.at)}: ${t.last.count} passwords, ${t.last.accounts} special accounts.`:"Set up, but never synced \u2014 press the button."}async function aa(){const e=i("admAuthSync");e.disabled=!0;const t=await g("syncAuth");e.disabled=!1,t&&t.ok?f(`Synced ${t.count} passwords and ${t.accounts} special accounts.`):f("Couldn't sync: "+(t&&t.error||v()),!0),dt()}async function na(){const e=i("admTidyNow");e.disabled=!0;const t=await k("autoTidyNow",{},"Tidy-up done.","Couldn't run the tidy-up");e.disabled=!1,t&&We()}async function sa(){try{const e=["adminDashboard","adminHealth","stuckList","resetRequests","clientErrors","devtoolsList","payHookStatus","offerStatus","badEmails","digestStatus","backupStatus","sharedAccounts","tidyStatus"],t=await g("adminBundle",{list:e.join(",")});t&&t.results&&e.forEach(a=>{const n=t.results[a];n&&n.ok&&(Pt[a]={t:Date.now(),d:Object.assign({adminApi:2},n)})})}catch{}}async function L(e){P.error="",P.partial="",!e&&!m.loadedAt&&await sa();const t=i("adminRefreshBtn");t&&(t.disabled=!0);let a=await g("adminDashboard",e?{fresh:1}:void 0);if(!a&&/too long/.test(pe.lastAdminError)&&(P.error="The server is slow right now \u2014 still trying\u2026",Le(),await new Promise(l=>setTimeout(l,8e3)),a=await g("adminDashboard",{stale:1})),t&&(t.disabled=!1),!a){P.error=v(),Le(),m.loadedAt||ra(),m.keyMode==="secure"&&/key was rejected/.test(P.error)&&qt(),await N();return}const n=a.errors||{},s=Object.keys(n),o=(l,r,c)=>n[l]?c:r;m.people=o("people",a.people||[],m.people),m.rejected=[],m.flags=o("flags",a.flags||{},m.flags),m.stats=o("stats",a.stats||[],m.stats),m.log=o("auditLog",a.log||[],m.log),m.online=o("online",a.online||[],m.online),m.devices=o("devices",a.devices||[],m.devices),m.feedback=o("feedback",a.feedback||m.feedback,m.feedback),m.overview=o("overview",a.overview||m.overview,m.overview),m.announcement=o("announcement",a.announcement||null,m.announcement),m.bandwidth=a.bandwidth||null,m.keyMode=a.keyMode||m.keyMode,m.loadedAt=Date.now(),P.legacy=m.keyMode==="legacy",s.length&&(P.partial=`Some parts couldn't load (${s.map(l=>`${l}: ${n[l]}`).join("; ")}). The rest is fine.`),ia(),Fa(),await N(ee.noAccessLoaded),i("admPaidList")&&m.paid&&V(),oa()}let rt=0;async function oa(){const e=++rt,t=[Fe,Kt,nt,Ee,st,Jt];for(const a of t){if(e!==rt||!se)return;try{await a()}catch{}await new Promise(n=>setTimeout(n,250))}}function ia(){Le(),Ue(),Oe(),de(),Ae(),Ke(),ze(),Z(),q(),Q(),Na(),Ye(),Ha(),Lt(),Ge(),lt(),qe()}function da(){const e=i("admStats");e&&(e.innerHTML=[0,1,2,3].map(()=>'<div class="sk adm-skel"></div>').join("")),["admAttention","admOnline","admTopChapters"].forEach(t=>{const a=i(t);a&&(a.innerHTML=[0,1,2].map(()=>'<div class="sk adm-skel adm-skel--row"></div>').join(""))})}function ra(){de(),Ae(),Ke(),lt()}function lt(){const e=i("admTopChapters");if(!e)return;const t=m.stats||[];if(!t.length){e.innerHTML=b("No views logged yet.");return}const a=$e(),n=new Map;t.forEach(l=>{const r=a[l.file];if(!r)return;const c=Dt({name:l.file},{name:r.folder}),u=r.subject+"|"+(c.chapter!=null?"ch"+c.chapter:l.file);let h=n.get(u);h||(h={subject:r.subject,chapter:c.chapter,title:c.title,views:0,best:-1,byType:{}},n.set(u,h)),h.views+=l.views,h.byType[c.type]=(h.byType[c.type]||0)+l.views,l.views>h.best&&(h.best=l.views,h.title=c.title)});const s=Array.from(n.values()).sort((l,r)=>r.views-l.views).slice(0,8);if(!s.length){e.innerHTML=b("No chapter views yet.");return}const o=Math.max(1,s[0].views);e.innerHTML=s.map(l=>{const r=Object.keys(l.byType).sort((c,u)=>l.byType[u]-l.byType[c]).map(c=>`${d(c)} ${l.byType[c]}`).join(" \xB7 ");return`
       <div class="adm-row" style="display:block">
         <div class="adm-bar-row__top"><span class="adm-row__title">${d(l.subject)}${l.chapter!=null?` \xB7 Ch ${l.chapter}`:""} \u2014 ${d(l.title)}</span><span class="adm-bar-row__val">${l.views} opened</span></div>
         <div class="adm-bar-track"><div class="adm-bar-fill" style="width:${Math.max(3,Math.round(l.views/o*100))}%;background:${ve(l.subject)}"></div></div>
@@ -199,277 +229,19 @@ ${o.length} ${a==="phone"?"numbers":"emails"} \xB7 downloaded ${l}
 ${o.join(`
 `)}
 `,c=document.createElement("a");c.href=URL.createObjectURL(new Blob([r],{type:"text/markdown;charset=utf-8"})),c.download=`demo-${a==="phone"?"mobile-numbers":"emails"}-${l}.md`,document.body.appendChild(c),c.click(),c.remove(),setTimeout(()=>URL.revokeObjectURL(c.href),4e3)};i("admLeadPhones")?.addEventListener("click",()=>e("phone")),i("admLeadMails")?.addEventListener("click",()=>e("email")),i("admLeadCopy")&&i("admLeadCopy")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window.__leadEmails||""),i("admLeadCopy").textContent="Copied",setTimeout(()=>{i("admLeadCopy").textContent="Copy all emails"},1800)}catch{i("admLeadCopy").textContent="Couldn't copy"}});{let a;i("admLogName")?.addEventListener("input",n=>{clearTimeout(a),a=setTimeout(()=>{Te.name=n.target.value.trim(),Ce()},500)})}i("admPeopleSort")?.addEventListener("change",a=>{_.sort=a.target.value,Q()}),i("admPeopleFilters")?.addEventListener("click",a=>{const n=a.target.closest("[data-filter]");n&&(_.filter=n.dataset.filter,G("#admPeopleFilters .adm-chip").forEach(s=>s.classList.toggle("adm-chip--on",s===n)),Q())}),i("admPeopleList")?.addEventListener("click",a=>{const n=a.target.closest("[data-name]");if(!n)return;const s=n.dataset.name;if(a.target.closest('[data-act="select"]')){a.target.checked?_.selected.add(s):_.selected.delete(s),n.classList.toggle("adm-person--sel",a.target.checked),Pe();return}ce(s)}),i("admPeopleList")?.addEventListener("keydown",a=>{if(a.key!=="Enter")return;const n=a.target.closest("[data-name]");n&&a.target===n&&ce(n.dataset.name)}),i("admBulkSuspend")?.addEventListener("click",_a),i("admBulkExpiry")?.addEventListener("click",Sa),i("admBulkMessage")?.addEventListener("click",Ta),i("adminMergeBtn")?.addEventListener("click",La),i("admBulkClear")?.addEventListener("click",()=>{_.selected.clear(),Q()}),i("adminExportBtn")?.addEventListener("click",xa),i("admFlagFilter")?.addEventListener("change",ja),i("admFlagsList")?.addEventListener("click",async a=>{const n=a.target.closest("[data-suspend]");if(!n)return;const s=n.dataset.suspend;if(!await A(`Suspend "${s}"? This blocks every device and name they've used, and signs them out if they're online.`,{ok:"Suspend",danger:!0}))return;n.disabled=!0,await k("suspendIdentity",{name:s},`Suspended "${s}".`,`Couldn't suspend ${s}`)?L():n.disabled=!1}),i("admDevicesList")?.addEventListener("click",async a=>{const n=a.target.closest("[data-unblock]");if(!n||!await A("Unblock this device? Anyone using it can log in again (under any name that isn't suspended).",{ok:"Unblock"}))return;n.disabled=!0,await k("unblockDevice",{deviceId:n.dataset.unblock},"Device unblocked.","Couldn't unblock the device")?L():n.disabled=!1}),i("admLogSearch")?.addEventListener("input",Ye),i("admLogFilter")?.addEventListener("change",Ye),i("adminArchiveBtn")?.addEventListener("click",Ba),i("adminTidyBtn")?.addEventListener("click",Ra),i("adminSyncBtn")?.addEventListener("click",Ia),i("adminScanBtn")?.addEventListener("click",_t),i("admStatsSearch")?.addEventListener("input",Lt),i("admAnnPublish")?.addEventListener("click",la),i("admDigestToggle")?.addEventListener("click",ma),i("admDigestNow")?.addEventListener("click",ua),i("admBackupToggle")?.addEventListener("click",pa),i("admBackupNow")?.addEventListener("click",ha),i("admTidyToggle")?.addEventListener("click",ta),i("admTidyNow")?.addEventListener("click",na),i("admAuthSync")?.addEventListener("click",aa),i("admAnnClear")?.addEventListener("click",ca),i("admFeedbackSearch")?.addEventListener("input",Ge),i("admFeedbackFilter")?.addEventListener("change",Ge),i("admDataTables")?.addEventListener("click",a=>{const n=a.target.closest("[data-table]");n&&(i("admDataSearch")&&(i("admDataSearch").value=""),Ne(n.dataset.table))}),i("admDataRows")?.addEventListener("click",Ga),i("admDataReload")?.addEventListener("click",()=>S.table&&Ne(S.table,S.q)),i("admDataDownload")?.addEventListener("click",Ja);let t=0;i("admDataSearch")?.addEventListener("input",a=>{clearTimeout(t),t=setTimeout(()=>S.table&&Ne(S.table,a.target.value.trim()),400)}),i("admMoney")?.addEventListener("click",za),i("admMoneyReload")?.addEventListener("click",me),i("admOffer")?.addEventListener("click",Va),i("admDidntPay")?.addEventListener("click",async a=>{const n=a.target.closest("[data-restore]");n&&(n.disabled=!0,await k("restoreSignup",{row:n.dataset.restore},"Restored to Waiting.","Couldn't restore")?N():n.disabled=!1)}),i("admUnmatched")?.addEventListener("click",wa),i("admFailed")?.addEventListener("click",va),i("admPayBackupBtns")?.addEventListener("click",async a=>{const n=a.target.closest("[data-pbmode]");if(!n)return;n.disabled=!0;const s=await k("payBackup",{mode:n.dataset.pbmode},"Saved.","Couldn't change the QR");n.disabled=!1,s&&(m.todo&&m.todo.payBackup&&(m.todo.payBackup.mode=n.dataset.pbmode,s.count!=null&&(m.todo.payBackup.count=s.count)),q())}),i("admTodoSummary")?.addEventListener("click",a=>{const n=a.target.closest("[data-jump]"),s=n&&i(n.dataset.jump);s&&s.scrollIntoView({behavior:"smooth",block:"start"})}),i("admNoAccessFold")?.addEventListener("toggle",async a=>{!a.target.open||ee.noAccessLoaded||(ee.noAccessLoaded=!0,gt(),await N(!0))}),i("admPaidSearch")?.addEventListener("input",le),i("admPaidExport")?.addEventListener("click",$a),i("admPaidFilters")?.addEventListener("click",a=>{const n=a.target.closest("[data-pf]");n&&(re.filter=n.dataset.pf,G("#admPaidFilters .adm-chip").forEach(s=>s.classList.toggle("adm-chip--on",s===n)),le())}),i("admPaidList")?.addEventListener("click",a=>{if(a.target.closest("a"))return;const n=a.target.closest("[data-name]");if(!n)return;const s=a.target.closest("[data-restore]");if(s){(async()=>(s.disabled=!0,await k("restoreSignup",{row:s.dataset.restore},"Restored to Waiting.","Couldn't restore")?(V(),N()):s.disabled=!1))();return}if(n.dataset.status==="pending"){ke("todo");return}n.dataset.status==="didntpay"||n.dataset.status==="rejected"||ce(n.dataset.name)}),i("adminDetailClose")?.addEventListener("click",D),i("adminDetailOverlay")?.addEventListener("click",D),document.addEventListener("keydown",a=>{a.key==="Escape"&&!i("adminDetail").classList.contains("hidden")&&ne.classList.contains("hidden")&&D()}),document.addEventListener("visibilitychange",()=>{document.hidden||J()})}
-  /* === DEDICATED ADMIN SALES ANALYTICS TAB === */
-  let _salesRange = '30';
-  let _salesWired = false;
-
-  function _toIST(ms) {
-    const t = Number(ms);
-    if (!t || !isFinite(t)) return null;
-    // Shift UTC ms by +5h30m so getUTC* reads exact IST wall clock regardless of browser timezone
-    return new Date(t + 19800000);
-  }
-  function _istDayKey(ms) {
-    const dt = _toIST(ms);
-    if (!dt) return null;
-    return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
-  }
-  function _fmtInr(n) { return '\u20B9' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
-
+  /* === BRIDGE TO SAAS SALES COMMAND CENTER (admin-sales.js) === */
   function renderSalesTab() {
-    const panel = document.querySelector('[data-panel="sales"]');
-    if (!panel) return;
-    if (!_salesWired) {
-      _salesWired = true;
-      const rWrap = i('admSalesRange');
-      rWrap && rWrap.addEventListener('click', ev => {
-        const b = ev.target.closest('[data-sr]');
-        if (!b) return;
-        _salesRange = b.dataset.sr;
-        G('#admSalesRange .adm-chip').forEach(c => c.classList.toggle('adm-chip--on', c.dataset.sr === _salesRange));
-        renderSalesTab();
-      });
-      const cpBtn = i('admSalesCopy');
-      cpBtn && cpBtn.addEventListener('click', () => {
-        if (window.__lastSalesSummary) {
-          try { navigator.clipboard.writeText(window.__lastSalesSummary); f('Sales summary copied to clipboard.'); } catch { f('Copy failed.', true); }
-        }
+    if (window.C12Sales && typeof window.C12Sales.render === 'function') {
+      window.C12Sales.render({
+        paid: m.paid || [],
+        users: m.users || [],
+        todo: m.todo || {},
+        queue: m.queue || [],
+        money: m.money || null,
+        loadedAt: m.loadedAt || Date.now(),
+        onRefresh: L
       });
     }
-
-    const allPaid = Array.isArray(m.paid) ? m.paid : [];
-    const approved = allPaid.filter(p => p.status === 'approved');
-    const refunded = allPaid.filter(p => p.status === 'refunded');
-    const now = Date.now();
-    const days = _salesRange === 'all' ? 0 : Number(_salesRange) || 30;
-    const cutoff = days ? now - days * 86400000 : 0;
-    const prevCutoff = days ? cutoff - days * 86400000 : 0;
-
-    const getTs = p => Number(p.decidedAt || p.time || 0);
-    const inPeriod = approved.filter(p => !cutoff || getTs(p) >= cutoff);
-    const prevPeriod = days ? approved.filter(p => { const t = getTs(p); return t >= prevCutoff && t < cutoff; }) : [];
-    const rev = list => list.reduce((a, p) => a + (Number(p.amount) || 0), 0);
-
-    const curRev = rev(inPeriod), prevRev = rev(prevPeriod);
-    const curCnt = inPeriod.length, prevCnt = prevPeriod.length;
-    const pctDelta = prevRev > 0 ? Math.round(((curRev - prevRev) / prevRev) * 100) : (curRev > 0 ? 100 : 0);
-    const todayKey = _istDayKey(now);
-    const todayList = approved.filter(p => _istDayKey(getTs(p)) === todayKey);
-    const aov = curCnt ? Math.round(curRev / curCnt) : 0;
-    const autoCnt = inPeriod.filter(p => /Automatic/i.test(p.method || '')).length;
-    const autoPct = curCnt ? Math.round((autoCnt * 100) / curCnt) : 0;
-    const unmatchedN = (m.todo && m.todo.unmatched ? m.todo.unmatched.length : 0);
-    const failedArr = (m.todo && m.todo.failed) ? m.todo.failed : [];
-    const didntPayArr = (m.todo && m.todo.didntPay) ? m.todo.didntPay : [];
-    const queueArr = Array.isArray(m.queue) ? m.queue : [];
-
-    // 1. Pulse Banner
-    const pulseEl = i('admSalesPulse');
-    if (pulseEl) {
-      const dir = !days ? 'flat' : (curRev >= prevRev ? 'up' : 'down');
-      const arrow = dir === 'up' ? '&#9650;' : dir === 'down' ? '&#9660;' : '&#9679;';
-      const label = !days
-        ? ('All-time total: ' + _fmtInr(curRev) + ' across ' + curCnt + ' paid students')
-        : (dir === 'up'
-          ? ('Sales UP ' + (prevRev > 0 ? '+' + pctDelta + '%' : '(new momentum)') + ' vs previous ' + days + ' days (' + _fmtInr(curRev) + ' vs ' + _fmtInr(prevRev) + ')')
-          : ('Sales DOWN ' + pctDelta + '% vs previous ' + days + ' days (' + _fmtInr(curRev) + ' vs ' + _fmtInr(prevRev) + ')'));
-      const tip = failedArr.length + didntPayArr.length > 0
-        ? (failedArr.length + didntPayArr.length) + ' unpaid / stuck sign-ups can be followed up below.'
-        : 'Keep posting Stories 30 mins before your peak IST hour below.';
-      pulseEl.className = 'adm-sales-pulse adm-sales-pulse--' + dir;
-      pulseEl.innerHTML = '<b>' + arrow + ' ' + label + '</b><span>' + d(tip) + '</span>';
-    }
-
-    // 2. KPI Strip
-    const kpiEl = i('admSalesKpis');
-    if (kpiEl) {
-      const kpis = [
-        { n: _fmtInr(curRev), l: days ? ('Revenue (' + days + 'd)') : 'Total revenue' },
-        { n: String(curCnt), l: days ? ('Paid (' + days + 'd)') : 'Paid students' },
-        { n: _fmtInr(aov), l: 'Avg order value' },
-        { n: todayList.length + ' \xB7 ' + _fmtInr(rev(todayList)), l: 'Today (IST)' },
-        { n: curCnt ? autoPct + '%' : '\u2013', l: 'Auto-approved' },
-        { n: refunded.length + ' / ' + unmatchedN, l: 'Refunds / Unmatched' }
-      ];
-      kpiEl.innerHTML = kpis.map(k => '<div class="adm-stat"><b>' + d(k.n) + '</b><span>' + d(k.l) + '</span></div>').join('');
-    }
-
-    // 3. Daily Revenue Trend SVG Chart + 7-day moving average
-    const chartEl = i('admSalesChart');
-    const trendSub = i('admSalesTrendSub');
-    if (chartEl) {
-      const spanDays = days || Math.max(14, Math.min(90, Math.ceil((now - Math.min(...approved.map(getTs).filter(Boolean), now - 14 * 86400000)) / 86400000) + 1));
-      const dayKeys = [];
-      for (let k = spanDays - 1; k >= 0; k--) dayKeys.push(_istDayKey(now - k * 86400000));
-      const revMap = Object.create(null), cntMap = Object.create(null);
-      inPeriod.forEach(p => {
-        const dk = _istDayKey(getTs(p));
-        if (!dk) return;
-        revMap[dk] = (revMap[dk] || 0) + (Number(p.amount) || 0);
-        cntMap[dk] = (cntMap[dk] || 0) + 1;
-      });
-      const vals = dayKeys.map(k => revMap[k] || 0);
-      const cnts = dayKeys.map(k => cntMap[k] || 0);
-      const ma = vals.map((_, idx) => {
-        let sum = 0, c = 0;
-        for (let j = Math.max(0, idx - 6); j <= idx; j++) { sum += vals[j]; c++; }
-        return sum / Math.max(1, c);
-      });
-      const maxV = Math.max(250, ...vals, ...ma);
-      const W = 720, H = 210, padL = 48, padR = 12, padT = 16, padB = 28;
-      const plotW = W - padL - padR, plotH = H - padT - padB;
-      const bw = Math.max(2, (plotW / dayKeys.length) - 2);
-      const yOf = v => padT + plotH - (v / maxV) * plotH;
-      let bars = '', grid = '';
-      for (let g = 0; g <= 3; g++) {
-        const gv = Math.round((maxV * g) / 3);
-        const gy = yOf(gv);
-        grid += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3"/>'
-          + '<text x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" fill="rgba(244,241,232,0.55)" font-size="10">' + (gv >= 1000 ? (gv / 1000).toFixed(1) + 'k' : gv) + '</text>';
-      }
-      dayKeys.forEach((dk, idx) => {
-        const x0 = padL + (idx * plotW) / dayKeys.length + 1;
-        const bh = Math.max(0, (vals[idx] / maxV) * plotH);
-        const y0 = padT + plotH - bh;
-        bars += '<rect x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2" fill="rgba(201,161,90,0.78)"><title>' + dk + ': ' + _fmtInr(vals[idx]) + ' (' + cnts[idx] + ' paid)</title></rect>';
-        if (idx === 0 || idx === dayKeys.length - 1 || idx === Math.floor(dayKeys.length / 2)) {
-          grid += '<text x="' + (x0 + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="rgba(244,241,232,0.55)" font-size="10">' + dk.slice(5) + '</text>';
-        }
-      });
-      const pts = ma.map((v, idx) => (padL + ((idx + 0.5) * plotW) / dayKeys.length).toFixed(1) + ',' + yOf(v).toFixed(1)).join(' ');
-      chartEl.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="adm-sales-svg" role="img" aria-label="Daily revenue chart">'
-        + grid + bars
-        + '<polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="' + pts + '"/>'
-        + '</svg><div class="adm-sales-legend"><span><i style="background:#c9a15a"></i>Daily revenue</span><span><i style="background:#38bdf8"></i>7-day moving average</span></div>';
-      if (trendSub) trendSub.textContent = spanDays + ' days · avg ' + _fmtInr(curRev / Math.max(1, spanDays)) + '/day';
-    }
-
-    // 4. 24-Hour (IST) & Weekday Subscription Distribution
-    const hrs = new Array(24).fill(0);
-    const wdays = new Array(7).fill(0);
-    const wNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    inPeriod.forEach(p => {
-      const dt = _toIST(getTs(p));
-      if (!dt) return;
-      hrs[dt.getUTCHours()]++;
-      wdays[dt.getUTCDay()]++;
-    });
-    const maxH = Math.max(1, ...hrs);
-    let peakHr = 0;
-    hrs.forEach((v, idx) => { if (v > hrs[peakHr]) peakHr = idx; });
-    const fmtHr = h => ((h % 12) || 12) + (h < 12 ? 'a' : 'p');
-    const peakBadge = i('admSalesPeakBadge');
-    if (peakBadge) peakBadge.textContent = curCnt ? ('Peak: ' + fmtHr(peakHr) + '–' + fmtHr((peakHr + 1) % 24) + ' IST') : 'No data yet';
-
-    const hrEl = i('admSalesHours');
-    if (hrEl) {
-      hrEl.innerHTML = hrs.map((v, h) => {
-        const pct = Math.round((v / maxH) * 100);
-        const hi = v > 0 && v === maxH ? ' is-peak' : '';
-        return '<div class="adm-hr' + hi + '" title="' + fmtHr(h) + ' IST: ' + v + ' subscription' + (v === 1 ? '' : 's') + '"><div class="adm-hr__bar"><i style="height:' + Math.max(v ? 10 : 3, pct) + '%"></i></div><span>' + (h % 3 === 0 ? fmtHr(h) : '') + '</span></div>';
-      }).join('');
-    }
-    const wdEl = i('admSalesWeekdays');
-    if (wdEl) {
-      const maxW = Math.max(1, ...wdays);
-      wdEl.innerHTML = wdays.map((v, idx) => {
-        const pct = Math.round((v / maxW) * 100);
-        return '<div class="adm-wd"><span>' + wNames[idx] + '</span><div class="adm-wd__track"><i style="width:' + pct + '%"></i></div><b>' + v + '</b></div>';
-      }).join('');
-    }
-
-    // 5. Conversion Funnel & Stuck Drop-Off Analysis
-    const funnelEl = i('admSalesFunnel');
-    const dropEl = i('admSalesDropSteps');
-    const started = approved.length + queueArr.length + didntPayArr.length + failedArr.length;
-    if (funnelEl) {
-      const steps = [
-        { l: 'Started sign-up (tracked)', n: started, col: '#38bdf8' },
-        { l: 'Reached payment / Waiting', n: approved.length + queueArr.length + didntPayArr.length, col: '#a78bfa' },
-        { l: 'Paid & Approved', n: approved.length, col: '#34d399' }
-      ];
-      const baseN = Math.max(1, started);
-      funnelEl.innerHTML = steps.map(st => {
-        const pct = Math.round((st.n * 100) / baseN);
-        return '<div class="adm-fn"><div class="adm-fn__row"><span>' + st.l + '</span><b>' + st.n + ' (' + pct + '%)</b></div><div class="adm-fn__bar"><i style="width:' + pct + '%;background:' + st.col + '"></i></div></div>';
-      }).join('');
-    }
-    if (dropEl) {
-      const byStep = Object.create(null);
-      failedArr.forEach(x => {
-        const k = (x.step || x.page || x.reason || 'Sign-up form').toString().slice(0, 42);
-        byStep[k] = (byStep[k] || 0) + 1;
-      });
-      if (didntPayArr.length) byStep['Stopped at UPI / QR payment'] = (byStep['Stopped at UPI / QR payment'] || 0) + didntPayArr.length;
-      const sorted = Object.entries(byStep).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      dropEl.innerHTML = sorted.length
-        ? '<p class="adm-sales-subh">Top drop-off points</p>' + sorted.map(([k, v]) => '<div class="adm-drop-row"><span>' + d(k) + '</span><b>' + v + '</b></div>').join('')
-        : '<p class="adm-note" style="margin-top:10px">No stuck sign-ups recorded right now.</p>';
-    }
-
-    // 6. Board, Price & Promo Mix
-    const mixEl = i('admSalesMix');
-    if (mixEl) {
-      const boardMap = Object.create(null);
-      const peopleArr = Array.isArray(m.users) ? m.users : (Array.isArray(m.people) ? m.people : []);
-      const bLookup = Object.create(null);
-      peopleArr.forEach(u => { if (u && u.name && u.board) bLookup[u.name.toLowerCase()] = u.board; });
-      const promoMap = Object.create(null);
-      const priceMap = Object.create(null);
-      inPeriod.forEach(p => {
-        const b = p.board || bLookup[(p.name || '').toLowerCase()] || 'Unspecified';
-        boardMap[b] = (boardMap[b] || 0) + 1;
-        const pr = p.promo ? String(p.promo).toUpperCase() : 'Direct (no promo)';
-        promoMap[pr] = (promoMap[pr] || 0) + 1;
-        const am = _fmtInr(p.amount || 0);
-        priceMap[am] = (priceMap[am] || 0) + 1;
-      });
-      const renderMix = (title, obj) => {
-        const ent = Object.entries(obj).sort((a, b) => b[1] - a[1]);
-        const tot = Math.max(1, ent.reduce((s, [, v]) => s + v, 0));
-        return '<p class="adm-sales-subh">' + title + '</p>' + (ent.length
-          ? ent.slice(0, 6).map(([k, v]) => '<div class="adm-mix-row"><span>' + d(k) + '</span><div class="adm-wd__track"><i style="width:' + Math.round(v * 100 / tot) + '%"></i></div><b>' + v + ' (' + Math.round(v * 100 / tot) + '%)</b></div>').join('')
-          : '<p class="adm-note">No sales in this range.</p>');
-      };
-      mixEl.innerHTML = renderMix('By Board', boardMap) + renderMix('By Price Point', priceMap) + renderMix('By Promo Code', promoMap);
-    }
-
-    // 7. Exit Micro-Poll + Hot Leads (WhatsApp 1-click follow-up)
-    const pollEl = i('admSalesPoll');
-    if (pollEl) {
-      let poll = [];
-      try { poll = JSON.parse(localStorage.getItem('c12_sales_poll') || '[]') || []; } catch {}
-      if (poll.length) {
-        const pm = Object.create(null);
-        poll.forEach(r => { pm[r.reason] = (pm[r.reason] || 0) + 1; });
-        pollEl.innerHTML = '<p class="adm-sales-subh">Exit poll responses (this browser)</p>'
-          + Object.entries(pm).sort((a, b) => b[1] - a[1]).map(([k, v]) => '<div class="adm-drop-row"><span>' + d(k) + '</span><b>' + v + '</b></div>').join('');
-      } else {
-        pollEl.innerHTML = '<p class="adm-note">1-tap exit poll is live — reasons why visitors close the sign-up screen will appear here.</p>';
-      }
-    }
-    const leadsEl = i('admSalesLeads');
-    const leadsCnt = i('admSalesLeadsCount');
-    const hot = [...didntPayArr.map(x => ({ name: x.name, phone: x.phone, step: 'Unpaid sign-up', at: x.time })), ...failedArr.map(x => ({ name: x.name || x.email || 'Visitor', phone: x.phone, step: x.step || x.reason || 'Stuck', at: x.time }))].slice(0, 8);
-    if (leadsCnt) leadsCnt.textContent = hot.length ? '(' + hot.length + ')' : '';
-    if (leadsEl) {
-      leadsEl.innerHTML = hot.length ? hot.map(h => {
-        const ph = String(h.phone || '').replace(/[^0-9]/g, '');
-        const wa = ph.length >= 10
-          ? '<a class="adm-btn adm-btn--good adm-btn--sm" target="_blank" rel="noopener" href="https://wa.me/' + (ph.length === 10 ? '91' + ph : ph) + '?text=' + encodeURIComponent('Hi ' + (h.name || '') + '! Saw you started signing up for the Class 12 Portal (77+ 3D labs & notes). Need any help completing your access?') + '">WhatsApp</a>'
-          : '';
-        return '<div class="adm-item"><div class="adm-item__main"><div class="adm-item__title">' + d(h.name || 'Student') + '</div><div class="adm-item__meta">' + d(h.step) + (h.phone ? ' · ' + d(h.phone) : '') + '</div></div>' + wa + '</div>';
-      }).join('') : '<p class="adm-note">No pending follow-up leads right now.</p>';
-    }
-
-    // Store founder summary for 1-click copy
-    window.__lastSalesSummary = [
-      'Class 12 Portal — Sales Summary (' + (days ? 'Last ' + days + ' days' : 'All time') + ')',
-      'Revenue: ' + _fmtInr(curRev) + ' (' + curCnt + ' paid, AOV ' + _fmtInr(aov) + ')',
-      'Today (IST): ' + todayList.length + ' paid · ' + _fmtInr(rev(todayList)),
-      'Peak buying hour: ' + fmtHr(peakHr) + '–' + fmtHr((peakHr + 1) % 24) + ' IST',
-      'Funnel: ' + started + ' started -> ' + approved.length + ' paid (' + (started ? Math.round(approved.length * 100 / started) : 0) + '%) | ' + hot.length + ' hot leads'
-    ].join('\n');
   }
   window.__renderSalesTab = renderSalesTab;
 return{initAdminUI:Xa,enterAdmin:Ft,refreshAdmin:L}}
