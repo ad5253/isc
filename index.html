@@ -37,7 +37,7 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261213f">
+    <link rel="stylesheet" href="style.css?v=20261213g">
     <link rel="stylesheet" href="admin-sales.css?v=20261213e">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -526,6 +526,10 @@
                 </div>
 
                 <div id="payQrWrap">
+                <div id="payAwayPre" class="pay__away-pre hidden" role="status">
+                    <strong>&#128338; Morning Hours (7:00 AM &ndash; 2:00 PM IST)</strong>
+                    <p>Go ahead and pay now to lock your seat. Our verification team is away until 2:00 PM &mdash; morning payments are activated right after <b>2:00 PM IST</b> <span id="payAwayPreCd" class="pay__cd"></span>.</p>
+                </div>
                 <p class="pay__lead">Scan the QR with any UPI app (Google Pay, PhonePe, Paytm, BHIM&hellip;). Pay exactly <b id="payLeadAmt">&#8377;249</b>.</p>
                 <div class="pay__qrcard">
                     <canvas class="pay__qr" id="payQr" width="220" height="220" role="img" aria-label="UPI QR code"></canvas>
@@ -560,12 +564,21 @@
                 <h2 class="pay__h" id="payDoneH">Thank you for subscribing</h2>
                 <p class="pay__status" id="payStatusLine"><span class="pay__dot"></span> Payment under review</p>
                 <button type="button" class="pay__btn hidden" id="payGoSignIn">Sign in now</button>
+                <div id="payAwayPost" class="pay__away-post hidden" role="alert">
+                    <h3>&#9888; Access Will Activate After 2:00 PM IST</h3>
+                    <p>Our verification team is unavailable from <b>7:00 AM to 2:00 PM IST</b>. Your payment is safe &mdash; access will be approved right after <b>2:00 PM IST</b> <span id="payAwayPostCd" class="pay__cd"></span>.</p>
+                    <p class="pay__away-strict"><b>Please do NOT call or send repeated messages.</b> Send just <b>1 WhatsApp message</b> below with your screenshot &amp; username.</p>
+                    <div class="pay__away-demos">
+                        <button type="button" class="pay__btn pay__btn--ghost pay__btn--sm" id="payWaitChem">&#129514; Explore 3D Chemistry Lab</button>
+                        <button type="button" class="pay__btn pay__btn--ghost pay__btn--sm" id="payWaitPhy">&#9883;&#65039; Explore 3D Physics Lab</button>
+                    </div>
+                </div>
                 <p class="pay__lead"><b>What happens now:</b> if you typed your UTR, you&rsquo;re usually approved within a minute &mdash; keep this screen open. If not, we match your payment by hand, usually within a few hours. We&rsquo;ll email you at <b id="payDoneEmail"></b> with your receipt. Then sign in with your username <b id="payDoneUser"></b> and the password you created.</p>
                 <div class="pay__fast">
-                    <p class="pay__fast-h">Want faster access?</p>
-                    <p class="pay__fast-t">Send your payment screenshot with your username to us directly.</p>
+                    <p class="pay__fast-h" id="payFastHead">Want faster access?</p>
+                    <p class="pay__fast-t" id="payFastText">Send your payment screenshot with your username to us directly.</p>
                     <a class="pay__btn" id="payWaLink" href="https://wa.me/917405806352" target="_blank" rel="noopener">WhatsApp 7405806352</a>
-                    <a class="pay__btn pay__btn--ghost" href="tel:+917405806352">Call 7405806352</a>
+                    <a class="pay__btn pay__btn--ghost" id="payCallLink" href="tel:+917405806352">Call 7405806352</a>
                 </div>
                 <ol class="pay__next">
                     <li>We confirm your payment (automatic when the UTR matches)</li>
@@ -739,6 +752,18 @@
                         <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-pbmode="auto">Automatic</button>
                         <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-pbmode="on">Always show the 2nd QR</button>
                         <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-pbmode="off">Always show the 1st QR</button>
+                    </div>
+                </div>
+
+                <div class="adm-card">
+                    <div class="adm-card__head">
+                        <h2 class="adm-card__title">Approval Hours Notice (7 AM &ndash; 2 PM IST)</h2>
+                    </div>
+                    <p class="adm-note" id="admAwayNote">Loading&hellip;</p>
+                    <div class="adm-item__tools" id="admAwayBtns">
+                        <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-awaymode="off">Off (Home)</button>
+                        <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-awaymode="school">On (7 AM &ndash; 2 PM IST)</button>
+                        <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" data-awaymode="on">Force On Now</button>
                     </div>
                 </div>
 
@@ -1187,7 +1212,7 @@
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
     <script defer src="admin-sales.js?v=20261213e"></script>
-    <script defer src="script.js?v=20261213e"></script>
+    <script defer src="script.js?v=20261213g"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=3"></script>
 </body>

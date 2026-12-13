@@ -372,3 +372,59 @@
   }
 }
 
+/* ── Approval Hours Notice (7 AM – 2 PM IST) ─────────────────────────────── */
+.pay__away-pre {
+  margin: 0 0 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.13);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fde68a;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.pay__away-pre strong { display: block; margin-bottom: 3px; font-size: 0.85rem; }
+.pay__away-pre p { margin: 0; color: rgba(254, 243, 199, 0.92); }
+.pay__away-post {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1.5px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+  text-align: left;
+  line-height: 1.5;
+}
+.pay__away-post h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  color: #fca5a5;
+}
+.pay__away-post p {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  color: rgba(254, 226, 226, 0.95);
+}
+.pay__away-strict {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(127, 29, 29, 0.42);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+.pay__cd {
+  font-weight: 700;
+  color: #fde68a;
+  white-space: nowrap;
+}
+.pay__away-demos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pay__away-demos .pay__btn {
+  flex: 1 1 160px;
+  justify-content: center;
+}
+
