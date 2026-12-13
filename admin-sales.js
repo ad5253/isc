@@ -43,9 +43,15 @@
   function inr(n) {
     return "\u20B9" + Math.round(Number(n) || 0).toLocaleString("en-IN");
   }
+  function parseMs(v) {
+    if (typeof v === "number") return isFinite(v) ? v : 0;
+    if (!v) return 0;
+    const n = Number(v);
+    return isFinite(n) && n > 0 ? n : (Date.parse(String(v)) || 0);
+  }
   function toIST(ms) {
-    const t = Number(ms);
-    if (!t || !isFinite(t)) return null;
+    const t = parseMs(ms);
+    if (!t) return null;
     return new Date(t + IST_OFFSET_MS);
   }
   function istDayKey(ms) {
@@ -124,7 +130,7 @@
       endMs = istStartOfDayMs(st.endDate) + DAY_MS;
       spanDays = Math.max(1, Math.round((endMs - startMs) / DAY_MS));
     } else {
-      const times = allApproved.map(p => Number(p.decidedAt || p.time || 0)).filter(Boolean);
+      const times = allApproved.map(p => parseMs(p.decidedAt || p.time)).filter(Boolean);
       const earliest = times.length ? Math.min(...times) : todayStart - 29 * DAY_MS;
       startMs = istStartOfDayMs(istDayKey(earliest));
       spanDays = Math.max(7, Math.round((todayStart - startMs) / DAY_MS) + 1);
@@ -342,7 +348,7 @@
     const refundedAll = applyFacetFilters(allPaid.filter(p => p.status === "refunded"), bMap);
     const now = Date.now();
     const { startMs, endMs, prevStart, prevEnd, spanDays, todayDk, todayStart } = getWindowBounds(now, approvedAll);
-    const tsOf = p => Number(p.decidedAt || p.time || 0);
+    const tsOf = p => parseMs(p.decidedAt || p.time);
 
     const inWin = approvedAll.filter(p => { const t = tsOf(p); return t >= startMs && t < endMs; });
     const prevWin = st.range === "all" ? [] : approvedAll.filter(p => { const t = tsOf(p); return t >= prevStart && t < prevEnd; });
@@ -403,15 +409,21 @@
 
     // Funnel & Leads data
     const todo = data.todo || {};
-    const queueArr = Array.isArray(data.queue) ? data.queue : [];
+    const queueArr = (Array.isArray(data.queue) && data.queue.length) ? data.queue : (Array.isArray(todo.waiting) ? todo.waiting : []);
     const failedArr = Array.isArray(todo.failed) ? todo.failed : [];
-    const didntPayArr = Array.isArray(todo.didntPay) ? todo.didntPay : [];
+    const seenDp = new Set();
+    const didntPayArr = [...(Array.isArray(todo.didntPay) ? todo.didntPay : []), ...allPaid.filter(p => p.status === "didntpay")].filter(x => {
+      const k = String(x.name || x.phone || x.time || "").trim().toLowerCase();
+      if (!k || seenDp.has(k)) return false;
+      seenDp.add(k);
+      return true;
+    });
     const unmatchedArr = Array.isArray(todo.unmatched) ? todo.unmatched : [];
     const funnelLocal = safeJson(FUNNEL_KEY, { payOpened: 0, demoClicked: 0, step1: 0, step4: 0 });
 
     const allLeads = [
-      ...didntPayArr.map(x => ({ id: "dp:" + (x.name || x.phone || x.time), name: x.name || "Student", phone: x.phone || "", email: x.email || "", board: x.board || "", step: "Unpaid after QR", time: Number(x.time || 0) })),
-      ...failedArr.map(x => ({ id: "fl:" + (x.name || x.email || x.phone || x.time), name: x.name || x.email || "Visitor", phone: x.phone || "", email: x.email || "", board: x.board || "", step: x.step || x.reason || "Sign-up form", time: Number(x.time || 0) }))
+      ...didntPayArr.map(x => ({ id: "dp:" + (x.name || x.phone || x.time), name: x.name || "Student", phone: x.phone || "", email: x.email || "", board: x.board || "", step: "Unpaid after QR", time: parseMs(x.time) })),
+      ...failedArr.map(x => ({ id: "fl:" + (x.name || x.email || x.phone || x.time), name: x.name || x.email || "Visitor", phone: x.phone || "", email: x.email || "", board: x.board || "", step: x.step || x.reason || "Sign-up form", time: parseMs(x.time) }))
     ].sort((a, b) => b.time - a.time);
 
     const followedMap = safeJson(FOLLOW_KEY, {});

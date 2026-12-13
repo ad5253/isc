@@ -492,3 +492,22 @@
 .sales-tag--gold { background: rgba(201, 161, 90, 0.2); color: #f3d28a; }
 .sales-tag--blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
 .sales-tag--green { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+
+:root[data-theme="light"] .sales-pulse {
+  background: #141720;
+  border-color: rgba(244, 241, 232, 0.16);
+  color: #f4f1e8;
+}
+:root[data-theme="light"] .sales-pulse--up {
+  background: #10251e;
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+:root[data-theme="light"] .sales-pulse--down {
+  background: #2a1418;
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+:root[data-theme="light"] .sales-pulse__sub {
+  color: rgba(244, 241, 232, 0.82);
+}

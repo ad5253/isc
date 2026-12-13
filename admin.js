@@ -236,7 +236,7 @@ ${o.join(`
     if (window.C12Sales && typeof window.C12Sales.render === 'function') {
       window.C12Sales.render({
         paid: m.paid || [],
-        users: m.users || [],
+        users: m.people || [],
         todo: m.todo || {},
         queue: m.queue || [],
         money: m.money || null,
