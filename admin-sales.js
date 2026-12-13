@@ -20,6 +20,7 @@
     board: "ALL",      // ALL | ISC | CBSE
     price: "ALL",      // ALL | 249 | 799 | PROMO
     method: "ALL",     // ALL | AUTO | MANUAL
+    account: "ALL",    // ALL | fampay | qr2 | untagged
     chartMode: "rev",  // rev | orders | cum | hourly
     compare: true,
     leadFilter: "todo", // todo | done | all
@@ -27,8 +28,10 @@
     data: null,
     renderedAt: 0,
     ro: null,
+    lastChart: null,
     lastPlotPoints: [],
     lastPrevPoints: [],
+    scrollBound: false,
   };
 
   function safeJson(k, fb) {
@@ -149,7 +152,19 @@
     return map;
   }
 
-  function applyFacetFilters(records, bMap) {
+  function acctOf(p) {
+    if (!p) return "";
+    if (p.payAcct === "qr2" || p.payAcct === "fampay") return p.payAcct;
+    if (/Automatic/i.test(p.method || "")) return "fampay";
+    if (/Paid another way/i.test(p.method || "")) return "qr2";
+    return "";
+  }
+  function acctLabel(p) {
+    const a = acctOf(p);
+    return a === "fampay" ? "FamPay" : a === "qr2" ? "2nd QR" : "Untagged";
+  }
+
+  function applyFacetFilters(records, bMap, skipAccount) {
     return records.filter(p => {
       const b = p.board || bMap[String(p.name || "").toLowerCase()] || "Unspecified";
       if (st.board !== "ALL" && b !== st.board) return false;
@@ -161,6 +176,10 @@
       const isAuto = /Automatic/i.test(p.method || "");
       if (st.method === "AUTO" && !isAuto) return false;
       if (st.method === "MANUAL" && isAuto) return false;
+      if (!skipAccount && st.account !== "ALL") {
+        const a = acctOf(p);
+        if (st.account === "untagged" ? !!a : a !== st.account) return false;
+      }
       return true;
     });
   }
@@ -344,13 +363,18 @@
     const data = st.data;
     const allPaid = Array.isArray(data.paid) ? data.paid : [];
     const bMap = buildBoardLookup(data);
-    const approvedAll = applyFacetFilters(allPaid.filter(p => p.status === "approved"), bMap);
-    const refundedAll = applyFacetFilters(allPaid.filter(p => p.status === "refunded"), bMap);
+    const approvedBase = applyFacetFilters(allPaid.filter(p => p.status === "approved"), bMap, true);
+    const approvedAll = applyFacetFilters(allPaid.filter(p => p.status === "approved"), bMap, false);
+    const refundedAll = applyFacetFilters(allPaid.filter(p => p.status === "refunded"), bMap, false);
     const now = Date.now();
     const { startMs, endMs, prevStart, prevEnd, spanDays, todayDk, todayStart } = getWindowBounds(now, approvedAll);
     const tsOf = p => parseMs(p.decidedAt || p.time);
 
     const inWin = approvedAll.filter(p => { const t = tsOf(p); return t >= startMs && t < endMs; });
+    const inWinBase = approvedBase.filter(p => { const t = tsOf(p); return t >= startMs && t < endMs; });
+    const famOrders = inWinBase.filter(p => acctOf(p) === "fampay");
+    const qr2Orders = inWinBase.filter(p => acctOf(p) === "qr2");
+    const unOrders = inWinBase.filter(p => !acctOf(p));
     const prevWin = st.range === "all" ? [] : approvedAll.filter(p => { const t = tsOf(p); return t >= prevStart && t < prevEnd; });
     const refInWin = refundedAll.filter(p => { const t = tsOf(p); return t >= startMs && t < endMs; });
 
@@ -523,6 +547,12 @@
             <option value="AUTO" ${st.method === "AUTO" ? "selected" : ""}>Auto-approved</option>
             <option value="MANUAL" ${st.method === "MANUAL" ? "selected" : ""}>Manual</option>
           </select>
+          <select class="sales-select" id="c12SalesAcct" aria-label="Filter by payment account">
+            <option value="ALL" ${st.account === "ALL" ? "selected" : ""}>Account: All</option>
+            <option value="fampay" ${st.account === "fampay" ? "selected" : ""}>FamPay (QR 1)</option>
+            <option value="qr2" ${st.account === "qr2" ? "selected" : ""}>Second QR (QR 2)</option>
+            <option value="untagged" ${st.account === "untagged" ? "selected" : ""}>Untagged (Older)</option>
+          </select>
           <label class="sales-toggle"><input type="checkbox" id="c12SalesCmp" ${st.compare ? "checked" : ""}>Compare prev</label>
         </div>
       </div>
@@ -557,6 +587,22 @@
         </div>
       </div>
 
+      <!-- 3B. PAYMENT ACCOUNT SPLIT (FamPay QR 1 vs Second QR 2) -->
+      <div class="sales-accts" aria-label="Payment account split">
+        <button type="button" class="sales-acct sales-acct--fam ${st.account === "fampay" ? "is-active" : ""}" data-acctpick="fampay">
+          <div class="sales-acct__top"><span>FamPay (QR 1)</span><b>${famOrders.length} orders</b></div>
+          <div class="sales-acct__val">${inr(sumRev(famOrders))}</div>
+        </button>
+        <button type="button" class="sales-acct sales-acct--qr2 ${st.account === "qr2" ? "is-active" : ""}" data-acctpick="qr2">
+          <div class="sales-acct__top"><span>Second QR (QR 2)</span><b>${qr2Orders.length} orders</b></div>
+          <div class="sales-acct__val">${inr(sumRev(qr2Orders))}</div>
+        </button>
+        ${unOrders.length ? `<button type="button" class="sales-acct sales-acct--un ${st.account === "untagged" ? "is-active" : ""}" data-acctpick="untagged">
+          <div class="sales-acct__top"><span>Untagged (Older)</span><b>${unOrders.length} orders</b></div>
+          <div class="sales-acct__val">${inr(sumRev(unOrders))}</div>
+        </button>` : ""}
+      </div>
+
       <!-- 4. MONTHLY GOAL TRACKER -->
       <div class="sales-goal">
         <div class="sales-goal__top">
@@ -588,7 +634,7 @@
               <span>Orders on ${esc(st.selectedDay)} (${drillOrders.length} &middot; ${inr(sumRev(drillOrders))})</span>
               <button type="button" class="sales-btn" data-act="closedrill">Close</button>
             </div>
-            ${drillOrders.length ? `<div class="sales-table-wrap"><table class="sales-table"><thead><tr><th>Time (IST)</th><th>Student</th><th>Board</th><th>Amount</th><th>Promo</th><th>UTR</th><th>Mode</th></tr></thead><tbody>${drillOrders.map(o => `<tr><td>${esc(fmtISTTime(tsOf(o)))}</td><td><b>${esc(o.name || "")}</b></td><td><span class="sales-tag sales-tag--blue">${esc(o.board || bMap[String(o.name || "").toLowerCase()] || "\u2014")}</span></td><td>${inr(o.amount)}</td><td>${o.promo ? `<span class="sales-tag sales-tag--gold">${esc(o.promo)}</span>` : "\u2014"}</td><td>${esc(o.utr || "\u2014")}</td><td>${/Automatic/i.test(o.method || "") ? '<span class="sales-tag sales-tag--green">Auto</span>' : "Manual"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="sales-card__sub">No paid orders recorded on ${esc(st.selectedDay)} under current filters.</p>`}
+            ${drillOrders.length ? `<div class="sales-table-wrap"><table class="sales-table"><thead><tr><th>Time (IST)</th><th>Student</th><th>Board</th><th>Amount</th><th>Account</th><th>Promo</th><th>UTR</th><th>Mode</th></tr></thead><tbody>${drillOrders.map(o => { const ac = acctOf(o); return `<tr><td>${esc(fmtISTTime(tsOf(o)))}</td><td><b>${esc(o.name || "")}</b></td><td><span class="sales-tag sales-tag--blue">${esc(o.board || bMap[String(o.name || "").toLowerCase()] || "\u2014")}</span></td><td>${inr(o.amount)}</td><td><span class="sales-tag ${ac === "fampay" ? "sales-tag--green" : ac === "qr2" ? "sales-tag--blue" : ""}">${acctLabel(o)}</span></td><td>${o.promo ? `<span class="sales-tag sales-tag--gold">${esc(o.promo)}</span>` : "\u2014"}</td><td>${esc(o.utr || "\u2014")}</td><td>${/Automatic/i.test(o.method || "") ? '<span class="sales-tag sales-tag--green">Auto</span>' : "Manual"}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="sales-card__sub">No paid orders recorded on ${esc(st.selectedDay)} under current filters.</p>`}
           </div>` : ""}
       </div>
 
@@ -694,16 +740,22 @@
       </div>
     `;
 
-    // Wire canvas & interactions
+    // Wire canvas & interactions (store latest series on st.lastChart so ResizeObserver never draws stale zero data)
+    st.lastChart = { series: activeChartSeries, prev: prevSeries, pins };
     const canvas = document.getElementById("c12SalesCanvas");
     drawMainCanvas(canvas, activeChartSeries, prevSeries, pins);
     wireCanvasInteractions(canvas, pins);
 
+    if (!st.scrollBound) {
+      st.scrollBound = true;
+      window.addEventListener("scroll", hideTooltip, { passive: true });
+    }
+
     if (!st.ro && typeof ResizeObserver === "function") {
       st.ro = new ResizeObserver(() => {
         const cv = document.getElementById("c12SalesCanvas");
-        if (cv && cv.offsetParent !== null) {
-          drawMainCanvas(cv, activeChartSeries, prevSeries, pins);
+        if (cv && cv.offsetParent !== null && st.lastChart) {
+          drawMainCanvas(cv, st.lastChart.series, st.lastChart.prev, st.lastChart.pins);
         }
       });
       st.ro.observe(root);
@@ -724,7 +776,22 @@
     // Event bindings (single clean delegated listener)
     root.onclick = ev => {
       const rBtn = ev.target.closest("[data-range]");
-      if (rBtn) { st.range = rBtn.dataset.range; st.selectedDay = null; return renderSales(); }
+      if (rBtn) {
+        st.range = rBtn.dataset.range;
+        if (st.range === "custom" && (!st.startDate || !st.endDate)) {
+          st.startDate = istDayKey(todayStart - 6 * DAY_MS) || todayDk;
+          st.endDate = todayDk;
+        }
+        st.selectedDay = null;
+        return renderSales();
+      }
+      const apBtn = ev.target.closest("[data-acctpick]");
+      if (apBtn) {
+        const pick = apBtn.dataset.acctpick;
+        st.account = st.account === pick ? "ALL" : pick;
+        st.selectedDay = null;
+        return renderSales();
+      }
       const cBtn = ev.target.closest("[data-cmode]");
       if (cBtn) { st.chartMode = cBtn.dataset.cmode; return renderSales(); }
       const lBtn = ev.target.closest("[data-lfilt]");
@@ -764,8 +831,9 @@
       }
       if (act === "copy") {
         const txt = [
-          `Class 12 Portal — Sales Report (${st.range === "all" ? "All Time" : st.range + " Window"} · Board: ${st.board})`,
+          `Class 12 Portal — Sales Report (${st.range === "all" ? "All Time" : st.range + " Window"} · Board: ${st.board} · Account: ${st.account})`,
           `Revenue: ${inr(curRev)} (${curCnt} paid · Avg ${curCnt ? inr(curRev / curCnt) : "—"})`,
+          `Accounts: FamPay (QR 1) ${inr(sumRev(famOrders))} (${famOrders.length}) | 2nd QR ${inr(sumRev(qr2Orders))} (${qr2Orders.length})`,
           `Today (IST): ${todayOrders.length} paid · ${inr(todayRev)}`,
           `Month Goal: ${inr(monthRev)} / ${inr(goal)} (${goalPct}%)`,
           `Golden Hours (IST): ${topHours.length ? topHours.map(x => fmtHr(x.h) + " (" + x.n + ")").join(", ") : "N/A"}`,
@@ -777,13 +845,13 @@
         return;
       }
       if (act === "csv") {
-        const rows = [["Date_IST", "Time_IST", "Student", "Board", "Amount", "Promo", "UTR", "Mode", "Phone", "Email"]];
+        const rows = [["Date_IST", "Time_IST", "Student", "Board", "Amount", "Account", "Promo", "UTR", "Mode", "Phone", "Email"]];
         inWin.forEach(p => {
           const t = tsOf(p);
           rows.push([
             istDayKey(t) || "", fmtISTTime(t), p.name || "",
             p.board || bMap[String(p.name || "").toLowerCase()] || "",
-            Number(p.amount || 0), p.promo || "", p.utr || "", p.method || "", p.phone || "", p.email || ""
+            Number(p.amount || 0), acctLabel(p), p.promo || "", p.utr || "", p.method || "", p.phone || "", p.email || ""
           ].map(v => `"${String(v).replace(/"/g, '""')}"`));
         });
         const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -798,6 +866,7 @@
       if (ev.target.id === "c12SalesBoard") { st.board = ev.target.value; st.selectedDay = null; renderSales(); }
       else if (ev.target.id === "c12SalesPrice") { st.price = ev.target.value; st.selectedDay = null; renderSales(); }
       else if (ev.target.id === "c12SalesMethod") { st.method = ev.target.value; st.selectedDay = null; renderSales(); }
+      else if (ev.target.id === "c12SalesAcct") { st.account = ev.target.value; st.selectedDay = null; renderSales(); }
       else if (ev.target.id === "c12SalesCmp") { st.compare = !!ev.target.checked; renderSales(); }
       else if (ev.target.id === "c12SalesD1") { st.startDate = ev.target.value; st.selectedDay = null; renderSales(); }
       else if (ev.target.id === "c12SalesD2") { st.endDate = ev.target.value; st.selectedDay = null; renderSales(); }

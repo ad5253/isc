@@ -493,6 +493,45 @@
 .sales-tag--blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
 .sales-tag--green { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
 
+/* ── Payment Account Split Strip (FamPay QR 1 vs Second QR 2) ─────────────── */
+.sales-accts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.sales-acct {
+  text-align: left;
+  cursor: pointer;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(23, 23, 31, 0.94);
+  border: 1px solid rgba(244, 241, 232, 0.12);
+  color: #f4f1e8;
+  transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+.sales-acct:hover { transform: translateY(-1px); border-color: rgba(201, 161, 90, 0.45); }
+.sales-acct--fam { border-left: 3px solid #34d399; }
+.sales-acct--qr2 { border-left: 3px solid #38bdf8; }
+.sales-acct--un { border-left: 3px solid rgba(244, 241, 232, 0.45); }
+.sales-acct.is-active {
+  border-color: #c9a15a;
+  box-shadow: 0 0 0 1px rgba(201, 161, 90, 0.45), 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.sales-acct__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: rgba(244, 241, 232, 0.7);
+}
+.sales-acct__val {
+  margin-top: 4px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 :root[data-theme="light"] .sales-pulse {
   background: #141720;
   border-color: rgba(244, 241, 232, 0.16);
