@@ -428,3 +428,88 @@
   justify-content: center;
 }
 
+/* ── Biology 3D Launch Pop-Up & 3-Column Demo Buttons ── */
+.bio-pop {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 11px 28px 11px 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(75, 138, 92, 0.2), rgba(201, 161, 90, 0.14));
+  border: 1px solid rgba(75, 138, 92, 0.52);
+  text-align: left;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+}
+.bio-pop.hidden { display: none; }
+.bio-pop__x {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper-dim);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bio-pop__x:hover { color: var(--paper); background: rgba(255, 255, 255, 0.16); }
+.bio-pop__badge {
+  flex: none;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #4b8a5c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.bio-pop__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bio-pop__body strong { font-size: 0.86rem; color: var(--paper); line-height: 1.3; }
+.bio-pop__body span { font-size: 0.76rem; color: var(--paper-dim); line-height: 1.35; }
+.bio-pop__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.bio-pop__btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bio-pop__btn--pri {
+  background: #4b8a5c;
+  border-color: #5ea371;
+  color: #fff;
+}
+.bio-pop__btn:hover { filter: brightness(1.08); }
+.pay__tries--3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+@media (max-width: 640px) {
+  .pay__tries--3 { gap: 5px !important; }
+  .pay__tries--3 .pay__try {
+    padding: 6px 5px !important;
+    gap: 5px !important;
+    min-width: 0;
+  }
+  .pay__tries--3 .pay__try-ic {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 9px !important;
+    flex: 0 0 20px !important;
+  }
+  .pay__tries--3 .pay__try > span:last-child { min-width: 0; overflow: hidden; }
+  .pay__tries--3 .pay__try b { font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .pay__tries--3 .pay__try small { font-size: 0.62rem; display: block; }
+}
+

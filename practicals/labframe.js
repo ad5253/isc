@@ -65,7 +65,7 @@
   function norm(s) { return String(s || "").trim().replace(/\s+/g, " ").toLowerCase(); }
   function go() {
     if (toolsOpen()) { fail("Close the browser's developer tools, then try again.", true); return; }
-    var kind = /\/chemistry\//.test(location.pathname) ? "chemistry" : "physics";
+    var kind = /\/chemistry\//.test(location.pathname) ? "chemistry" : /\/biology\//.test(location.pathname) ? "biology" : "physics";
     var slug = location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "").split("/").pop();
     var cfgo = (typeof SITE_CONFIG !== "undefined" && SITE_CONFIG) || {};
     var gate = (cfgo.labGate && cfgo.labGate.url) || "https://class12-lab-gate.merchantadnan052.workers.dev";

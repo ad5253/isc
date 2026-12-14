@@ -13,7 +13,8 @@ span.crumb { cursor: default; }
 .page-note { color: var(--paper-faint); font-size: 12.5px; margin-top: 22px; }
 
 .subjects--two { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 640px) { .subjects--two { grid-template-columns: 1fr; } }
+.subjects--three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) { .subjects--two, .subjects--three { grid-template-columns: 1fr; } }
 .subject--dim .subject__name { color: var(--paper-dim); }
 
 .exp-num { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--brass); }
