@@ -722,7 +722,7 @@
                   const ph = String(l.phone || "").replace(/[^0-9]/g, "");
                   const isDone = !!followedMap[l.id];
                   const waHref = ph.length >= 10
-                    ? "https://wa.me/" + (ph.length === 10 ? "91" + ph : ph) + "?text=" + encodeURIComponent("Hi " + (l.name || "") + "! Saw you started signing up for the Class 12 Portal (77+ 3D Physics & Chemistry labs + notes). Need any help unlocking your access?")
+                    ? "https://wa.me/" + (ph.length === 10 ? "91" + ph : ph) + "?text=" + encodeURIComponent("Hi " + (l.name || "") + "! Saw you started signing up for the Class 12 Portal (108+ 3D Physics, Chemistry & Biology practical labs + notes). Need any help unlocking your access?")
                     : "";
                   return `<tr>
                     <td><b>${esc(l.name)}</b></td>

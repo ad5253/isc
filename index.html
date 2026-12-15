@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>ISC &amp; CBSE Class 12 Study Portal — Notes, Formulas &amp; 3D Labs</title>
-    <meta name="description" content="Class 12 study material for ISC &amp; CBSE — chapter notes, formula sheets, 3D practical labs, and worked solutions for Maths, Physics and Chemistry.">
+    <meta name="description" content="Class 12 study material for ISC &amp; CBSE — chapter notes, formula sheets, 108+ interactive 3D practical labs, and worked solutions for Maths, Physics, Chemistry, and Biology Practicals.">
     <meta name="theme-color" content="#121218">
     <script>try{if(localStorage.getItem("c12_theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
     <script>try{if(sessionStorage.getItem("c12_name")||localStorage.getItem("c12_keep")){document.documentElement.classList.add("resuming");}}catch(e){}</script>
@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://ad5253.github.io/isc/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="ISC &amp; CBSE Class 12 Study Portal — Notes, Formulas &amp; 3D Labs">
-    <meta property="og:description" content="Class 12 study material for ISC &amp; CBSE — chapter notes, formula sheets, 3D practical labs, and worked solutions for Maths, Physics and Chemistry.">
+    <meta property="og:description" content="Class 12 study material for ISC &amp; CBSE — chapter notes, formula sheets, 108+ interactive 3D practical labs, and worked solutions for Maths, Physics, Chemistry, and Biology Practicals.">
     <meta property="og:url" content="https://ad5253.github.io/isc/">
     <meta property="og:locale" content="en_IN">
     <meta property="og:image" content="https://ad5253.github.io/isc/og-image.png">
@@ -24,7 +24,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ISC &amp; CBSE Class 12 Study Portal — Notes, Formulas &amp; 3D Labs">
-    <meta name="twitter:description" content="Class 12 study material for ISC &amp; CBSE — chapter notes, formula sheets, 3D practical labs, and worked solutions for Maths, Physics and Chemistry.">
+    <meta name="twitter:description" content="Class 12 study material for ISC &amp; CBSE — chapter notes, formula sheets, 108+ interactive 3D practical labs, and worked solutions for Maths, Physics, Chemistry, and Biology Practicals.">
     <meta name="twitter:image" content="https://ad5253.github.io/isc/og-image.png">
 
     <link rel="manifest" href="manifest.json">
@@ -37,7 +37,7 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261213h">
+    <link rel="stylesheet" href="style.css?v=20261215a">
     <link rel="stylesheet" href="admin-sales.css?v=20261213e">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -49,7 +49,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "ISC Class 12 Study Portal",
-      "description": "ISC & CBSE Class 12 study material — chapter notes, formula sheets, 108+ interactive 3D practical labs (Physics, Chemistry & Biology), and worked solutions for Maths, Physics and Chemistry.",
+      "description": "ISC & CBSE Class 12 study material — chapter notes, formula sheets, 108+ interactive 3D practical labs (Physics, Chemistry & Biology Practicals), and worked solutions for Maths, Physics and Chemistry.",
       "url": "https://ad5253.github.io/isc/",
       "author": { "@type": "Person", "name": "Adnan Merchant" },
       "inLanguage": "en-IN"
@@ -154,18 +154,6 @@
           </div>
           <div class="gate__card">
             <div id="siteMaintBanner" class="maint-banner hidden" role="status"></div>
-            <div id="bioNewPop" class="bio-pop" role="region" aria-label="New Biology 3D Practicals">
-                <button type="button" id="bioNewClose" class="bio-pop__x" aria-label="Dismiss">&times;</button>
-                <span class="bio-pop__badge">NEW</span>
-                <div class="bio-pop__body">
-                    <strong>31 Biology 3D Labs &amp; Spotting Live!</strong>
-                    <span>Full Class 12 slides, dissections &amp; spotting (Practicals Only) &mdash; included with your pass.</span>
-                    <div class="bio-pop__acts">
-                        <button type="button" id="bioNewTry" class="bio-pop__btn bio-pop__btn--pri">&#9654; Try Bio Demo</button>
-                        <button type="button" id="bioNewJoin" class="bio-pop__btn">See all 108+ labs</button>
-                    </div>
-                </div>
-            </div>
             <div class="gate__signup gate__signup--top" id="gateSignup">
                 <span>New here?</span>
                 <button type="button" id="payOpenBtn" class="gate__signup-btn">Sign up</button>
@@ -385,7 +373,14 @@
                         <h2 class="pay__plan-name" id="payPlanName">Class 12 Access</h2>
                         <span class="pay__badge">Limited offer</span>
                     </div>
-                    <p class="pay__plan-sub" id="payPlanSub">Compatible with <b>ISC, CBSE &amp; State Boards</b> &mdash; 108+ interactive 3D labs (Physics, Chemistry &amp; Biology), chapter notes &amp; formula sheets till 30 June 2027.</p>
+                    <p class="pay__plan-sub" id="payPlanSub">Compatible with <b>ISC, CBSE &amp; State Boards</b> &mdash; 108+ interactive 3D labs (Physics, Chemistry &amp; Biology Practicals), chapter notes &amp; formula sheets till 30 June 2027.</p>
+                </div>
+                <div id="payBioPop" class="bio-pop" role="region" aria-label="New Biology 3D Practicals">
+                    <span class="bio-pop__badge">NEW</span>
+                    <div class="bio-pop__body">
+                        <strong>31 Biology 3D Labs &amp; Spotting Now Included!</strong>
+                        <span>Full Class 12 Biology slides, dissections &amp; spotting (Practicals Only) &mdash; try the free 3D demo below.</span>
+                    </div>
                 </div>
 
                 <div class="pay__grid pay__grid--media-first">
@@ -417,7 +412,7 @@
                                 <button type="button" class="pay__btab" data-pboard="CBSE" role="tab" aria-selected="false">CBSE</button>
                                 <button type="button" class="pay__btab" data-pboard="ISC" role="tab" aria-selected="false">ISC</button>
                             </div>
-                            <div class="pay__plan-price"><b id="payPlanPrice">&#8377;249</b><s id="payPlanList">&#8377;799</s><span>one-time &middot; till 30 June 2027</span></div>
+                            <div class="pay__plan-price"><b id="payPlanPrice">&#8377;249</b><s id="payPlanList">&#8377;999</s><span>one-time &middot; till 30 June 2027</span></div>
                             <ul class="pay__chips" id="payChips" aria-label="What you get"><li><b>108+</b> 3D labs</li><li><b>ISC, CBSE</b> &amp; State</li><li><b>Phone &amp; laptop</b></li></ul>
                             <p class="pay__sale hidden" id="paySaleNote"></p>
                             <button type="button" class="pay__btn" id="payStart">Get instant access &mdash; &#8377;249</button>
@@ -584,6 +579,7 @@
                     <div class="pay__away-demos">
                         <button type="button" class="pay__btn pay__btn--ghost pay__btn--sm" id="payWaitChem">&#129514; Explore 3D Chemistry Lab</button>
                         <button type="button" class="pay__btn pay__btn--ghost pay__btn--sm" id="payWaitPhy">&#9883;&#65039; Explore 3D Physics Lab</button>
+                        <button type="button" class="pay__btn pay__btn--ghost pay__btn--sm" id="payWaitBio">&#128300; Explore 3D Biology Lab</button>
                     </div>
                 </div>
                 <p class="pay__lead"><b>What happens now:</b> if you typed your UTR, you&rsquo;re usually approved within a minute &mdash; keep this screen open. If not, we match your payment by hand, usually within a few hours. We&rsquo;ll email you at <b id="payDoneEmail"></b> with your receipt. Then sign in with your username <b id="payDoneUser"></b> and the password you created.</p>
@@ -1224,8 +1220,8 @@
     <script defer src="config-extra.js?v=20261213e"></script>
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
-    <script defer src="admin-sales.js?v=20261213e"></script>
-    <script defer src="script.js?v=20261213h"></script>
+    <script defer src="admin-sales.js?v=20261215a"></script>
+    <script defer src="script.js?v=20261215a"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=3"></script>
 </body>
