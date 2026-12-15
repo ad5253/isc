@@ -2,12 +2,13 @@
 
 > Class 12 study material for ISC (CISCE) and CBSE (NCERT) — chapter notes,
 > formula sheets, and 108+ 3D virtual practical labs for Maths, Physics, Chemistry and Biology Practicals
-> (plus worked solutions for ISC). Biology covers 3D practicals & spotting only. Built by Adnan Merchant.
+> (plus worked solutions for ISC). Biology covers 3D practicals & spotting only. Built by A.M..
 
 ## Public pages
 - /physics/ — Physics chapters covered, formulas and solutions overview
 - /chemistry/ — Chemistry chapters covered, formulas and solutions overview
 - /maths/ — Mathematics chapters covered, formulas and solutions overview
+- /labs/ — Overview of all 108+ interactive 3D practical labs (Physics, Chemistry & Biology)
 
 The actual PDFs (notes, formula sheets, worked solutions) are not public —
 they require an approved login. Anyone can sign up from the

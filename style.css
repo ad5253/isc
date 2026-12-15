@@ -513,3 +513,74 @@
   .pay__tries--3 .pay__try small { font-size: 0.62rem; display: block; }
 }
 
+/* ── P3: Biology Preview Tile, Testimonials & Home Practical Readiness Bar ── */
+.pay__clip--img {
+  object-fit: cover;
+  border-radius: 10px;
+}
+.pay__quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+.pay__quote {
+  margin: 0;
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(244, 241, 232, 0.09);
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: rgba(244, 241, 232, 0.86);
+}
+.pay__quote cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--brass);
+}
+@media (max-width: 640px) {
+  .pay__quotes { grid-template-columns: 1fr; gap: 7px; }
+}
+.home-ready {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 0 0 16px;
+  padding: 12px 15px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+}
+.home-ready__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.home-ready__info b { font-size: 0.86rem; color: var(--paper); }
+.home-ready__info span { font-size: 0.76rem; color: var(--paper-dim); }
+.home-ready__bar {
+  flex: 1 1 160px;
+  max-width: 240px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.home-ready__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brass), #4b8a5c);
+  transition: width 0.4s ease;
+}
+.home-ready__go {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brass);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-ready__go:hover { text-decoration: underline; }
+

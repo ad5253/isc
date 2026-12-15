@@ -1,3 +1,5 @@
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;}
 /* Shared by /physics/, /chemistry/, /maths/ — these are separate,
    plain static pages (not part of the JS app) that exist purely so
    Google has real, specific, crawlable text to show for searches like
