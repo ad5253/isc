@@ -113,7 +113,7 @@ Password: ${o.password}`,c=l?"https://wa.me/"+(l.length===10?"91"+l:l)+"?text="+
               <button type="button" class="adm-mini" data-act="ignore">Not for the portal</button>
             </div>
           </div>
-        </div>`).join(""):b("Every payment is matched.")}const o=i("admFailed");o&&(o.innerHTML=(t.failed||[]).length?t.failed.map(c=>{const u=B(c.phone,`Hi ${c.name}, this is Adnan from the ISC Class 12 Portal. I saw your sign-up didn't go through (${c.reason}). I can add you directly \u2014 have you paid?`);return`<div class="adm-item" data-row="${c.row}" data-name="${d(c.name)}">
+        </div>`).join(""):b("Every payment is matched.")}const o=i("admFailed");o&&(o.innerHTML=(t.failed||[]).length?t.failed.map(c=>{const u=B(c.phone,`Hi ${c.name}, this is Adnan from the ISC Class 12 Portal. I saw your sign-up didn't go through (${c.reason}). I can add you directly \u2014 do you need assistance?`);return`<div class="adm-item" data-row="${c.row}" data-name="${d(c.name)}">
           <div class="adm-item__main">
             <div class="adm-item__title">${d(c.name)}</div>
             <div class="adm-row__meta"><span class="adm-tag adm-tag--bad">${d(c.reason)}</span><span>${E(c.time)}</span>${c.phone?`<span>${d(c.phone)}</span>`:""}${c.email?`<span>${d(c.email)}</span>`:""}${Me(c.phone,c.email)}${c.utr?`<span>UTR ${d(c.utr)}</span>`:""}</div>
