@@ -584,3 +584,110 @@
 }
 .home-ready__go:hover { text-decoration: underline; }
 
+/* ── Option C: Bold Full-Width Create Account CTA + Compact Mobile Gate Fit ── */
+.gate__card .gate__signup--cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 0;
+  border-top: 0;
+  border-bottom: 0;
+  gap: 6px;
+}
+.gate__create-btn {
+  width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brass);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(201, 161, 90, 0.28);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.gate__create-btn:hover { filter: brightness(1.06); }
+.gate__create-btn:active { transform: scale(0.985); }
+.gate__create-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--paper-dim);
+  text-align: center;
+  line-height: 1.4;
+}
+.gate__demo-link {
+  display: inline;
+  min-height: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--brass);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gate__demo-link:hover { filter: brightness(1.1); }
+.gate__or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 12px 0 10px;
+  font-size: 11.5px;
+  color: var(--paper-dim);
+}
+.gate__or::before,
+.gate__or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(244, 241, 232, 0.14);
+}
+.gate__card .gate__btn {
+  background: rgba(201, 161, 90, 0.12);
+  border: 1.5px solid rgba(201, 161, 90, 0.55);
+  color: var(--brass);
+  height: 44px;
+  box-shadow: none;
+}
+.gate__card .gate__btn:hover {
+  background: rgba(201, 161, 90, 0.22);
+  color: var(--paper);
+}
+.gate__card .gate__form {
+  animation-delay: 0.12s !important;
+  animation-duration: 0.35s !important;
+}
+@media (max-width: 640px) {
+  .gate { padding: 14px 0 20px !important; align-items: flex-start; }
+  .gate__content { padding: 0 5.5vw !important; }
+  .gate__brand { margin-bottom: 10px; }
+  img.am-mark--gate { width: clamp(118px, 34vw, 150px) !important; margin: 0 0 8px !important; }
+  .gate__eyebrow { font-size: 11px !important; margin-bottom: 2px !important; }
+  .gate__title { font-size: clamp(36px, 10vw, 46px) !important; margin-bottom: 8px !important; }
+  .gate__hero-pill { font-size: 11.5px !important; padding: 5px 11px !important; margin-bottom: 8px !important; }
+  .gate__divider { margin: 8px auto !important; }
+  .gate__stats { margin-bottom: 8px !important; font-size: 11.5px !important; }
+  .gate__card { padding: 16px 16px 14px !important; border-radius: 16px !important; }
+  .gate__create-btn { height: 45px; font-size: 15px; }
+  .gate__create-sub { font-size: 11.5px; }
+  .gate__or { margin: 9px 0 8px; font-size: 11px; }
+  .gate__card .gate__form { gap: 8px !important; }
+  .gate__card .gate__input { height: 42px !important; font-size: 14px !important; }
+  .gate__card .gate__pin-links { margin-top: 2px; }
+  .gate__card .gate__linkbtn { min-height: 28px !important; font-size: 12px !important; }
+  .gate__card .gate__keep { min-height: 30px !important; margin: 0 !important; font-size: 12px !important; }
+  .gate__card .gate__btn { height: 42px !important; font-size: 14.5px !important; width: 100%; }
+}
+

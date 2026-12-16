@@ -37,7 +37,7 @@
     <link rel="dns-prefetch" href="https://script.google.com">
     <link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261215b">
+    <link rel="stylesheet" href="style.css?v=20261216a">
     <link rel="stylesheet" href="admin-sales.css?v=20261213e" media="print" onload="this.media='all'">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -154,11 +154,14 @@
           </div>
           <div class="gate__card">
             <div id="siteMaintBanner" class="maint-banner hidden" role="status"></div>
-            <div class="gate__signup gate__signup--top" id="gateSignup">
-                <span>New here?</span>
-                <button type="button" id="payOpenBtn" class="gate__signup-btn">Sign up</button>
+            <div class="gate__signup gate__signup--top gate__signup--cta" id="gateSignup">
+                <button type="button" id="payOpenBtn" class="gate__create-btn">
+                    <span>Create Account</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+                <p class="gate__create-sub">New here? 108+ 3D labs &amp; notes &middot; <button type="button" id="gateDemoLink" class="gate__demo-link">Try free 3D demo</button></p>
             </div>
-            <p class="gate__subtitle">Sign in</p>
+            <div class="gate__or" aria-hidden="true"><span>Already have an account?</span></div>
             <form id="nameForm" class="gate__form">
                 <div class="gate__field">
                     <input type="text" id="nameInput" name="username" class="gate__input" placeholder="Username" aria-label="Username (older members: your name)" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="2" enterkeyhint="go">
@@ -1226,7 +1229,7 @@
     <script defer src="daily.js?v=1"></script>
     <script defer src="guard.js?v=8"></script>
     <script defer src="admin-sales.js?v=20261215a"></script>
-    <script defer src="script.js?v=20261216a"></script>
+    <script defer src="script.js?v=20261216b"></script>
     <script defer src="qr.js?v=1"></script>
     <script defer src="install.js?v=3"></script>
 </body>

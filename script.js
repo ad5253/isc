@@ -218,6 +218,7 @@
     document.getElementById('payTryChem')?.addEventListener('click', () => bump('demoClicked'));
     document.getElementById('payTryPhy')?.addEventListener('click', () => bump('demoClicked'));
     document.getElementById('payTryBio')?.addEventListener('click', () => bump('demoClicked'));
+    document.getElementById('gateDemoLink')?.addEventListener('click', () => { bump('demoClicked'); document.getElementById('payOpenBtn')?.click(); setTimeout(() => document.querySelector('#payS0 .pay__peek')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120); });
     document.getElementById('payParentWa')?.addEventListener('click', () => bump('parentWa'));
     document.getElementById('payS4ParentWa')?.addEventListener('click', () => { syncParentWa(); bump('parentWa'); });
     document.getElementById('payStart')?.addEventListener('click', () => bump('step1'));
