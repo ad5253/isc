@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.qrserver.com; font-src 'self' data:; connect-src 'self' https://class12-core.merchantadnan052.workers.dev https://class12-api-cache.merchantadnan052.workers.dev; object-src 'none'; base-uri 'self'">
-    <title>Class 12 Physics Practicals: 3D Virtual Labs (ISC &amp; CBSE)</title>
-    <meta name="description" content="Interactive 3D virtual labs for ISC &amp; CBSE Class 12 Physics practical experiments. Build the circuit, take readings, practise for the exam.">
+    <title>Class 12 Physics Practicals: 3D Virtual Labs (ISC, CBSE &amp; State Boards)</title>
+    <meta name="description" content="Interactive 3D virtual labs for ISC, CBSE &amp; State Boards Class 12 Physics practical experiments. Build the circuit, take readings, practise for the exam.">
     <meta name="theme-color" content="#121218">
     <meta name="author" content="A.M.">
     <link rel="canonical" href="https://ad5253.github.io/isc/practicals/physics/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Class 12 Physics Practicals: 3D Virtual Labs (ISC &amp; CBSE)">
-    <meta property="og:description" content="Interactive 3D virtual labs for ISC &amp; CBSE Class 12 Physics practical experiments. Build the circuit, take readings, practise for the exam.">
+    <meta property="og:title" content="Class 12 Physics Practicals: 3D Virtual Labs (ISC, CBSE &amp; State Boards)">
+    <meta property="og:description" content="Interactive 3D virtual labs for ISC, CBSE &amp; State Boards Class 12 Physics practical experiments. Build the circuit, take readings, practise for the exam.">
     <meta property="og:url" content="https://ad5253.github.io/isc/practicals/physics/">
     <meta property="og:image" content="https://ad5253.github.io/isc/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -164,6 +164,7 @@
         </div>
     </div>
 
+<script src="../../boards.js?v=1"></script>
 <script src="../experiments.js"></script>
 <script>
 (function () {
@@ -181,7 +182,8 @@
     } catch (e) {}
     return "";
   }
-  var board = readBoard();
+  var board = C12Boards.norm(readBoard()), stateName = C12Boards.state(board);
+  var boardName = stateName || "CBSE";
   function renderCards(exps, useSeqNum, isCbse) {
     list.innerHTML = "";
     exps.forEach(function (e, idx) {
@@ -197,12 +199,12 @@
       a.appendChild(ic); a.appendChild(info); a.appendChild(ch); list.appendChild(a);
     });
     var more = document.createElement("div");
-    more.className = "exp-more"; more.textContent = isCbse ? "All 2026–27 CBSE Physics experiments & activities are included." : "All ISC Physics practicals are included.";
+    more.className = "exp-more"; more.textContent = isCbse ? (stateName ? C12Boards.note(board, "physics") : "All 2026–27 CBSE Physics experiments & activities are included.") : "All ISC Physics practicals are included.";
     list.appendChild(more);
     if (window.__paintLabTicks) window.__paintLabTicks();
   }
-  if (board === "CBSE") {
-    var cbseExps = all.filter(function (e) { return !e.boards || e.boards.indexOf("CBSE") !== -1; });
+  if (board === "CBSE" || stateName) {
+    var cbseExps = C12Boards.labs(all, board);
     var coreExps = cbseExps.filter(function (e) { return (e.cbseGroup || "experiment") === "experiment"; });
     var actExps = cbseExps.filter(function (e) { return e.cbseGroup === "activity"; });
     var grpBox = document.getElementById("cbseGroups");
@@ -216,14 +218,14 @@
       grpBox.classList.remove("hidden");
       backBar.classList.add("hidden");
       list.innerHTML = "";
-      if (lede) lede.textContent = "Choose whether to practise CBSE Experiments or Activities.";
+      if (lede) lede.textContent = "Choose whether to practise " + boardName + " Experiments or Activities.";
       if (window.__paintLabTicks) window.__paintLabTicks();
     }
     function openGroup(grp) {
       var subset = grp === "activity" ? actExps : coreExps;
       grpBox.classList.add("hidden");
       backBar.classList.remove("hidden");
-      if (grpTitle) grpTitle.textContent = (grp === "activity" ? "CBSE Activities" : "CBSE Experiments") + " (" + subset.length + ")";
+      if (grpTitle) grpTitle.textContent = boardName + (grp === "activity" ? " Activities" : " Experiments") + " (" + subset.length + ")";
       if (lede) lede.textContent = "Pick an " + (grp === "activity" ? "activity" : "experiment") + ". Connect the apparatus, adjust controls and take real readings.";
       renderCards(subset, true, true);
     }
@@ -232,9 +234,9 @@
       openGroup(btn.dataset.group);
     });
     backBtn.addEventListener("click", showChoices);
-    showChoices();
+    if (!actExps.length) { backBtn.classList.add("hidden"); openGroup("experiment"); } else showChoices();
   } else {
-    var iscExps = all.filter(function (e) { return !e.boards || e.boards.indexOf("ISC") !== -1; });
+    var iscExps = C12Boards.labs(all, "ISC");
     renderCards(iscExps, false, false);
   }
 })();

@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.qrserver.com; font-src 'self' data:; connect-src 'self' https://class12-core.merchantadnan052.workers.dev https://class12-api-cache.merchantadnan052.workers.dev; object-src 'none'; base-uri 'self'">
-    <title>Class 12 Biology Practicals &amp; Spotting: Virtual Labs (ISC &amp; CBSE)</title>
-    <meta name="description" content="Interactive 3D virtual labs, microscope slides, floral taxonomy and spotting for ISC &amp; CBSE Class 12 Biology practicals (Practicals Only).">
+    <title>Class 12 Biology Practicals &amp; Spotting: Virtual Labs (ISC, CBSE &amp; State Boards)</title>
+    <meta name="description" content="Interactive 3D virtual labs, microscope slides, floral taxonomy and spotting for ISC, CBSE &amp; State Boards Class 12 Biology practicals (Practicals Only).">
     <meta name="theme-color" content="#121218">
     <meta name="author" content="A.M.">
     <link rel="canonical" href="https://ad5253.github.io/isc/practicals/biology/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Class 12 Biology Practicals &amp; Spotting: Virtual Labs (ISC &amp; CBSE)">
-    <meta property="og:description" content="Interactive 3D virtual labs, microscope slides, floral taxonomy and spotting for ISC &amp; CBSE Class 12 Biology practicals (Practicals Only).">
+    <meta property="og:title" content="Class 12 Biology Practicals &amp; Spotting: Virtual Labs (ISC, CBSE &amp; State Boards)">
+    <meta property="og:description" content="Interactive 3D virtual labs, microscope slides, floral taxonomy and spotting for ISC, CBSE &amp; State Boards Class 12 Biology practicals (Practicals Only).">
     <meta property="og:url" content="https://ad5253.github.io/isc/practicals/biology/">
     <meta property="og:image" content="https://ad5253.github.io/isc/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -164,6 +164,7 @@
         </div>
     </div>
 
+<script src="../../boards.js?v=1"></script>
 <script src="../bio-experiments.js"></script>
 <script>
 (function () {
@@ -181,7 +182,8 @@
     } catch (e) {}
     return "";
   }
-  var board = readBoard();
+  var board = C12Boards.norm(readBoard()), stateName = C12Boards.state(board);
+  var boardName = stateName || "CBSE";
   function renderCards(exps, useSeqNum, isCbse) {
     list.innerHTML = "";
     exps.forEach(function (e, idx) {
@@ -198,13 +200,13 @@
     });
     if (isCbse) {
       var more = document.createElement("div");
-      more.className = "exp-more"; more.textContent = "All 2026–27 CBSE Biology practicals & spotting items are included.";
+      more.className = "exp-more"; more.textContent = (stateName ? C12Boards.note(board, "biology") : "All 2026–27 CBSE Biology practicals & spotting items are included.");
       list.appendChild(more);
     }
     if (window.__paintLabTicks) window.__paintLabTicks();
   }
-  if (board === "CBSE") {
-    var cbseExps = all.filter(function (e) { return !e.boards || e.boards.indexOf("CBSE") !== -1; });
+  if (board === "CBSE" || stateName) {
+    var cbseExps = C12Boards.labs(all, board);
     var coreExps = cbseExps.filter(function (e) { return e.tag !== "Spotting"; });
     var examExps = cbseExps.filter(function (e) { return e.tag === "Spotting"; });
     var grpBox = document.getElementById("cbseGroups");
@@ -218,14 +220,14 @@
       grpBox.classList.remove("hidden");
       backBar.classList.add("hidden");
       list.innerHTML = "";
-      if (lede) lede.textContent = "Choose whether to practise CBSE Experiments & Slides or Spotting.";
+      if (lede) lede.textContent = "Choose whether to practise " + boardName + " Experiments & Slides or Spotting.";
       if (window.__paintLabTicks) window.__paintLabTicks();
     }
     function openGroup(grp) {
       var subset = grp === "spotting" ? examExps : coreExps;
       grpBox.classList.add("hidden");
       backBar.classList.remove("hidden");
-      if (grpTitle) grpTitle.textContent = (grp === "spotting" ? "CBSE Spotting" : "CBSE Experiments") + " (" + subset.length + ")";
+      if (grpTitle) grpTitle.textContent = boardName + (grp === "spotting" ? " Spotting" : " Experiments") + " (" + subset.length + ")";
       if (lede) lede.textContent = grp === "spotting" ? "Inspect 3D slides, specimens, pedigree charts and pathogens for your board spotting exam." : "Set up the apparatus, run the experiment, record your readings and work out the result.";
       renderCards(subset, true, true);
     }
@@ -236,7 +238,7 @@
     backBtn.addEventListener("click", showChoices);
     showChoices();
   } else {
-    var iscExps = all.filter(function (e) { return !e.boards || e.boards.indexOf("ISC") !== -1; });
+    var iscExps = C12Boards.labs(all, "ISC");
     renderCards(iscExps, false, false);
   }
 })();

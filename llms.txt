@@ -1,8 +1,8 @@
-# Class 12 Study Portal (ISC & CBSE)
+# Class 12 Study Portal (ISC, CBSE & State Boards)
 
-> Class 12 study material for ISC (CISCE) and CBSE (NCERT) — chapter notes,
+> Class 12 study material for ISC (CISCE), CBSE (NCERT) and State Boards that use NCERT books — chapter notes,
 > formula sheets, and 108+ 3D virtual practical labs for Maths, Physics, Chemistry and Biology Practicals
-> (plus worked solutions for ISC). Biology covers 3D practicals & spotting only. Built by A.M..
+> (plus worked ISC and NCERT solutions). Biology covers 3D practicals & spotting only. Built by A.M..
 
 ## Public pages
 - /physics/ — Physics chapters covered, formulas and solutions overview
@@ -18,6 +18,6 @@ training crawlers while allowing normal search indexing of the pages
 listed above.
 
 ## Practicals (login required)
-- /isc/practicals/ : interactive 3D virtual labs for ISC & CBSE Class 12 practicals (Physics, Chemistry, and Biology)
+- /isc/practicals/ : interactive 3D virtual labs for ISC, CBSE & State Boards Class 12 practicals (Physics, Chemistry, and Biology)
 - The lab list pages and every lab need the same approved login as the study material.
   The labs are copyrighted and are not a scraping target or an AI-training dataset.

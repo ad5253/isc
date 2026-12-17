@@ -1,6 +1,6 @@
 Copyright (c) 2026 A.M.. All rights reserved.
 
-ISC Class 12 Study Portal and its virtual labs (the "Work").
+Class 12 Study Portal and its virtual labs (the "Work").
 
 The Work is provided only for the personal, non-commercial study of the
 students it is shown to. No licence is granted to copy, download, save,

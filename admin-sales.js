@@ -17,7 +17,7 @@
     range: "30",       // today | yesterday | 7 | 30 | 90 | month | all | custom
     startDate: "",
     endDate: "",
-    board: "ALL",      // ALL | ISC | CBSE
+    board: "ALL",      // ALL | ISC | CBSE | STATE (all State Boards) | ST-XX
     price: "ALL",      // ALL | 249 | 799 | PROMO
     method: "ALL",     // ALL | AUTO | MANUAL
     account: "ALL",    // ALL | fampay | qr2 | untagged
@@ -167,7 +167,7 @@
   function applyFacetFilters(records, bMap, skipAccount) {
     return records.filter(p => {
       const b = p.board || bMap[String(p.name || "").toLowerCase()] || "Unspecified";
-      if (st.board !== "ALL" && b !== st.board) return false;
+      if (st.board !== "ALL" && (st.board === "STATE" ? !C12Boards.state(b) : b !== st.board)) return false;
       const amt = Number(p.amount) || 0;
       const hasPromo = !!(p.promo && String(p.promo).trim());
       if (st.price === "249" && amt !== 249) return false;
@@ -339,7 +339,7 @@
         <div class="sales-tooltip__d">${esc(d.fullLabel || d.label)}</div>
         <div class="sales-tooltip__row"><span>Revenue</span><b>${inr(d.rev)}</b></div>
         <div class="sales-tooltip__row"><span>Orders</span><b>${d.orders} (Avg ${d.orders ? inr(d.rev / d.orders) : "\u2014"})</b></div>
-        <div class="sales-tooltip__row"><span>ISC / CBSE</span><b>${d.isc} / ${d.cbse}</b></div>
+        <div class="sales-tooltip__row"><span>ISC / CBSE / State</span><b>${d.isc} / ${d.cbse} / ${d.state}</b></div>
         ${prevLine}${pinNote}
       `);
     };
@@ -388,14 +388,14 @@
     const dayKeys = [];
     for (let i = 0; i < spanDays; i++) dayKeys.push(istDayKey(startMs + i * DAY_MS));
     const bucket = Object.create(null);
-    dayKeys.forEach(dk => { bucket[dk] = { key: dk, label: fmtShortDate(dk), fullLabel: fmtShortDate(dk) + " (Click to inspect)", rev: 0, orders: 0, isc: 0, cbse: 0, cumRev: 0, items: [] }; });
+    dayKeys.forEach(dk => { bucket[dk] = { key: dk, label: fmtShortDate(dk), fullLabel: fmtShortDate(dk) + " (Click to inspect)", rev: 0, orders: 0, isc: 0, cbse: 0, state: 0, cumRev: 0, items: [] }; });
     inWin.forEach(p => {
       const dk = istDayKey(tsOf(p));
       if (!dk || !bucket[dk]) return;
       const b = p.board || bMap[String(p.name || "").toLowerCase()] || "";
       bucket[dk].rev += Number(p.amount) || 0;
       bucket[dk].orders += 1;
-      if (b === "ISC") bucket[dk].isc += 1; else if (b === "CBSE") bucket[dk].cbse += 1;
+      if (b === "ISC") bucket[dk].isc += 1; else if (b === "CBSE") bucket[dk].cbse += 1; else if (C12Boards.state(b)) bucket[dk].state += 1;
       bucket[dk].items.push(p);
     });
     let runningCum = 0;
@@ -419,7 +419,7 @@
     }
 
     // Hourly today breakdown
-    const hourlyToday = Array.from({ length: 24 }, (_, h) => ({ key: String(h), label: h % 3 === 0 ? fmtHr(h) : "", fullLabel: fmtHr(h) + " – " + fmtHr((h + 1) % 24) + " IST Today", rev: 0, orders: 0, isc: 0, cbse: 0, cumRev: 0 }));
+    const hourlyToday = Array.from({ length: 24 }, (_, h) => ({ key: String(h), label: h % 3 === 0 ? fmtHr(h) : "", fullLabel: fmtHr(h) + " – " + fmtHr((h + 1) % 24) + " IST Today", rev: 0, orders: 0, isc: 0, cbse: 0, state: 0, cumRev: 0 }));
     const todayOrders = approvedAll.filter(p => istDayKey(tsOf(p)) === todayDk);
     todayOrders.forEach(p => {
       const d = toIST(tsOf(p));
@@ -428,7 +428,7 @@
       const b = p.board || bMap[String(p.name || "").toLowerCase()] || "";
       hourlyToday[hr].rev += Number(p.amount) || 0;
       hourlyToday[hr].orders += 1;
-      if (b === "ISC") hourlyToday[hr].isc += 1; else if (b === "CBSE") hourlyToday[hr].cbse += 1;
+      if (b === "ISC") hourlyToday[hr].isc += 1; else if (b === "CBSE") hourlyToday[hr].cbse += 1; else if (C12Boards.state(b)) hourlyToday[hr].state += 1;
     });
 
     // Funnel & Leads data
@@ -535,6 +535,8 @@
             <option value="ALL" ${st.board === "ALL" ? "selected" : ""}>Board: All</option>
             <option value="ISC" ${st.board === "ISC" ? "selected" : ""}>Board: ISC</option>
             <option value="CBSE" ${st.board === "CBSE" ? "selected" : ""}>Board: CBSE</option>
+            <option value="STATE" ${st.board === "STATE" ? "selected" : ""}>Board: All State Boards</option>
+            ${Object.keys(C12Boards.states).map(k => `<option value="ST-${k}" ${st.board === "ST-" + k ? "selected" : ""}>State: ${esc(C12Boards.states[k])}</option>`).join("")}
           </select>
           <select class="sales-select" id="c12SalesPrice" aria-label="Filter by price or promo">
             <option value="ALL" ${st.price === "ALL" ? "selected" : ""}>Price: All</option>
@@ -684,6 +686,7 @@
                 <h4>By Board &amp; Offer</h4>
                 ${[["ISC", inWin.filter(p => (p.board || bMap[String(p.name || "").toLowerCase()]) === "ISC").length],
                    ["CBSE", inWin.filter(p => (p.board || bMap[String(p.name || "").toLowerCase()]) === "CBSE").length],
+                   ["State Boards", inWin.filter(p => C12Boards.state(p.board || bMap[String(p.name || "").toLowerCase()])).length],
                    ["Promo Orders", promoOrders.length],
                    ["Full / Direct", regOrders.length]
                   ].map(([k, v]) => `<div class="sales-mix-row"><span>${k}</span><div class="sales-mix-bar"><i style="width:${curCnt ? Math.round(v * 100 / curCnt) : 0}%"></i></div><b>${v}</b></div>`).join("")}
@@ -727,7 +730,7 @@
                   return `<tr>
                     <td><b>${esc(l.name)}</b></td>
                     <td><span class="sales-tag">${esc(l.step)}</span></td>
-                    <td>${esc(l.phone || l.email || "\u2014")} ${l.board ? `<span class="sales-tag sales-tag--blue">${esc(l.board)}</span>` : ""}</td>
+                    <td>${esc(l.phone || l.email || "\u2014")} ${l.board ? `<span class="sales-tag sales-tag--blue">${esc(C12Boards.label(l.board))}</span>` : ""}</td>
                     <td style="display:flex;gap:6px;flex-wrap:wrap">
                       ${waHref ? `<a class="sales-btn sales-btn--wa" href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
                       <button type="button" class="sales-btn ${isDone ? "sales-btn--done" : ""}" data-follow="${esc(l.id)}">${isDone ? "Followed Up ✓" : "Mark Followed Up"}</button>

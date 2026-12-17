@@ -68,9 +68,9 @@
   var SHARE = "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='#c9a15a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v12M8 7l4-4 4 4M5 11v9h14v-9'/></svg>";
   function show(kind) {
     if (shown) return; shown = true; css();
-    bar = document.createElement("div"); bar.id = "c12Install"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Install ISC Class 12");
+    bar = document.createElement("div"); bar.id = "c12Install"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Install Class 12 Portal");
     var html = "<img src='icon-192.png' alt=''><div class='t'>";
-    if (kind === "android") html += "<b>Install ISC Class 12</b><span class='s'>Opens like an app and keeps you signed in on your own phone.</span></div><button class='no' type='button'>Not now</button><button class='go' type='button'>Install</button>";
+    if (kind === "android") html += "<b>Install Class 12 Portal</b><span class='s'>Opens like an app and keeps you signed in on your own phone.</span></div><button class='no' type='button'>Not now</button><button class='go' type='button'>Install</button>";
     else if (kind === "ios") html += "<b>Get the app</b><span class='s'>Stay signed in on your phone. Tap " + SHARE + " Share, then <b style='display:inline;font-size:13px'>Add to Home Screen</b>.</span></div><button class='go' type='button'>Got it</button>";
     else html += "<b>Get the app</b><span class='s'>Open this page in <b style='display:inline;font-size:13px'>Safari</b>, tap " + SHARE + " Share, then Add to Home Screen.</span></div><button class='go' type='button'>Got it</button>";
     bar.innerHTML = html; document.body.appendChild(bar);
@@ -127,12 +127,12 @@
       if (!iosSafari && !inApp) h += "<div class='warn'>On iPhone this works from <b>Safari</b>. Open this page in Safari first, then follow these steps.</div>";
       h += stp(1, "iShare", "Tap the Share button", "The square with an arrow, at the bottom of Safari (on iPad it is at the top).") +
            stp(2, "iAdd", "Tap &ldquo;Add to Home Screen&rdquo;", "Scroll the list a little if you can&rsquo;t see it.") +
-           stp(3, "done", "Tap &ldquo;Add&rdquo;", "The ISC Class 12 icon now sits on your home screen. Open it from there.");
+           stp(3, "done", "Tap &ldquo;Add&rdquo;", "The Class 12 icon now sits on your home screen. Open it from there.");
     } else {
       if (canOne) h += "<button type='button' class='go' id='c12GuideGo'>Install now</button><p style='text-align:center;margin:0 0 6px'>If nothing happens, follow the steps below.</p>";
       h += stp(1, "aDots", "Tap the menu &#8942;", "The three dots at the top right of Chrome.") +
            stp(2, "aInstall", "Tap &ldquo;Install app&rdquo;", "If you see &ldquo;Add to Home screen&rdquo; instead, tap that, then tap Install.") +
-           stp(3, "done", "Open it from your app drawer", "Look for the ISC Class 12 icon on your home screen or in the app list.");
+           stp(3, "done", "Open it from your app drawer", "Look for the Class 12 icon on your home screen or in the app list.");
     }
     var o = document.createElement("div"); o.id = "c12Guide"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Get the app");
     o.innerHTML = "<div class='g'>" + h + "</div>"; document.body.appendChild(o);
