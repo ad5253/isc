@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Free lab preview | Class 12 Portal</title>
+<title>Lab preview | Class 12 Portal</title>
 <meta name="theme-color" content="#090e1a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1882,6 +1882,8 @@
   }
   /* DEVICE LAYER END */
   @media (min-width: 701px) and (max-width: 1400px) { #top-bar .win-toggle-btn .wt-label { display: none; } #top-bar .win-toggle-btn { padding-left: 9px; padding-right: 9px; } #top-bar .lab-subtitle { display: none; } }
+
+html[data-dl="land"] #top-bar button, html[data-dl="land"] #top-bar a, html[data-dl="land"] #top-bar .proc-tab, html[data-dl="land"] #top-bar .cam-btn { min-height: 0 !important; max-height: 32px; }
 </style>
 </head>
 
@@ -8306,6 +8308,66 @@ let zbFast = 0;
     chemTick = function (dt) { return zbFast ? (testTick(dt * 12), fluidStep(dt), (F.plume < 1e-12 && (F.plume = 0))) : _ct.apply(this, arguments); };
   }
 })();
+
+/* QA start help (Dec 2026): a soft pulse on the first thing to tap, shown once, never in exam mode */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '@keyframes qaPulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.8)}70%{box-shadow:0 0 0 13px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}' +
+    '.qa-pulse{animation:qaPulse 1.15s ease-out infinite!important;outline:2px solid #38bdf8!important;outline-offset:1px}' +
+    '.qa-here{position:fixed;z-index:2147483000;pointer-events:none;background:#0284c7;color:#fff;font:800 11.5px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:6px 9px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45);white-space:nowrap;transform:translateX(-50%)}' +
+    '.qa-tip{position:fixed;left:50%;transform:translateX(-50%);top:112px;z-index:2147483000;max-width:min(92vw,440px);background:rgba(2,132,199,.97);color:#fff;font:700 13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:9px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;transition:opacity .3s;text-align:center}';
+  document.head.appendChild(st);
+  function exam() {
+    try {
+      if (document.body.classList.contains('kit-exam')) return true;
+      if (typeof PKIT !== 'undefined' && PKIT.isExam && PKIT.isExam()) return true;
+      if (typeof MODE !== 'undefined' && MODE && MODE.exam) return true;
+    } catch (e) {}
+    return false;
+  }
+  function shown(el) { if (!el) return false; var r = el.getBoundingClientRect(), c = getComputedStyle(el); return r.width > 4 && r.height > 4 && c.visibility !== 'hidden' && r.bottom > 0 && r.top < innerHeight; }
+  var tipT = 0, lastTip = 0;
+  window.qaTip = function (msg) {
+    if (exam() || Date.now() - lastTip < 5000) return; lastTip = Date.now();
+    if (typeof showToast === 'function') { try { showToast(msg, 'info'); return; } catch (e) {} }
+    var d = document.getElementById('qa-tip');
+    if (!d) { d = document.createElement('div'); d.id = 'qa-tip'; d.className = 'qa-tip'; document.body.appendChild(d); }
+    d.textContent = msg; d.style.opacity = 1; clearTimeout(tipT); tipT = setTimeout(function () { d.style.opacity = 0; }, 3400);
+  };
+  window.qaByText = function (rx, root) { var L = (root || document).querySelectorAll('button,a,.act-btn'); for (var i = 0; i < L.length; i++) if (rx.test((L[i].textContent || '').trim()) && shown(L[i])) return L[i]; return null; };
+  window.qaFirst = function (sels) { for (var i = 0; i < sels.length; i++) { var L = document.querySelectorAll(sels[i]); for (var k = 0; k < L.length; k++) if (shown(L[k])) return L[k]; } return null; };
+  // steps: [{f: function () { return element or null }, label: 'Start here', opt: true (skip it when not on screen)}]
+  window.qaPulse = function (steps) {
+    var key = 'qa_start_' + (location.pathname.split('/').pop() || 'lab');
+    try { if (localStorage.getItem(key)) return; } catch (e) {}
+    var i = 0, cur = null, tag = null, born = Date.now();
+    function clear() { if (cur) cur.classList.remove('qa-pulse'); cur = null; if (tag) tag.style.display = 'none'; }
+    function done() { clear(); clearInterval(iv); document.removeEventListener('pointerdown', down, true); try { localStorage.setItem(key, '1'); } catch (e) {} }
+    function down(e) { if (cur && (e.target === cur || cur.contains(e.target))) { clear(); i++; if (i >= steps.length) done(); } }
+    document.addEventListener('pointerdown', down, true);
+    var iv = setInterval(function () {
+      if (exam() || document.body.classList.contains('auto-on') || Date.now() - born > 600000) { clear(); return; }
+      var s = steps[i]; if (!s) return done();
+      var el = null; try { el = s.f(); } catch (e) {}
+      if (!shown(el)) { clear(); if (s.opt) { i++; } return; }
+      if (el !== cur) { clear(); cur = el; }
+      cur.classList.add('qa-pulse');
+      if (s.label) {
+        if (!tag) { tag = document.createElement('div'); tag.className = 'qa-here'; document.body.appendChild(tag); }
+        if (tag.textContent !== s.label) tag.textContent = s.label;
+        tag.style.display = 'block';
+        var r = cur.getBoundingClientRect(), hw = tag.offsetWidth / 2 + 6, y = r.top - 15; if (y < 4) y = r.bottom - 8;
+        tag.style.left = Math.max(hw, Math.min(innerWidth - hw, r.left + r.width / 2)) + 'px'; tag.style.top = y + 'px';
+      } else if (tag) tag.style.display = 'none';
+    }, 400);
+  };
+  // a slider moved too early gets one short "do this first" line
+  window.qaNudge = function (id, bad, msg) {
+    document.addEventListener('input', function (e) { if (!e.target || e.target.id !== id) return; var b = false; try { b = bad(); } catch (x) {} if (b) qaTip(msg); }, true);
+  };
+})();
+
+qaPulse([{ f: function () { return qaFirst(['#dock-actions .act-btn.main', '#dock-actions .act-btn']); }, label: 'Start here' }]);
 </script>
 <script>
 /* Lab loader: starts the lab only when the 3D engine (three.js) is inside this file.
@@ -8495,7 +8557,7 @@ button, .win-toggle-btn, .cam-btn, .proc-tab, .act-btn, .window-titlebar, .win-c
    PHONE SIDEWAYS  (thin side strip on the right, bench keeps 75 %+)
    ========================================================================== */
 @media (max-height: 520px) and (orientation: landscape) and (max-width: 1100px) {
-  html { --dl-t1: 44px; --dl-side: clamp(196px, 25vw, 290px); }
+  html { --dl-t1: 38px; --dl-side: clamp(196px, 25vw, 290px); }
   #top-bar { flex-wrap: nowrap; padding: var(--dl-safe-t) calc(6px + var(--dl-safe-r)) 0 calc(6px + var(--dl-safe-l)); column-gap: 6px; height: calc(var(--dl-t1) + var(--dl-safe-t)); }
   #dl-back, #dl-menu-btn { height: 36px; margin: 0; } #dl-back { padding: 0 10px; font-size: 12px; }
   #top-bar .proc-tabs { flex: 0 0 auto; margin: 0; } #top-bar .proc-tab { height: 36px; padding: 0 12px; font-size: 12px; flex: 0 0 auto; }
