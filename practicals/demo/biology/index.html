@@ -1872,8 +1872,6 @@
   /* DEVICE LAYER END */
   @media (min-width: 701px) and (max-width: 1400px) { #top-bar .win-toggle-btn .wt-label { display: none; } #top-bar .win-toggle-btn { padding-left: 9px; padding-right: 9px; } #top-bar .lab-subtitle { display: none; } }
 </style>
-</head>
-
 <style>
 /* Biology Optical Microscope Eyepiece Overlay (Matched to Chemistry Dark Glass Chrome) */
 #bio-eyepiece-wrap {
@@ -2058,10 +2056,6 @@
       <div class="gauge-grid">
         <div class="gauge-card"><div class="gauge-label"><span class="gauge-indicator-dot blue"></span> Dissection Step</div><div class="gauge-val" id="hud-stage" style="font-size:12px;font-family:var(--font-sans);">--</div></div>
         <div class="gauge-card"><div class="gauge-label"><span class="gauge-indicator-dot blue"></span> Whorl Observation</div><div class="gauge-val" id="hud-see" style="font-size:12px;font-family:var(--font-sans);">--</div></div>
-      </div>
-      <div class="gauge-card" style="margin-top: 8px;">
-        <div class="gauge-label">Current Visual Observation</div>
-        <div class="gauge-val" id="hud-see" style="font-size: 12px; font-family: var(--font-sans);">Fresh onion root tips growing in water jar.</div>
       </div>
     </div>
   </div>
@@ -2442,6 +2436,31 @@ button, .win-toggle-btn, .cam-btn, .proc-tab, .act-btn, .window-titlebar, .win-c
   #win-controls { width: min(calc(1080px * var(--ui)), calc(100vw - 2 * (var(--dl-rail-w) + 28px))); }
 }
 
+
+/* --- QA fixes (Dec 2026) --- */
+/* biology: its step line (#step-pill) lives in the strip on phones */
+html:not([data-dl="desk"]) #dl-strip #step-pill { position: static !important; transform: none !important; flex: 1 1 auto; min-width: 0; max-width: none; height: calc(36px * var(--ui)); margin: 0; padding: 0 10px; border-radius: 10px; display: flex; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(148,163,184,.3); box-shadow: none; overflow: hidden; font-size: calc(12.5px * var(--ui)); box-sizing: border-box; }
+html:not([data-dl="desk"]) #dl-strip #step-pill .sp-dot { display: none; }
+html:not([data-dl="desk"]) #dl-strip #step-pill > :not(.sp-dot) { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:not([data-dl="desk"]) #dl-strip #sp-label { display: block !important; }
+html[data-dl="port"] #exam-new { bottom: calc(var(--stack-h, 96px) + 10px) !important; }
+html[data-dl="land"] #mobile-stack #dl-strip #step-pill { flex: 1 1 100%; height: auto; min-height: 30px; }
+html[data-dl="land"] #mobile-stack #dl-strip #step-pill > :not(.sp-dot) { white-space: normal; line-height: 1.2; }
+html:not([data-dl="desk"]) #mobile-stack #win-controls .dock-section { width: 100%; }
+/* an instruction such as "Tap the <b>clean tube</b> in the rack" is one sentence, not three columns */
+#mobile-stack #dock-actions .act-btn:has(> b) { display: block; padding-top: 9px; padding-bottom: 9px; height: auto; }
+html[data-dl="land"] #ex-bar { right: calc(var(--dl-side) + var(--dl-safe-r) + 10px); }
+html[data-dl="land"] body:has(.window-frame.open:not(#win-controls)) #ex-bar { visibility: hidden; }   /* a panel is open: its Close button comes first */
+/* laptop: the exam lab's Hand in / New sample bar sits above the right panel, not on its Close button */
+html[data-dl="desk"] body:has(#ex-bar) #win-telemetry { top: calc(var(--tb-h, 58px) + 56px) !important; }
+/* laptop: the Auto panel sits under the step bar, not behind it */
+html[data-dl="desk"] body.auto-on #auto-panel { top: calc(var(--ap-top, 64px) + 46px); }
+/* laptop: the step bar stays clear of an open panel on the left */
+html[data-dl="desk"] #stepbar { left: var(--sb-x, 50%); max-width: var(--sb-w, min(560px, 60vw)); }
+
+/* --- QA fixes (Dec 2026) --- */
+#dock-show { display: none; position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 520; padding: 11px 18px; border-radius: 999px; border: 1px solid #7dd3fc; background: #0284c7; color: #fff; font: 700 14px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+#dock-show.on { display: block; }
 </style>
 <script id="device-layer-js">
 /* ==========================================================================
@@ -2575,10 +2594,30 @@ button, .win-toggle-btn, .cam-btn, .proc-tab, .act-btn, .window-titlebar, .win-c
       if (hintBtn) into(strip, hintBtn); if (autoBtn) into(strip, autoBtn);
       if (!stepbar) { /* lab without a step bar: keep Hint / Auto reachable */ }
     }
+    // QA fix: biology labs do not move their own dock and step line, so do it here
+    pill = pill || $('#step-pill');
+    if (pill) {
+      remember('pill', pill); remember('dock', dock);
+      if (mode === 'desk') { putHome('pill', pill); putHome('dock', dock); }
+      else { into(strip, pill, true); into(stack, dock); if (!dock.classList.contains('open')) dock.classList.add('open'); }
+    }
+    placeStepbar();
     if (mode !== 'desk' && menuBtn.parentNode !== topbar) topbar.appendChild(menuBtn);
     if (mode === 'desk') closeAll();
     moreCheck(); rowCheck();
   });
+
+  // QA fix: on a laptop the step bar must not cover the Close button of an open panel
+  var pill = null;
+  function placeStepbar() {
+    if (!stepbar || mode !== 'desk') return;
+    var W = innerWidth, L = 0;
+    $$('.window-frame.open').forEach(function (w) { if (w.id === 'win-controls') return; var r = w.getBoundingClientRect(); if (r.width && r.left < W * 0.3 && r.right < W * 0.6 && r.top < 180) L = Math.max(L, r.right); });
+    var ex = $('#ex-bar'), E = ex && ex.offsetWidth ? ex.getBoundingClientRect().left : W;
+    if (L) { R.style.setProperty('--sb-x', Math.round((L + E) / 2) + 'px'); R.style.setProperty('--sb-w', Math.round(E - L - 24) + 'px'); }
+    else { R.style.removeProperty('--sb-x'); R.style.removeProperty('--sb-w'); }
+  }
+  setTimeout(function () { $$('.window-frame').forEach(function (w) { new MutationObserver(function () { placeStepbar(); }).observe(w, { attributes: true, attributeFilter: ['class'] }); }); }, 0);   // follow panels that open later
 
   // ---------- 5. dock: "More" and empty rows ----------
   var moreCheck = safe(function () {
@@ -2601,18 +2640,23 @@ button, .win-toggle-btn, .cam-btn, .proc-tab, .act-btn, .window-titlebar, .win-c
     try {
       var W = innerWidth, H = innerHeight, tb = topbar ? topbar.getBoundingClientRect().bottom : 0;
       var rightLimit = W - 8 - (mode === 'land' ? stack.getBoundingClientRect().width : 0);
-      var bottomLimit = H - 8; if (mode === 'port' && stack) bottomLimit = stack.getBoundingClientRect().top - 6;
+      var bottomLimit = H - 8; if (mode === 'desk' && dock && dock.classList.contains('open')) bottomLimit = dock.getBoundingClientRect().top - 6; if (mode === 'port' && stack) bottomLimit = stack.getBoundingClientRect().top - 6;
       var r = tag.getBoundingClientRect(), dx = 0, dy = 0;
-      if (r.left < 8) dx = 8 - r.left; else if (r.right > rightLimit) dx = rightLimit - r.right;
-      if (r.top < tb + 8) dy = tb + 8 - r.top; else if (r.bottom > bottomLimit) dy = bottomLimit - r.bottom;
+      // QA fix: work out ONE final place. (Pushing from two sides in turn could loop for ever and freeze the page.)
+      var leftLimit = mode === 'desk' && rail && rail.offsetWidth ? rail.getBoundingClientRect().right + 6 : 8;
+      dx = Math.max(leftLimit, Math.min(r.left, rightLimit - r.width)) - r.left;
+      dy = Math.max(tb + 8, Math.min(r.top, bottomLimit - r.height)) - r.top;
+      if (Math.abs(dx) < 1) dx = 0; if (Math.abs(dy) < 1) dy = 0;
+      if (!r.width || !r.height) dx = dy = 0;   // hidden (for example in exam mode): nothing to move
       if (dx) tag.style.left = (parseFloat(tag.style.left) + dx) + 'px';
       if (dy) tag.style.top = (parseFloat(tag.style.top) + dy) + 'px';
     } finally { tagFix = false; }
   });
   function watchTag() {
-    var tag = $('#touch-tag');
+    var tag = $('#touch-tag') || $('#tap-callout');
     if (!tag) return false;
     new MutationObserver(function () { clampTag(tag); }).observe(tag, { attributes: true, attributeFilter: ['style'] });
+    clampTag(tag); setInterval(function () { clampTag(tag); }, 600);   // QA fix: also when the label is already in place
     return true;
   }
 
@@ -2765,6 +2809,15 @@ button, .win-toggle-btn, .cam-btn, .proc-tab, .act-btn, .window-titlebar, .win-c
     // the lab's own script also moves nodes when the screen changes; check again now and then
     setInterval(re, 700); setInterval(hookLab, 1500);
     var tries = 0; var tw = setInterval(function () { if (watchTag() || ++tries > 120) clearInterval(tw); }, 500);
+/* QA fix: the dock's Hide button had no way back. Show a button whenever the controls are hidden. */
+    (function () {
+      var dock = document.getElementById('win-controls'); if (!dock) return;
+      var b = document.createElement('button'); b.id = 'dock-show'; b.type = 'button'; b.textContent = '\u25B4 Show controls';
+      b.onclick = function () { dock.classList.add('open'); };
+      document.body.appendChild(b);
+      var f = function () { b.classList.toggle('on', !dock.classList.contains('open')); };
+      new MutationObserver(f).observe(dock, { attributes: true, attributeFilter: ['class'] }); f();
+    })();
     watchChip(); watchToasts(); addSettings(); watchGuide(); setupTouchDrag(); labelCloseButtons();
     window.addEventListener('resize', function () { $$('.window-frame.open').forEach(clampWin); });
     DL.sync = sync; DL.closeAll = closeAll; DL.mode = function () { return mode; };
