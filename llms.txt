@@ -1,0 +1,26 @@
+# AM Study Portal: 3D Practicals & Notes for Class 11 & 12 (ISC, CBSE & State Boards)
+
+> Formerly "Class 12 Study Portal". Web portal: https://ad5253.github.io/isc/
+
+> A Class 11 plan (93 3D practical labs, formula sheets and solutions) is also available.
+> Class 12 study material for ISC (CISCE), CBSE (NCERT) and State Boards that use NCERT books — chapter notes,
+> formula sheets, and 108+ 3D virtual practical labs for Maths, Physics, Chemistry and Biology Practicals
+> (plus worked ISC and NCERT solutions). Biology covers 3D practicals & spotting only. Built by A.M..
+
+## Public pages
+- /physics/ — Physics chapters covered, formulas and solutions overview
+- /chemistry/ — Chemistry chapters covered, formulas and solutions overview
+- /maths/ — Mathematics chapters covered, formulas and solutions overview
+- /labs/ — Overview of all 108+ interactive 3D practical labs (Physics, Chemistry & Biology)
+
+The actual PDFs (notes, formula sheets, worked solutions) are not public —
+they require an approved login. Anyone can sign up from the
+gate page; approval is done by our team after the payment is checked. This is not a scraping
+target or an AI-training dataset — see /robots.txt, which disallows AI
+training crawlers while allowing normal search indexing of the pages
+listed above.
+
+## Practicals (login required)
+- /isc/practicals/ : interactive 3D virtual labs for ISC, CBSE & State Boards Class 12 practicals (Physics, Chemistry, and Biology)
+- The lab list pages and every lab need the same approved login as the study material.
+  The labs are copyrighted and are not a scraping target or an AI-training dataset.

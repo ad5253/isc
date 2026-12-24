@@ -1,0 +1,104 @@
+/* Sign-in page (Stage G, Dec 2026). Same colours and fonts as the rest of the site.
+   Class 12 = gold, Class 11 = teal (html[data-pick="11"], set by signin.js). */
+.gate { --sg-acc: #c9a15a; --sg-acc-2: #e6c47e; --sg-acc-ink: #1a1305; --sg-acc-soft: rgba(201, 161, 90, .16); --sg-acc-line: rgba(201, 161, 90, .55); }
+html[data-pick="11"] .gate { --sg-acc: #57d2bf; --sg-acc-2: #9ee8db; --sg-acc-ink: #04211d; --sg-acc-soft: rgba(87, 210, 191, .15); --sg-acc-line: rgba(87, 210, 191, .55); --brass: #57d2bf; --brass-dim: rgba(87, 210, 191, .5); }
+.gate, .gate * { transition-property: color, background-color, border-color, box-shadow, opacity; transition-duration: .35s; }
+
+/* old pieces this layout no longer uses */
+.gate__glow, .gate__noise, .gate__spine, .gate__divider, .gate__meta .gate__about { display: none !important; }
+.sg-legacy { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gate__bg { background: radial-gradient(120% 60% at 50% -10%, var(--sg-acc-soft), transparent 60%), #0e0e13 !important; }
+
+.gate { padding: 14px 0 28px; align-items: flex-start; }
+.gate__content { padding: 0 18px !important; max-width: 460px; }
+.gate__brand.sg-brand { display: block; text-align: left; margin: 0; }
+
+/* top: logo + name */
+.sg-head { display: flex; align-items: center; gap: 10px; height: 40px; }
+.sg-logo.am-mark--gate { width: auto !important; height: 30px !important; max-width: none; margin: 0 !important; filter: none; }
+.sg-name { display: flex; flex-direction: column; font: 600 15px/1.15 var(--sans); color: var(--paper); letter-spacing: -.01em; }
+.sg-name small { font: 500 11.5px var(--sans); color: var(--paper-dim); letter-spacing: .02em; }
+
+/* card: create account + sign in */
+.gate__card { margin-top: 14px; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.gate .gate__signup { margin: 0; }
+.gate .gate__create-btn { width: 100%; height: 54px; border-radius: 16px; background: var(--sg-acc) !important; background-image: none !important; color: var(--sg-acc-ink) !important; font: 700 17px var(--sans); letter-spacing: -.01em; box-shadow: 0 10px 30px -12px var(--sg-acc); border: 0; }
+.gate .gate__create-sub { margin: 9px 0 0; font: 500 13px/1.4 var(--sans); color: var(--paper-dim); text-align: center; }
+.gate .gate__demo-link { color: var(--sg-acc) !important; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--sg-acc-line); }
+.gate .gate__or { margin: 16px 0 10px; }
+.gate .gate__or span { font: 600 12.5px var(--sans); color: var(--paper-dim); letter-spacing: .01em; text-transform: none; }
+.gate .gate__card .gate__form { gap: 10px !important; }
+.gate .gate__card .gate__field { margin-bottom: 0; }
+.gate .gate__card .gate__input { height: 50px !important; font-size: 16px !important; border-radius: 14px; padding: 0 18px; }
+.gate .gate__input:focus { border-color: var(--sg-acc) !important; box-shadow: 0 0 0 3px var(--sg-acc-soft) !important; }
+.gate .sg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 8px; }
+.gate .sg-row .gate__keep { margin: 0; font-size: 13px; }
+.gate .sg-row .gate__keep small { color: var(--paper-faint); font-size: 12px; }
+.gate .gate__linkbtn { color: var(--sg-acc); }
+.gate .gate__card .gate__btn { height: 50px !important; font-size: 16px !important; width: 100%; border-radius: 16px; border: 1.5px solid var(--sg-acc-line); color: var(--paper); background: rgba(255, 255, 255, .04); font-weight: 700; box-shadow: none; }
+.gate .gate__card .gate__btn:hover { border-color: var(--sg-acc); }
+.gate .gate__below { margin-top: 14px; }
+.gate .gate__contact { margin-top: 16px; }
+.gate__meta { margin-top: 10px; }
+html.sg-back .gate .gate__or span { color: var(--paper); font-size: 14px; }
+
+/* laptop: showcase left, sign-in right */
+@media (min-width: 980px) {
+  .gate { align-items: center; padding: 32px 0; }
+  .gate__content { max-width: 1120px !important; padding: 0 56px !important; display: grid !important; grid-template-columns: minmax(0, 1fr) 400px !important; grid-template-areas: "brand card" "meta card" !important; column-gap: 72px !important; align-items: center !important; }
+  .gate__card { margin-top: 0; padding: 30px !important; border-radius: 22px; background: rgba(23, 23, 31, .82) !important; border: 1px solid var(--line-strong) !important; }
+  .gate__card::before { content: "Sign in or join"; display: block; font: 700 22px var(--sans); color: var(--paper); letter-spacing: -.02em; margin-bottom: 16px; }
+}
+
+/* light theme: the sign-in page stays dark (as before), only the laptop card glass changes nothing */
+.gate .sg-row .gate__keep { flex-basis: auto; min-height: 0; }
+.gate .gate__stats { display: none !important; }
+.gate { padding-top: 10px; }
+.gate__card { margin-top: 14px; }
+.gate .gate__or { margin: 14px 0 10px; }
+
+/* class: "Class 12" heading, the number rolls like a time wheel (12 gold <-> 11 teal) */
+.sg-cls { margin: 12px 0 12px; }
+.sg-roll { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 46px; line-height: 1; letter-spacing: -1px; color: var(--paper); -webkit-tap-highlight-color: transparent; }
+.sg-roll__win { display: inline-block; min-width: 1.15em; text-align: center; height: 1.08em; overflow: hidden; color: var(--sg-acc); padding: 0 .04em; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.sg-roll__reel { display: flex; flex-direction: column; transition: transform .6s cubic-bezier(.34, 1.4, .5, 1); }
+.sg-roll__reel b { display: block; height: 1.08em; line-height: 1.08em; font-weight: 600; text-align: center; }
+html:not([data-pick="11"]) .sg-roll__reel { transform: translateY(-50%); }
+html[data-pick="11"] .sg-roll__reel { transform: translateY(0); }
+.sg-roll__arw { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--sg-acc-line); color: var(--sg-acc); margin-left: -2px; }
+.sg-roll:focus-visible { outline: 2px solid var(--sg-acc); outline-offset: 6px; border-radius: 10px; }
+.sg-roll:active .sg-roll__win { transform: scale(.94); }
+.sg-cls__sub { margin: 5px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font: 500 13px var(--sans); color: var(--paper-dim); }
+.sg-cls__hint { color: var(--paper-faint); font-size: 12px; }
+
+/* showcase: laptop (tap = try a lab) on the left, notes/formula page on the right, both slightly tilted */
+.sg-show { display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); gap: 14px; align-items: center; padding: 6px 2px 6px; }
+.sg-lap { all: unset; box-sizing: border-box; cursor: pointer; display: block; transform: perspective(700px) rotateY(9deg) rotate(-2.5deg); transform-origin: left center; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .55)); -webkit-tap-highlight-color: transparent; }
+.sg-lap__screen { position: relative; display: block; border: 6px solid #1d1d22; border-bottom-width: 8px; border-radius: 10px 10px 3px 3px; overflow: hidden; background: #000; aspect-ratio: 16 / 10; outline: 1.5px solid var(--sg-acc-line); }
+.sg-lap__screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sg-lap__screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .55) 34%, transparent 62%); pointer-events: none; }
+.sg-lap__base { display: block; height: 8px; margin: 0 -12px; border-radius: 0 0 10px 10px; background: linear-gradient(#45454e, #1d1d22); }
+.sg-lap__cta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; grid-template-columns: auto 1fr; column-gap: 7px; align-items: center; padding: 8px 9px; }
+.sg-lap__cta i { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--sg-acc); color: var(--sg-acc-ink); padding-left: 2px; box-sizing: border-box; box-shadow: 0 0 0 4px var(--sg-acc-soft); }
+.sg-lap__cta b { font: 700 13.5px/1.1 var(--sans); color: #fff; }
+.sg-lap__cta small { font: 500 10.5px var(--sans); color: rgba(255, 255, 255, .78); }
+.sg-lap:active { transform: perspective(700px) rotateY(9deg) rotate(-2.5deg) scale(.97); }
+.sg-lap:focus-visible .sg-lap__screen { outline: 2px solid var(--sg-acc); }
+.sg-show figure { margin: 0; position: relative; }
+.sg-show figcaption { position: absolute; left: 8px; bottom: 8px; font: 700 10.5px var(--sans); color: #fff; background: rgba(0, 0, 0, .7); padding: 3px 8px; border-radius: 999px; }
+.sg-notes { aspect-ratio: 4 / 4.4; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line-strong); transform: rotate(3deg); box-shadow: 0 16px 28px -12px rgba(0, 0, 0, .7); }
+.sg-notes img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.sg-solve { aspect-ratio: 4 / 4.6; border-radius: 14px; border: 1px solid var(--sg-acc-line); background: var(--sg-acc-soft); display: flex; flex-direction: column; justify-content: center; padding: 14px; color: var(--sg-acc); gap: 2px; transform: rotate(3deg); box-sizing: border-box; }
+.sg-solve b { font: 700 15px/1.2 var(--sans); color: var(--paper); margin-top: 6px; }
+.sg-solve span { font: 500 12.5px var(--sans); color: var(--paper-dim); }
+.sg-notes.hidden, .sg-solve.hidden { display: none; }
+
+@media (min-width: 980px) {
+  .gate__content { max-width: 1180px !important; column-gap: 64px !important; grid-template-columns: minmax(0, 1fr) 420px !important; }
+  .sg-head { height: 52px; } .sg-logo.am-mark--gate { height: 40px !important; } .sg-name { font-size: 18px; } .sg-name small { font-size: 13px; }
+  .sg-cls { margin: 26px 0 22px; } .sg-roll { font-size: 72px; } .sg-roll__arw { width: 40px; height: 40px; } .sg-cls__sub { font-size: 15px; max-width: 560px; justify-content: flex-start; gap: 16px; align-items: baseline; } .sg-cls__hint { font-size: 13.5px; }
+  .sg-show { max-width: 640px; gap: 26px; }
+  .sg-lap__cta { padding: 14px 16px; column-gap: 10px; } .sg-lap__cta i { width: 36px; height: 36px; } .sg-lap__cta b { font-size: 18px; } .sg-lap__cta small { font-size: 13px; }
+  .sg-show figcaption { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .sg-roll__reel { transition: none; } }

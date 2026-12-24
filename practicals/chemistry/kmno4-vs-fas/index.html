@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="origin">
+<title>AM Study Portal is now at 3dpracticals.in</title>
+<link rel="canonical" href="https://3dpracticals.in/practicals/chemistry/kmno4-vs-fas/">
+<noscript><meta http-equiv="refresh" content="0;url=https://3dpracticals.in/practicals/chemistry/kmno4-vs-fas/"></noscript>
+<script>
+/* The portal moved to https://3dpracticals.in. This page sends every visitor to the same page there and, once per browser,
+   hands over the sign-in, settings and half-finished labs saved under this address (after the #, so it never reaches a server). */
+(function () {
+  var NEW = "https://3dpracticals.in", to = (location.pathname.replace(/^\/isc(?=\/|$)/, "") || "/") + location.search + location.hash, url = NEW + to;
+  window.__to = url;
+  try {
+    if (!localStorage.getItem("moved_3dpracticals")) {
+      var L = {}, n = 0, keys = Object.keys(localStorage).filter(function (k) { return /^(c12_|c11_|pkit_|chemlab|qa_start_|lab|bioLab|isc-exam)/.test(k) && k !== "c12_admin_ok"; });
+      var size = function (k) { return (/^c12_/.test(k) ? 0 : 1e7) + localStorage.getItem(k).length; };       // sign-in and settings first, then the smallest labs
+      keys.sort(function (a, b) { return size(a) - size(b); }).forEach(function (k) {
+        var v = localStorage.getItem(k), c = encodeURIComponent(JSON.stringify([k, v])).length;
+        if (n + c < 60000) { n += c; L[k] = v; }                                                               // very long links fail on some phones
+      });
+      var s = sessionStorage.getItem("c12_name");
+      if (n || s) { url = NEW + "/move.html#" + encodeURIComponent(JSON.stringify({ t: to, l: L, s: s })); localStorage.setItem("moved_3dpracticals", "1"); }
+    }
+  } catch (e) {}
+  location.replace(url);
+  setTimeout(function () { location.replace(window.__to); }, 15000);
+})();
+</script>
+<style>
+  html,body{height:100%;margin:0;background:#121218;color:#ededf0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+  h1{font-size:1.35rem;font-weight:600;margin:0 0 8px} p{color:#a9a9b2;margin:0 0 20px} a{color:#8fb4cc;font-weight:600}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>AM Study Portal has a new address</h1>
+  <p>Same portal, same username and password. Taking you there&hellip;</p>
+  <a href="https://3dpracticals.in/practicals/chemistry/kmno4-vs-fas/">3dpracticals.in</a>
+</div>
+</body>
+</html>
